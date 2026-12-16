@@ -13,8 +13,8 @@
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="/">InquiryForge <b>Standards</b></a>
-  <form class="topsearch" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="tq">Search standards</label><input id="tq" name="q" type="search" placeholder="Search standards" autocomplete="off"></form>
-  <nav aria-label="Main"><a href="/">Overview</a><a href="?v=browse">Browse</a><a href="?v=tree">Hierarchy</a><a href="api/" aria-current="page">API</a><a href="https://github.com/inquiryforge/Standards">GitHub</a></nav>
+  <form class="topsearch" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="tq">Search standards</label><span class="tsbox"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#magnifying-glass"></use></svg><input id="tq" name="q" type="search" placeholder="Search standards" autocomplete="off"></span></form>
+  <nav aria-label="Main"><a href="/"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#squares-four"></use></svg><span class="lbl">Overview</span></a><a href="?v=browse"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#list-magnifying-glass"></use></svg><span class="lbl">Browse</span></a><a href="?v=tree"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#tree-structure"></use></svg><span class="lbl">Hierarchy</span></a><a href="api/" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#brackets-curly"></use></svg><span class="lbl">API</span></a><a href="https://github.com/inquiryforge/Standards"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#github-logo"></use></svg><span class="lbl">GitHub</span></a></nav>
 </div></header>
 <main id="app">
 <div class="doc">
@@ -39,9 +39,9 @@
   <p>Subject slugs: <code>social-studies</code>, <code>mathematics</code>, <code>english-language-arts</code>, <code>science</code>, <code>arts</code>, <code>computer-science</code>, <code>health</code>, <code>physical-education</code>, <code>technology</code>, <code>personal-finance</code>, <code>world-languages</code>, <code>english-language-development</code>, <code>career-technical-education</code>, <code>career-readiness</code>.</p>
 
   <h2>Try It</h2>
-  <div class="try"><code id="u1">/api/v1/standards/MI.ARTS.2011.ART.D.I.1.1.json</code><button class="btn solid" data-try="u1">Fetch</button></div>
-  <div class="try"><code id="u2">/api/v1/subjects/social-studies.json</code><button class="btn solid" data-try="u2">Fetch</button></div>
-  <div class="try"><code id="u3">/api/v1/facets.json</code><button class="btn solid" data-try="u3">Fetch</button></div>
+  <div class="try"><code id="u1">/api/v1/standards/MI.ARTS.2011.ART.D.I.1.1.json</code><button class="btn solid" data-try="u1"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#play"></use></svg>Fetch</button></div>
+  <div class="try"><code id="u2">/api/v1/subjects/social-studies.json</code><button class="btn solid" data-try="u2"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#play"></use></svg>Fetch</button></div>
+  <div class="try"><code id="u3">/api/v1/facets.json</code><button class="btn solid" data-try="u3"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#play"></use></svg>Fetch</button></div>
   <pre id="out"><code>Select Fetch to see a response.</code></pre>
 
   <h2>Examples</h2>
