@@ -17,11 +17,12 @@
   <nav aria-label="Main"><a href="/"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#squares-four"></use></svg><span class="lbl">Overview</span></a><a href="?v=browse"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#list-magnifying-glass"></use></svg><span class="lbl">Browse</span></a><a href="?v=tree"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#tree-structure"></use></svg><span class="lbl">Hierarchy</span></a><a href="api/" aria-current="page"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#brackets-curly"></use></svg><span class="lbl">API</span></a><a href="https://github.com/inquiryforge/Standards"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#github-logo"></use></svg><span class="lbl">GitHub</span></a></nav>
 </div></header>
 <main id="app">
-<div class="doc">
+<section class="band"><div class="doc doc-hero">
   <h1>API Guide</h1>
   <p>Every record in this database is also a JSON file. The API is read-only, needs no key or sign-up, allows requests from any website (open CORS) and is versioned under <code>/api/v1/</code>. It is free for classroom, research and product use under the terms in the <a href="https://github.com/inquiryforge/Standards/blob/main/LICENSING.md">licensing notes</a>.</p>
   <p>Because the files are static, there are no query strings. Fetch a subject file and filter it in your own code, or look up one record by its id. The machine-readable description is the <a href="api/v1/openapi.json">OpenAPI 3.1 file</a>.</p>
-
+</div></section>
+<div class="doc">
   <h2>Endpoints</h2>
   <table>
     <thead><tr><th>Path</th><th>Returns</th></tr></thead>
