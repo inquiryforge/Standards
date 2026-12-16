@@ -47,6 +47,7 @@ const nice = s => {
   const letters = s.replace(/[^A-Za-z]/g, "");
   if (letters.length < 6 || (s.replace(/[^A-Z]/g, "").length / letters.length) < 0.8) return s;
   return s.toLowerCase().replace(/[a-z0-9][a-z0-9'’\-\/&.]*/g, (w, i) => {
+    if (/^\d+(st|nd|rd|th)$/.test(w)) return w;
     if (ACRONYMS.has(w) || (/\d/.test(w) && /[a-z]/.test(w) && w.length <= 6)) return w.toUpperCase();
     if (i > 0 && SMALL_WORDS.has(w)) return w;
     return (w.charAt(0).toUpperCase() + w.slice(1)).replace(/-([a-z])/g, (m, c) => "-" + c.toUpperCase());
