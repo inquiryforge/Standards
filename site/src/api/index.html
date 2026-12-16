@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>API Guide: Michigan Standards: InquiryForge</title>
+<meta name="description" content="A free, read-only JSON API for Michigan academic standards. No key, open CORS, versioned, with an OpenAPI description.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/">InquiryForge <b>Standards</b></a>
+  <form class="topsearch" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="tq">Search standards</label><input id="tq" name="q" type="search" placeholder="Search standards" autocomplete="off"></form>
+  <nav aria-label="Main"><a href="/">Overview</a><a href="?v=browse">Browse</a><a href="?v=tree">Hierarchy</a><a href="api/" aria-current="page">API</a><a href="https://github.com/inquiryforge/Standards">GitHub</a></nav>
+</div></header>
+<main id="app">
+<div class="doc">
+  <h1>API Guide</h1>
+  <p>Every record in this database is also a JSON file. The API is read-only, needs no key or sign-up, allows requests from any website (open CORS) and is versioned under <code>/api/v1/</code>. It is free for classroom, research and product use under the terms in the <a href="https://github.com/inquiryforge/Standards/blob/main/LICENSING.md">licensing notes</a>.</p>
+  <p>Because the files are static, there are no query strings. Fetch a subject file and filter it in your own code, or look up one record by its id. The machine-readable description is the <a href="api/v1/openapi.json">OpenAPI 3.1 file</a>.</p>
+
+  <h2>Endpoints</h2>
+  <table>
+    <thead><tr><th>Path</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>/api/v1/index.json</code></td><td>Overview, totals, build date and the endpoint list.</td></tr>
+      <tr><td><code>/api/v1/subjects.json</code></td><td>All 14 subjects with counts, editions, grade coverage and areas.</td></tr>
+      <tr><td><code>/api/v1/subjects/{subject}.json</code></td><td>One subject's summary.</td></tr>
+      <tr><td><code>/api/v1/subjects/{subject}/standards.json</code></td><td>Every record in the subject, in full.</td></tr>
+      <tr><td><code>/api/v1/subjects/{subject}/codes.json</code></td><td>Lookup from a standard code to record ids.</td></tr>
+      <tr><td><code>/api/v1/standards/{id}.json</code></td><td>One record, with ancestors, sources and links.</td></tr>
+      <tr><td><code>/api/v1/facets.json</code></td><td>Counts by record type, edition, status, grade and role.</td></tr>
+      <tr><td><code>/api/v1/sources.json</code></td><td>The published documents behind the records.</td></tr>
+    </tbody>
+  </table>
+  <p>Subject slugs: <code>social-studies</code>, <code>mathematics</code>, <code>english-language-arts</code>, <code>science</code>, <code>arts</code>, <code>computer-science</code>, <code>health</code>, <code>physical-education</code>, <code>technology</code>, <code>personal-finance</code>, <code>world-languages</code>, <code>english-language-development</code>, <code>career-technical-education</code>, <code>career-readiness</code>.</p>
+
+  <h2>Try It</h2>
+  <div class="try"><code id="u1">/api/v1/standards/MI.ARTS.2011.ART.D.I.1.1.json</code><button class="btn solid" data-try="u1">Fetch</button></div>
+  <div class="try"><code id="u2">/api/v1/subjects/social-studies.json</code><button class="btn solid" data-try="u2">Fetch</button></div>
+  <div class="try"><code id="u3">/api/v1/facets.json</code><button class="btn solid" data-try="u3">Fetch</button></div>
+  <pre id="out"><code>Select Fetch to see a response.</code></pre>
+
+  <h2>Examples</h2>
+  <p>Find all Grade 6 mathematics standards in the browser:</p>
+<pre><code>const res = await fetch("https://standards.inquiryforge.tech/api/v1/subjects/mathematics/standards.json");
+const all = await res.json();
+const grade6 = all.filter(r =&gt; r.status === "active" &amp;&amp; r.grade_band.includes(6));
+console.log(grade6.length, grade6[0].code, grade6[0].text);</code></pre>
+  <p>Look up a standard by its code, then fetch the full record:</p>
+<pre><code>curl -s https://standards.inquiryforge.tech/api/v1/subjects/mathematics/codes.json | jq '.["6.RP.A.3"]'
+curl -s https://standards.inquiryforge.tech/api/v1/standards/MI.MATH.2010.6.RP.A.3.json | jq .text</code></pre>
+  <p>Python:</p>
+<pre><code>import requests
+base = "https://standards.inquiryforge.tech/api/v1"
+subj = requests.get(f"{base}/subjects/science/standards.json").json()
+hits = [r for r in subj if "energy" in r["text"].lower() and 8 in r["grade_band"]]
+print(len(hits))</code></pre>
+
+  <h2>Record Fields</h2>
+  <table>
+    <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code>, <code>parent_id</code>, <code>children</code></td><td>Stable identifiers and the hierarchy. The root has a null parent.</td></tr>
+      <tr><td><code>code</code>, <code>source_code</code></td><td>The standard reference, and the reference as printed in the source.</td></tr>
+      <tr><td><code>title</code>, <code>text</code></td><td>A short heading or excerpt, and the full statement.</td></tr>
+      <tr><td><code>node_type</code></td><td>group, collection, domain, cluster, strand, topic, standard, substandard, state-extension or not-applicable.</td></tr>
+      <tr><td><code>grade_band</code></td><td>Grades as integers, with 0 for kindergarten. High school is 9 to 12.</td></tr>
+      <tr><td><code>status</code></td><td><code>active</code> for standards, <code>structural</code> for headings, <code>not-applicable</code> for marked gaps.</td></tr>
+      <tr><td><code>edition</code>, <code>framework</code>, <code>subject</code></td><td>Publication edition, framework name and subject slug.</td></tr>
+      <tr><td><code>source</code></td><td>Where the text comes from: document, pages or workbook cells, with links.</td></tr>
+      <tr><td><code>ancestors</code>, <code>links</code>, <code>api_url</code></td><td>Added by the API: the path from the root, the record's file on GitHub and its own URL.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Terms and Courtesy</h2>
+  <p>Files are cached and rebuilt whenever the repository changes, so the data is current to the build date in <a href="api/v1/index.json">index.json</a>. Please cache responses in your own application rather than fetching a subject file on every page view. Credit InquiryForge and the Michigan Department of Education when you publish the standards. For the complete data set in one download, use <a href="https://github.com/inquiryforge/Standards/raw/main/catalog.json">catalog.json</a>. To report an error in a record, <a href="https://github.com/inquiryforge/Standards/issues">open an issue</a>.</p>
+</div>
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Standards text is published by the Michigan Department of Education and WIDA and keeps its publishers' rights and terms. The organization, metadata and schemas are © 2026 InquiryForge, licensed CC BY 4.0.</p>
+  <p><a href="https://github.com/inquiryforge/Standards/blob/main/ATTRIBUTION.md">Attribution</a>, <a href="https://github.com/inquiryforge/Standards/blob/main/LICENSING.md">Licensing</a>, <a href="https://github.com/inquiryforge/Standards/blob/main/docs/SOURCES.md">Sources</a>, <a href="https://inquiryforge.tech">InquiryForge</a></p>
+</div></footer>
+<script>
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-try]"); if (!b) return;
+  const out = document.querySelector("#out code"), url = document.getElementById(b.dataset.try).textContent;
+  out.textContent = "Fetching " + url + " ...";
+  try {
+    const r = await fetch(url), j = await r.json(), s = JSON.stringify(j, null, 2);
+    out.textContent = "GET " + url + "\n" + r.status + "\n\n" + (s.length > 3500 ? s.slice(0, 3500) + "\n... (truncated)" : s);
+  } catch (err) { out.textContent = "Request failed: " + err.message; }
+});
+</script>
+</body>
+</html>

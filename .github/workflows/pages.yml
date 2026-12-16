@@ -1,0 +1,63 @@
+name: Publish site
+
+# Builds standards.inquiryforge.tech and its JSON API from catalog.json and
+# publishes them to GitHub Pages whenever the data or the site changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - catalog.json
+      - sources/manifest.json
+      - site/**
+      - tools/build_site.py
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate the catalog
+        run: python tools/validate.py
+      - name: Build the site and API
+        run: python tools/build_site.py --out _site
+      - name: Check the build
+        run: |
+          test -f _site/index.html
+          test -f _site/CNAME
+          test -f _site/api/v1/index.json
+          python - <<'PY'
+          import json
+          catalog = json.load(open("catalog.json", encoding="utf-8"))["records"]
+          meta = json.load(open("_site/data/meta.json", encoding="utf-8"))
+          browsable = sum(1 for r in catalog if r["subject"])
+          assert meta["totals"]["records"] == browsable, (meta["totals"], browsable)
+          print("site records match the catalog:", browsable)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

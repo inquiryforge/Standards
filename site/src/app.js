@@ -1,0 +1,571 @@
+/* Michigan Standards browser. Plain JavaScript, no dependencies. */
+(() => {
+"use strict";
+
+const SITE = location.origin;
+const REPO = "https://github.com/inquiryforge/Standards";
+const app = document.getElementById("app");
+/* Library section and course colours first, then matching extras. */
+const COLORS = ["#24549a","#63429c","#17665b","#805615","#356842","#934661","#00727a","#7a3a7e","#07549a","#8a3b1f","#4a5a8c","#5c6b1e","#2f6f8f","#6b5b3e"];
+const TYPE_ORDER = ["group","collection","domain","cluster","strand","topic","standard","substandard","state-extension","not-applicable"];
+const TYPE_LABEL = {group:"Group",collection:"Collection",domain:"Domain",cluster:"Cluster",strand:"Strand",topic:"Topic",standard:"Standard",substandard:"Substandard","state-extension":"State Extension","not-applicable":"Not Applicable"};
+const STATUS_LABEL = {active:"Active Standard",structural:"Structural Heading","not-applicable":"Not Applicable"};
+const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:"base"});
+const nf = new Intl.NumberFormat("en-US");
+
+let META = null, ROWS = [], BY_ID = new Map(), KIDS = new Map(), SUBJ = new Map(), SUBJ_IDX = new Map();
+let rowsPromise = null;
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const title = s => String(s).replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+const glab = g => g === 0 ? "K" : String(g);
+function fmtGrades(g) {
+  if (!g || !g.length) return "None";
+  const a = [...g].sort((x, y) => x - y), runs = [];
+  let s = a[0], p = a[0];
+  for (let i = 1; i <= a.length; i++) {
+    if (a[i] === p + 1) { p = a[i]; continue; }
+    runs.push(s === p ? glab(s) : glab(s) + "–" + glab(p));
+    s = a[i]; p = a[i];
+  }
+  return runs.join(", ");
+}
+const fetchJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
+const qs = obj => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(obj)) if (v !== undefined && v !== null && v !== "") p.set(k, v); const s = p.toString(); return s ? "?" + s : "/"; };
+const setTitle = t => { document.title = (t ? t + ": " : "") + "Michigan Standards: InquiryForge"; };
+const csvCell = v => { v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+
+/* ---------- data ---------- */
+async function loadMeta() {
+  if (META) return META;
+  META = await fetchJSON("data/meta.json");
+  META.subjects.forEach((s, i) => { SUBJ.set(s.slug, s); SUBJ_IDX.set(s.slug, i); });
+  return META;
+}
+function loadRows(onProgress) {
+  if (rowsPromise) return rowsPromise;
+  rowsPromise = (async () => {
+    await loadMeta();
+    let done = 0;
+    const shards = await Promise.all(META.subjects.map(async s => {
+      const d = await fetchJSON(`data/${s.slug}.json`);
+      onProgress && onProgress(++done, META.subjects.length);
+      return [s, d];
+    }));
+    let idx = 0;
+    for (const [s, d] of shards) {
+      for (const r of d.rows) {
+        r.sub = s.slug;
+        r.si = SUBJ_IDX.get(s.slug);
+        r.text = r.x || r.t;
+        r.area = r.a !== undefined ? d.areas[r.a] : "";
+        r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
+        r.h = ((r.c || "") + " " + r.t + " " + (r.x || "")).toLowerCase();
+        r.ck = (r.c || "").toLowerCase();
+        r.gmin = r.g.length ? Math.min(...r.g) : 99;
+        r.idx = idx++;
+        ROWS.push(r);
+        BY_ID.set(r.i, r);
+      }
+    }
+    for (const r of ROWS) if (r.p) { let a = KIDS.get(r.p); if (!a) KIDS.set(r.p, a = []); a.push(r); }
+    return ROWS;
+  })();
+  return rowsPromise;
+}
+function ancestors(r) { const out = []; let p = r.p && BY_ID.get(r.p); while (p) { out.unshift(p); p = p.p && BY_ID.get(p.p); } return out; }
+
+/* ---------- URL state ---------- */
+const SETS = ["s", "g", "t", "e", "st", "a", "cl", "ro"];
+function readState() {
+  const p = new URLSearchParams(location.search), st = {};
+  st.v = p.get("v") || (p.get("id") ? "rec" : "overview");
+  st.id = p.get("id") || "";
+  st.q = p.get("q") || "";
+  for (const k of SETS) st[k] = new Set(p.get(k) ? p.get(k).split("|") : []);
+  if (!p.has("st")) st.st = new Set(["active"]);
+  st.g = new Set([...st.g].map(Number).filter(n => n >= 0 && n <= 12));
+  st.leaf = p.get("leaf") === "1";
+  st.sort = p.get("sort") || "";
+  st.dir = p.get("dir") === "desc" ? "desc" : "asc";
+  st.pg = Math.max(1, parseInt(p.get("pg") || "1", 10) || 1);
+  st.n = [25, 50, 100, 200].includes(+p.get("n")) ? +p.get("n") : 50;
+  st.focus = p.get("focus") || "";
+  return st;
+}
+function stateToURL(st) {
+  const o = {v: "browse"};
+  if (st.q) o.q = st.q;
+  for (const k of SETS) {
+    if (k === "st") { const d = st.st.size === 1 && st.st.has("active"); if (!d) o.st = [...st.st].join("|"); continue; }
+    if (st[k].size) o[k] = [...st[k]].join("|");
+  }
+  if (st.leaf) o.leaf = "1";
+  if (st.sort) o.sort = st.sort;
+  if (st.dir === "desc") o.dir = "desc";
+  if (st.pg > 1) o.pg = st.pg;
+  if (st.n !== 50) o.n = st.n;
+  return qs(o);
+}
+function go(url, replace) {
+  history[replace ? "replaceState" : "pushState"](null, "", url);
+  route();
+}
+
+/* ---------- search and filter ---------- */
+function parseQuery(q) {
+  const terms = [], re = /"([^"]+)"|(\S+)/g; let m;
+  while ((m = re.exec(q))) terms.push((m[1] || m[2]).toLowerCase());
+  return terms;
+}
+function filterRows(st) {
+  const terms = parseQuery(st.q);
+  const multi = st.s.size === 1;
+  const counts = {s: new Map(), g: new Map(), t: new Map(), e: new Map(), st: new Map(), a: new Map(), cl: new Map(), ro: new Map(), leaf: 0};
+  const out = [];
+  const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  for (const r of ROWS) {
+    const f = {
+      q: !terms.length || terms.every(t => r.h.includes(t)),
+      s: !st.s.size || st.s.has(r.sub),
+      g: !st.g.size || r.g.some(x => st.g.has(x)),
+      t: !st.t.size || st.t.has(r.k),
+      e: !st.e.size || st.e.has(r.e || "none"),
+      st: !st.st.size || st.st.has(r.s),
+      a: !st.a.size || st.a.has(r.area),
+      cl: !st.cl.size || st.cl.has(r.cluster),
+      ro: !st.ro.size || st.ro.has(r.r || ""),
+      leaf: !st.leaf || r.n === 0,
+    };
+    let fails = 0, which = "";
+    for (const k in f) if (!f[k]) { fails++; which = k; if (fails > 1) break; }
+    if (fails > 1) continue;
+    const need = k => fails === 0 || which === k;
+    if (need("s")) bump(counts.s, r.sub);
+    if (need("g")) for (const x of r.g) bump(counts.g, x);
+    if (need("t")) bump(counts.t, r.k);
+    if (need("e")) bump(counts.e, r.e || "none");
+    if (need("st")) bump(counts.st, r.s);
+    if (need("a") && r.area) bump(counts.a, r.area);
+    if (need("cl") && r.cluster) bump(counts.cl, r.cluster);
+    if (need("ro") && r.r) bump(counts.ro, r.r);
+    if (need("leaf") && r.n === 0) counts.leaf++;
+    if (fails === 0) out.push(r);
+  }
+  if (terms.length) {
+    const full = st.q.trim().toLowerCase();
+    for (const r of out) {
+      let sc = 0;
+      if (r.ck === full) sc += 100; else if (r.ck.startsWith(full)) sc += 60; else if (r.ck.includes(full)) sc += 30;
+      const tl = r.t.toLowerCase();
+      if (terms.every(t => tl.includes(t))) sc += 20;
+      if (tl.includes(full)) sc += 10;
+      if (r.s === "active") sc += 2;
+      r.sc = sc - r.d * 0.01;
+    }
+  }
+  const sort = st.sort || (terms.length ? "rel" : "order");
+  const dir = st.dir === "desc" ? -1 : 1;
+  const cmp = {
+    rel: (a, b) => b.sc - a.sc || a.idx - b.idx,
+    order: (a, b) => a.idx - b.idx,
+    code: (a, b) => coll.compare(a.c || "", b.c || "") || a.idx - b.idx,
+    title: (a, b) => coll.compare(a.text, b.text),
+    subject: (a, b) => a.si - b.si || a.idx - b.idx,
+    grade: (a, b) => a.gmin - b.gmin || a.idx - b.idx,
+    type: (a, b) => TYPE_ORDER.indexOf(a.k) - TYPE_ORDER.indexOf(b.k) || a.idx - b.idx,
+    edition: (a, b) => coll.compare(a.e || "", b.e || "") || a.idx - b.idx,
+  }[sort] || ((a, b) => a.idx - b.idx);
+  out.sort((a, b) => dir * cmp(a, b));
+  return {out, counts, terms};
+}
+function highlight(text, terms) {
+  let s = esc(text);
+  for (const t of terms) {
+    if (t.length < 2) continue;
+    const e = esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    s = s.replace(new RegExp("(" + e + ")(?![^<]*>)", "gi"), "<mark>$1</mark>");
+  }
+  return s;
+}
+
+/* ---------- views: overview ---------- */
+async function viewOverview() {
+  setTitle("");
+  await loadMeta();
+  const t = META.totals, subj = META.subjects;
+  const cols = ["K", ...Array.from({length: 12}, (_, i) => String(i + 1))];
+  const rowsHtml = subj.map((s, i) => {
+    const vals = Array.from({length: 13}, (_, g) => s.grades[g] || 0);
+    const max = Math.max(...vals, 1);
+    const tds = vals.map((c, g) => {
+      const sp = g === 9 ? `<td class="sp"></td>` : "";
+      if (!c) return `${sp}<td class="zero"><span class="vh">None</span></td>`;
+      let a = 0.14 + 0.86 * Math.sqrt(c / max);
+      const dark = a > 0.55;
+      if (dark) a = 0.82 + 0.18 * (a - 0.55) / 0.45;
+      return `${sp}<td style="background:rgba(7,84,154,${a.toFixed(2)});color:${dark ? "#fff" : "#1d2530"}"><a href="${qs({v: "browse", s: s.slug, g})}" title="${esc(s.name)}, grade ${cols[g]}: ${nf.format(c)} standards">${nf.format(c)}</a></td>`;
+    }).join("");
+    return `<tr><th scope="row"><a href="${qs({v: "browse", s: s.slug})}"><span class="swatch" style="background:${COLORS[i % COLORS.length]}"></span>${esc(s.name)}</a></th>${tds}<td class="tot">${nf.format(s.standards)}</td></tr>`;
+  }).join("");
+  const typeMax = Math.max(...META.facets.node_types.map(x => x.records));
+  const types = META.facets.node_types.map(x => `<div class="bar"><a href="${qs({v: "browse", t: x.value})}&st=">${esc(x.label)}</a><i style="width:${Math.max(1, 100 * x.records / typeMax)}%"></i><b>${nf.format(x.records)}</b></div>`).join("");
+  const edMax = Math.max(...META.facets.editions.map(x => x.records));
+  const eds = META.facets.editions.map(x => `<div class="bar"><a href="${qs({v: "browse", e: x.value})}&st=">${esc(x.value)}</a><i style="width:${Math.max(1, 100 * x.records / edMax)}%"></i><b>${nf.format(x.records)}</b></div>`).join("");
+  app.innerHTML = `<section class="band"><div class="wrap hero">
+      <div class="hero-main">
+        <h1>Every Michigan Academic Standard, Searchable</h1>
+        <p class="lead">${nf.format(t.standards)} standards across ${t.subjects} subject areas, linked to their parents, children and official sources. Free to browse, filter and build on.</p>
+        <form class="searchbox" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="hq">Search standards</label><input id="hq" name="q" type="search" placeholder="Search by code or words" autocomplete="off"><button type="submit">Search</button></form>
+        <p class="hint">Try: <a href="${qs({v: "browse", q: "primary sources", s: "social-studies"})}">primary sources</a><a href="${qs({v: "browse", q: "photosynthesis"})}">photosynthesis</a><a href="${qs({v: "browse", s: "mathematics", g: 6})}">Grade 6 mathematics</a><a href="${qs({v: "browse", q: "C1.0.1"})}">C1.0.1</a></p>
+      </div>
+      <dl class="figs card">
+        <div><dt>Standards</dt><dd>${nf.format(t.standards)}</dd></div>
+        <div><dt>Subjects</dt><dd>${t.subjects}</dd></div>
+        <div><dt>Records With Structure</dt><dd>${nf.format(t.records)}</dd></div>
+      </dl>
+    </div></section>
+    <div class="wrap">
+    <section class="block"><div class="card block-in">
+      <div class="block-head"><h2>Standards by Subject and Grade</h2><p>Each cell counts active standards for that grade. Shading is relative to the subject's busiest grade. Select a cell to see the standards.</p></div>
+      <div class="heat-scroll"><table class="heat"><thead><tr class="bands"><td></td><th colspan="9" scope="colgroup">Kindergarten to Grade 8</th><td class="sp"></td><th colspan="4" scope="colgroup">High School</th><td></td></tr><tr><th><span class="vh">Subject</span></th>${cols.map((c, g) => (g === 9 ? `<td class="sp"></td>` : "") + `<th scope="col">${c}</th>`).join("")}<th class="tot" scope="col">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
+      <div class="legend"><span>Fewer</span><i></i><span>More standards in the subject's busiest grade</span></div>
+      <p class="hint">Career and technical education counts competencies, indicators and aligned industry standards from 52 program workbooks. Counts are records, not distinct assessment targets.</p>
+    </div></section>
+    <section class="block two">
+      <div class="card block-in"><div class="block-head"><h2>Record Types</h2></div><div class="bars">${types}</div></div>
+      <div class="card block-in"><div class="block-head"><h2>Editions</h2></div><div class="bars">${eds}</div></div>
+    </section>
+    <section class="block"><div class="card block-in">
+      <div class="block-head"><h2>Use the Data</h2><p>Every record is also a plain JSON file. No key, no sign-up, open CORS.</p></div>
+      <p><a href="api/">Read the API guide</a>, <a href="${REPO}/raw/main/catalog.json">download the full catalog</a> or <a href="${REPO}">view the repository</a>. Last built ${esc(META.generated)} from the catalog dated ${esc(META.catalog_reference_date)}.</p>
+    </div></section>
+  </div>`;
+}
+
+/* ---------- views: browse ---------- */
+const openGroups = new Set(["s", "g", "t"]);
+async function viewBrowse() {
+  setTitle("Browse");
+  app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
+  await loadRows((d, n) => { const p = document.getElementById("prog"); if (p) p.textContent = `Loading the standards, ${d} of ${n} subjects.`; });
+  const st = readState();
+  app.innerHTML = `<div class="wrap browse">
+    <aside class="side" id="side" aria-label="Filters"></aside>
+    <section aria-label="Results"><div id="results"></div></section>
+  </div>`;
+  renderBrowse(st);
+}
+function optList(key, items, st, counts, labelFn) {
+  return items.map(([val, label]) => {
+    const n = counts.get(val) || 0, on = st[key].has(val);
+    return `<label class="opt ${n === 0 && !on ? "off" : ""}"><input type="checkbox" data-f="${key}" value="${esc(val)}" data-fk="${key}:${esc(val)}" ${on ? "checked" : ""}><span>${esc(label)}</span><span class="n">${nf.format(n)}</span></label>`;
+  }).join("");
+}
+function group(key, label, inner) {
+  return `<details class="fgroup" data-g="${key}" ${openGroups.has(key) ? "open" : ""}><summary>${label}</summary>${inner}</details>`;
+}
+function renderBrowse(st) {
+  const {out, counts, terms} = filterRows(st);
+  const side = document.getElementById("side");
+  const focusKey = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.fk;
+  const sideScroll = side.scrollTop;
+  const subjItems = META.subjects.map(s => [s.slug, s.name]);
+  const typeItems = TYPE_ORDER.filter(t => counts.t.has(t) || st.t.has(t)).map(t => [t, TYPE_LABEL[t]]);
+  const edSet = new Set([...counts.e.keys(), ...st.e]);
+  const edItems = [...edSet].sort((a, b) => coll.compare(a, b)).map(e => [e, e === "none" ? "Not Stated" : e]);
+  const stItems = ["active", "structural", "not-applicable"].map(x => [x, STATUS_LABEL[x]]);
+  const roleItems = [...new Set([...counts.ro.keys(), ...st.ro])].sort().map(x => [x, title(x)]);
+  const oneSubj = st.s.size === 1 ? SUBJ.get([...st.s][0]) : null;
+  const areaItems = oneSubj ? oneSubj.areas.map(a => [a.title, a.title]) : [];
+  const clusterItems = oneSubj && oneSubj.clusters ? oneSubj.clusters.map(c => [c.title, c.title]) : [];
+  const grades = Array.from({length: 13}, (_, g) => {
+    const n = counts.g.get(g) || 0, on = st.g.has(g);
+    return `<button type="button" data-grade="${g}" data-fk="g:${g}" aria-pressed="${on}" ${n === 0 && !on ? "disabled" : ""} title="${n} results">${glab(g)}</button>`;
+  }).join("");
+  side.innerHTML = `
+    <input class="sideq" id="sq" type="search" placeholder="Search code or words" aria-label="Search standards" value="${esc(st.q)}" autocomplete="off">
+    ${group("s", "Subject", `<div class="opts tall">${optList("s", subjItems, st, counts.s)}</div>`)}
+    ${group("g", "Grade", `<div class="grades">${grades}</div>`)}
+    ${group("t", "Record Type", `<div class="opts">${optList("t", typeItems, st, counts.t)}</div>`)}
+    ${group("e", "Edition", `<div class="opts">${optList("e", edItems, st, counts.e)}</div>`)}
+    ${group("st", "Status", `<div class="opts">${optList("st", stItems, st, counts.st)}</div>`)}
+    ${areaItems.length ? group("a", "Area", `<div class="opts">${optList("a", areaItems, st, counts.a)}</div>`) : ""}
+    ${clusterItems.length ? group("cl", "Career Cluster", `<div class="opts">${optList("cl", clusterItems, st, counts.cl)}</div>`) : ""}
+    ${roleItems.length ? group("ro", "Record Role", `<div class="opts">${optList("ro", roleItems, st, counts.ro)}</div>`) : ""}
+    ${group("leaf", "Hierarchy", `<label class="opt"><input type="checkbox" data-leaf="1" data-fk="leaf" ${st.leaf ? "checked" : ""}><span>Only Records Without Children</span><span class="n">${nf.format(counts.leaf)}</span></label>`)}
+    <p><button class="linkbtn" type="button" id="clear">Clear All Filters</button></p>`;
+  side.scrollTop = sideScroll;
+  if (focusKey) { const el = side.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`); if (el && !el.disabled) el.focus({preventScroll: true}); }
+
+  const pages = Math.max(1, Math.ceil(out.length / st.n));
+  const pg = Math.min(st.pg, pages);
+  const slice = out.slice((pg - 1) * st.n, pg * st.n);
+  const sortKey = st.sort || (terms.length ? "rel" : "order");
+  const th = (key, label) => `<th scope="col" ${sortKey === key ? `aria-sort="${st.dir === "desc" ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${key}">${label}</button></th>`;
+  const chips = [];
+  if (st.q) chips.push(["q", "", `Search: ${st.q}`]);
+  for (const k of ["s", "g", "t", "e", "a", "cl", "ro"]) for (const v of st[k]) {
+    const lab = k === "s" ? SUBJ.get(v)?.name : k === "g" ? "Grade " + glab(+v) : k === "t" ? TYPE_LABEL[v] : k === "ro" ? title(v) : v === "none" ? "Edition not stated" : k === "e" ? "Edition " + v : v;
+    chips.push([k, v, lab]);
+  }
+  if (!(st.st.size === 1 && st.st.has("active"))) for (const v of st.st) chips.push(["st", v, STATUS_LABEL[v]]);
+  if (st.leaf) chips.push(["leaf", "", "Only Records Without Children"]);
+
+  const oneS = st.s.size === 1;
+  const rowsHtml = slice.map(r => {
+    const subj = META.subjects[r.si];
+    const trail = [r.cluster, r.area].filter(Boolean).join(", ");
+    const txt = r.text.length > 520 ? r.text.slice(0, 520) + "…" : r.text;
+    return `<tr>
+      <td class="code"><a href="${qs({id: r.i})}">${highlight(r.c || "No Code", terms)}</a></td>
+      <td class="stmt"><a href="${qs({id: r.i})}"><span class="clamp">${highlight(txt, terms)}</span></a>${trail ? `<div class="trail">${esc(trail)}</div>` : ""}</td>
+      ${oneS ? "" : `<td class="nowrap"><span class="swatch" style="background:${COLORS[r.si % COLORS.length]}"></span>${esc(subj.name)}</td>`}
+      <td class="nowrap">${esc(fmtGrades(r.g))}</td>
+      <td class="muted nowrap">${esc(TYPE_LABEL[r.k])}</td>
+      <td class="muted nowrap">${esc(r.e || "Not Stated")}</td></tr>`;
+  }).join("");
+
+  const res = document.getElementById("results");
+  res.innerHTML = `
+    <div class="tools">
+      <div class="count">${nf.format(out.length)} ${out.length === 1 ? "Result" : "Results"}<small>of ${nf.format(ROWS.length)} records</small></div>
+      <div class="tool-set">
+        <button type="button" class="btn filter-toggle" id="ftoggle">Filters</button>
+        <label>Sort <select id="sortsel">${[["rel", "Relevance"], ["order", "Catalog Order"], ["code", "Code"], ["title", "Statement"], ["subject", "Subject"], ["grade", "Grade"], ["type", "Record Type"], ["edition", "Edition"]].filter(o => o[0] !== "rel" || terms.length).map(o => `<option value="${o[0]}" ${o[0] === sortKey ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+        <label>Show <select id="nsel">${[25, 50, 100, 200].map(n => `<option ${n === st.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+        <button type="button" class="btn" id="csv">Export CSV</button>
+      </div>
+    </div>
+    ${chips.length ? `<div class="active" aria-label="Active filters">${chips.map(c => `<button type="button" data-rm="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])}</button>`).join("")}</div>` : ""}
+    ${out.length ? `<div class="tablewrap"><table class="table"><thead><tr>${th("code", "Code")}${th("title", "Standard")}${oneS ? "" : th("subject", "Subject")}${th("grade", "Grades")}${th("type", "Type")}${th("edition", "Edition")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${pager(pg, pages)}` : `<p class="empty">No records match these filters. Remove a filter or try fewer words.</p>`}`;
+  const total = out.length;
+  res._export = out;
+  setTitle(`Browse, ${nf.format(total)} results`);
+  document.querySelectorAll("[data-nav]").forEach(a => a.removeAttribute("aria-current"));
+  document.querySelector('[data-nav="browse"]').setAttribute("aria-current", "page");
+}
+function pager(pg, pages) {
+  if (pages <= 1) return "";
+  const items = new Set([1, pages]);
+  for (let i = pg - 2; i <= pg + 2; i++) if (i >= 1 && i <= pages) items.add(i);
+  const list = [...items].sort((a, b) => a - b);
+  let h = `<nav class="pager" aria-label="Pages"><button type="button" data-pg="${pg - 1}" ${pg === 1 ? "disabled" : ""}>Prev</button>`;
+  let last = 0;
+  for (const i of list) { if (i - last > 1) h += `<span class="gap">…</span>`; h += `<button type="button" data-pg="${i}" ${i === pg ? 'aria-current="page"' : ""}>${i}</button>`; last = i; }
+  return h + `<button type="button" data-pg="${pg + 1}" ${pg === pages ? "disabled" : ""}>Next</button></nav>`;
+}
+function browseEvents() {
+  app.addEventListener("change", e => {
+    if (readState().v !== "browse") return;
+    const st = readState(), t = e.target;
+    if (t.id === "sortsel") { st.sort = t.value; st.dir = (t.value === "rel" || t.value === "order") ? "asc" : st.dir; st.pg = 1; return go(stateToURL(st)); }
+    if (t.id === "nsel") { st.n = +t.value; st.pg = 1; return go(stateToURL(st)); }
+    if (t.dataset.leaf) { st.leaf = t.checked; st.pg = 1; return go(stateToURL(st)); }
+    if (t.dataset.f) { const set = st[t.dataset.f]; t.checked ? set.add(t.value) : set.delete(t.value);
+      if (t.dataset.f === "s") { st.a.clear(); st.cl.clear(); }
+      st.pg = 1; go(stateToURL(st)); }
+  });
+  let timer;
+  app.addEventListener("input", e => {
+    if (e.target.id !== "sq") return;
+    clearTimeout(timer);
+    const v = e.target.value;
+    timer = setTimeout(() => { const st = readState(); st.q = v; st.pg = 1; if (st.sort === "rel" && !v) st.sort = ""; go(stateToURL(st), true); document.getElementById("sq")?.focus(); const el = document.getElementById("sq"); if (el) el.setSelectionRange(v.length, v.length); }, 180);
+  });
+  app.addEventListener("click", e => {
+    const tr = e.target.closest(".table tbody tr");
+    if (tr && !e.target.closest("a,button") && !(window.getSelection && String(window.getSelection()))) { const a = tr.querySelector("td.code a"); if (a) { a.click(); return; } }
+    const b = e.target.closest("button"); if (!b || readState().v !== "browse") return;
+    const st = readState();
+    if (b.dataset.grade !== undefined) { const g = +b.dataset.grade; st.g.has(g) ? st.g.delete(g) : st.g.add(g); st.pg = 1; return go(stateToURL(st)); }
+    if (b.dataset.sort) { const k = b.dataset.sort, cur = st.sort || (st.q ? "rel" : "order"); st.dir = cur === k && st.dir === "asc" ? "desc" : "asc"; st.sort = k; st.pg = 1; return go(stateToURL(st)); }
+    if (b.dataset.pg) { st.pg = +b.dataset.pg; go(stateToURL(st)); return window.scrollTo(0, 0); }
+    if (b.dataset.rm) { const k = b.dataset.rm; if (k === "q") st.q = ""; else if (k === "leaf") st.leaf = false; else if (k === "g") st.g.delete(+b.dataset.v); else if (k === "st") { st.st.delete(b.dataset.v); } else st[k].delete(b.dataset.v); st.pg = 1; return go(stateToURL(st)); }
+    if (b.id === "clear") return go("?v=browse");
+    if (b.id === "ftoggle") return document.getElementById("side").classList.toggle("open");
+    if (b.id === "csv") exportCSV();
+  });
+  app.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.g) d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g); }, true);
+}
+function exportCSV() {
+  const out = document.getElementById("results")._export || [];
+  const head = ["id", "code", "subject", "edition", "grades", "record_type", "status", "area", "statement"];
+  const lines = [head.join(",")].concat(out.map(r => [r.i, r.c, META.subjects[r.si].name, r.e, fmtGrades(r.g), r.k, r.s, r.area, r.text].map(csvCell).join(",")));
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "michigan-standards.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- views: record ---------- */
+async function viewRecord() {
+  const st = readState();
+  app.innerHTML = `<div class="wrap"><p class="loading">Loading the record.</p></div>`;
+  await loadRows();
+  const r = BY_ID.get(st.id);
+  if (!r) { setTitle("Not Found"); app.innerHTML = `<div class="wrap"><p class="empty">No record has the id ${esc(st.id)}. <a href="?v=browse">Browse all standards</a>.</p></div>`; return; }
+  const subj = META.subjects[r.si];
+  const anc = ancestors(r);
+  const kids = KIDS.get(r.i) || [];
+  const sibs = r.p ? KIDS.get(r.p) || [] : [];
+  const at = sibs.indexOf(r), prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
+  const label = x => (x.c ? x.c + " " : "") + x.text;
+  setTitle((r.c ? r.c + " " : "") + r.text.slice(0, 70));
+  const crumbs = [`<a href="/">Standards</a>`, `<a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a>`]
+    .concat(anc.filter(a => a.d > 2).map(a => `<a href="${qs({id: a.i})}">${esc(a.c || a.t.slice(0, 40))}</a>`));
+  const apiUrl = `${SITE}/api/v1/standards/${r.i}.json`;
+  const permalink = `${SITE}/${qs({id: r.i})}`;
+  const kidsHtml = kids.slice(0, 250).map(k => `<a href="${qs({id: k.i})}"><span class="c">${esc(k.c || "")}</span><span>${esc(k.text.length > 240 ? k.text.slice(0, 240) + "…" : k.text)}</span></a>`).join("");
+  const stClass = r.s === "active" ? "active" : r.s === "structural" ? "structural" : "na";
+  app.innerHTML = `<div class="wrap rec" style="--scope:${COLORS[r.si % COLORS.length]}">
+    <nav class="crumbs" aria-label="Breadcrumb">${crumbs.join('<span class="sep">/</span>')}</nav>
+    <div class="rec-grid">
+      <article>
+        <header class="rec-head">
+          ${r.c ? `<span class="code">${esc(r.c)}</span>` : ""}
+          <h1 class="${r.text.length > 220 ? "long" : ""}">${esc(r.text)}</h1>
+          <div class="meta"><span class="badge ${stClass}">${esc(STATUS_LABEL[r.s] || r.s)}</span><span class="badge">${esc(TYPE_LABEL[r.k])}</span><span class="badge">Grades ${esc(fmtGrades(r.g))}</span>${r.e ? `<span class="badge">${esc(r.e)}</span>` : ""}</div>
+        </header>
+        <div id="extra"></div>
+        ${kids.length ? `<section class="section"><h2>Contains ${nf.format(kids.length)} ${kids.length === 1 ? "Record" : "Records"}</h2><div class="kids">${kidsHtml}</div>${kids.length > 250 ? `<p class="hint">Showing the first 250. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> for all of them.</p>` : ""}</section>` : ""}
+        <section class="section"><h2>Sources</h2><ul class="srclist card" id="srcs"><li>Loading sources.</li></ul></section>
+        <div class="pn">${prev ? `<a href="${qs({id: prev.i})}"><small>Previous</small><b>${esc(label(prev).slice(0, 90))}</b></a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}"><small>Next</small><b>${esc(label(next).slice(0, 90))}</b></a>` : "<span></span>"}</div>
+      </article>
+      <aside class="card sidecard">
+        <dl class="facts">
+          <div><dt>Subject</dt><dd><a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a></dd></div>
+          <div><dt>Framework</dt><dd>${esc(subj.framework || "")}</dd></div>
+          <div><dt>Edition</dt><dd>${esc(r.e || "Not stated")}</dd></div>
+          <div><dt>Grades</dt><dd>${esc(fmtGrades(r.g))}</dd></div>
+          <div><dt>Type</dt><dd>${esc(TYPE_LABEL[r.k])}</dd></div>
+          <div><dt>Status</dt><dd>${esc(STATUS_LABEL[r.s] || r.s)}</dd></div>
+          ${r.r ? `<div><dt>Role</dt><dd>${esc(title(r.r))}</dd></div>` : ""}
+          ${r.f ? `<div><dt>Proficiency</dt><dd>${esc(r.f)}</dd></div>` : ""}
+          ${r.cluster ? `<div><dt>Cluster</dt><dd>${esc(r.cluster)}</dd></div>` : ""}
+          ${r.area ? `<div><dt>Area</dt><dd><a href="${qs({v: "browse", s: r.sub, a: r.area})}">${esc(r.area)}</a></dd></div>` : ""}
+          <div><dt>Id</dt><dd><code>${esc(r.i)}</code></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="${qs({v: "tree", s: r.sub, focus: r.i})}">Show in Hierarchy</a>
+          <a class="btn" href="${apiUrl}">Open JSON</a>
+          <button class="btn" type="button" data-copy="${esc(permalink)}">Copy Link</button>
+          <button class="btn" type="button" data-copy="${esc(`${subj.framework}${r.e ? " (" + r.e + ")" : ""}${r.c ? ", " + r.c : ""}. Michigan Department of Education. Retrieved from InquiryForge Michigan Standards, ${permalink}`)}">Copy Citation</button>
+        </div>
+      </aside>
+    </div></div>`;
+  window.scrollTo(0, 0);
+  try {
+    const d = await fetchJSON(`api/v1/standards/${r.i}.json`);
+    if (readState().id !== r.i) return;
+    const extra = [];
+    if (d.notes && d.notes.length) extra.push(`<div class="note">${d.notes.map(esc).join("<br>")}</div>`);
+    if (d.source_variants && d.source_variants.length) extra.push(`<section class="section"><h2>Printed Variants</h2><ul class="srclist card">${d.source_variants.map(v => `<li>Page ${esc(v.page)}: ${esc(v.text)}</li>`).join("")}</ul></section>`);
+    if (d.related_competency_ids && d.related_competency_ids.length) extra.push(`<section class="section"><h2>Also Aligned To</h2><div class="kids">${d.related_competency_ids.map(id => { const x = BY_ID.get(id); return x ? `<a href="${qs({id})}"><span class="c">${esc(x.c || "")}</span><span>${esc(x.t)}</span></a>` : ""; }).join("")}</div></section>`);
+    document.getElementById("extra").innerHTML = extra.join("");
+    const srcs = d.source.map(s => {
+      const pages = s.pages ? "Pages " + s.pages.map((p, i) => s.page_urls ? `<a href="${esc(s.page_urls[i])}">${p}</a>` : p).join(", ") : "";
+      const sheet = s.sheet ? `Sheet ${esc(s.sheet)}${s.cells ? ", cells " + esc(s.cells.slice(0, 6).join(", ")) + (s.cells.length > 6 ? ", and more" : "") : ""}` : "";
+      return `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.title || s.source_id)}</a>` : esc(s.title || s.source_id)}<br>${[pages, sheet].filter(Boolean).join("; ")}</li>`;
+    });
+    srcs.push(`<li><a href="${esc(d.links.record)}">Record file on GitHub</a></li>`);
+    document.getElementById("srcs").innerHTML = srcs.join("");
+  } catch (err) { const el = document.getElementById("srcs"); if (el) el.innerHTML = `<li><a href="${REPO}">Source repository on GitHub</a></li>`; }
+}
+
+/* ---------- views: hierarchy ---------- */
+async function viewTree() {
+  setTitle("Hierarchy");
+  app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
+  await loadRows();
+  const st = readState();
+  const slug = [...st.s][0] || META.subjects[0].slug;
+  const root = ROWS.find(r => r.sub === slug && r.d === 2);
+  app.innerHTML = `<div class="wrap treewrap">
+    <h1>Hierarchy</h1>
+    <div class="treebar"><label for="tsub" class="skip">Subject</label><select id="tsub">${META.subjects.map(s => `<option value="${s.slug}" ${s.slug === slug ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
+    <a class="btn" href="${qs({v: "browse", s: slug})}">Browse as a Table</a></div>
+    <div class="card treecard"><ul class="tree" id="tree"></ul></div></div>`;
+  const tree = document.getElementById("tree");
+  const mk = r => {
+    const kids = KIDS.get(r.i) || [];
+    const li = document.createElement("li");
+    li.innerHTML = `<div class="tn">${kids.length ? `<button type="button" aria-expanded="false" aria-label="Expand">▸</button>` : `<span class="sp"></span>`}<div class="lbl">${r.c ? `<span class="cc">${esc(r.c)}</span>` : ""}<a href="${qs({id: r.i})}">${esc(r.text.length > 200 ? r.text.slice(0, 200) + "…" : r.text)}</a>${kids.length ? `<span class="ct">${nf.format(kids.length)} ${kids.length === 1 ? "Item" : "Items"}</span>` : ""}</div></div>`;
+    li._row = r;
+    return li;
+  };
+  const expand = li => {
+    const b = li.querySelector(":scope > .tn > button");
+    if (!b || li._open) return;
+    const ul = document.createElement("ul");
+    (KIDS.get(li._row.i) || []).forEach(k => ul.appendChild(mk(k)));
+    li.appendChild(ul); li._open = true;
+    b.textContent = "▾"; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Collapse");
+  };
+  const collapse = li => {
+    const b = li.querySelector(":scope > .tn > button");
+    li.querySelector(":scope > ul")?.remove(); li._open = false;
+    b.textContent = "▸"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Expand");
+  };
+  (KIDS.get(root.i) || []).forEach(k => tree.appendChild(mk(k)));
+  if (tree.children.length === 1) expand(tree.firstElementChild);
+  tree.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const li = b.closest("li"); li._open ? collapse(li) : expand(li); });
+  document.getElementById("tsub").addEventListener("change", e => go(qs({v: "tree", s: e.target.value})));
+  if (st.focus && BY_ID.has(st.focus)) {
+    const chain = [...ancestors(BY_ID.get(st.focus)), BY_ID.get(st.focus)].filter(a => a.d > 2);
+    let ul = tree, li = null;
+    for (const a of chain) {
+      li = [...ul.children].find(x => x._row && x._row.i === a.i);
+      if (!li) break;
+      if (a !== chain[chain.length - 1]) { expand(li); ul = li.querySelector(":scope > ul"); }
+    }
+    if (li) { li.querySelector(".lbl a").style.fontWeight = "700"; li.scrollIntoView({block: "center"}); }
+  }
+}
+
+/* ---------- routing ---------- */
+function route() {
+  const st = readState();
+  document.body.dataset.view = st.v;
+  document.querySelectorAll("[data-nav]").forEach(a => a.removeAttribute("aria-current"));
+  const nav = {overview: "overview", browse: "browse", tree: "tree", rec: "browse"}[st.v];
+  const el = document.querySelector(`[data-nav="${nav}"]`); if (el) el.setAttribute("aria-current", "page");
+  if (st.v === "browse") {
+    if (app.querySelector("#results") && rowsPromise) { renderBrowse(st); return; }
+    return viewBrowse();
+  }
+  if (st.v === "rec") return viewRecord();
+  if (st.v === "tree") return viewTree();
+  window.scrollTo(0, 0);
+  return viewOverview();
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+  const h = a.getAttribute("href");
+  if (h === "/" || h.startsWith("?")) { e.preventDefault(); history.pushState(null, "", h); route(); }
+  if (h === "/" || h.startsWith("?")) window.scrollTo(0, 0);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  navigator.clipboard.writeText(b.dataset.copy).then(() => { const t = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = t, 1400); });
+});
+document.addEventListener("submit", e => {
+  const f = e.target.closest("form.topsearch, form.searchbox"); if (!f) return;
+  e.preventDefault();
+  const q = f.querySelector("input[name=q]").value.trim();
+  go(qs({v: "browse", q}));
+  window.scrollTo(0, 0);
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target; if (t && /^(input|select|textarea)$/i.test(t.tagName)) return;
+  const box = document.getElementById("sq") || document.getElementById("hq") || document.getElementById("tq");
+  if (box && box.offsetParent !== null) { e.preventDefault(); box.focus(); }
+});
+window.addEventListener("popstate", route);
+document.querySelectorAll(".top nav a").forEach(a => { if (a.dataset.nav === "api" && location.pathname.startsWith("/api")) a.setAttribute("aria-current", "page"); });
+browseEvents();
+route();
+})();
