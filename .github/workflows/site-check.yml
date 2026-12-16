@@ -1,7 +1,8 @@
-name: Publish site
+name: Check site build
 
-# Builds standards.inquiryforge.tech and its JSON API from catalog.json and
-# publishes them to GitHub Pages whenever the data or the site changes.
+# The live site at standards.inquiryforge.tech is served from the InquiryForge
+# server, which pulls this repository and rebuilds. This workflow runs the same
+# build on every change so a broken build is caught before the server sees it.
 on:
   push:
     branches: [main]
@@ -10,17 +11,13 @@ on:
       - sources/manifest.json
       - site/**
       - tools/build_site.py
-      - .github/workflows/pages.yml
+      - deploy/**
+      - .github/workflows/site-check.yml
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
@@ -37,27 +34,14 @@ jobs:
       - name: Check the build
         run: |
           test -f _site/index.html
-          test -f _site/CNAME
           test -f _site/api/v1/index.json
           python - <<'PY'
-          import json
+          import json, os
           catalog = json.load(open("catalog.json", encoding="utf-8"))["records"]
           meta = json.load(open("_site/data/meta.json", encoding="utf-8"))
           browsable = sum(1 for r in catalog if r["subject"])
           assert meta["totals"]["records"] == browsable, (meta["totals"], browsable)
-          print("site records match the catalog:", browsable)
+          files = len(os.listdir("_site/api/v1/standards"))
+          assert files == len(catalog), (files, len(catalog))
+          print("site records match the catalog:", browsable, "records,", files, "record files")
           PY
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

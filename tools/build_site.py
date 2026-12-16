@@ -251,8 +251,6 @@ def main():
 
     write_json(out / "api" / "v1" / "openapi.json", openapi(sorted(subjects)), pretty=True)
 
-    (out / "CNAME").write_text("standards.inquiryforge.tech\n", encoding="utf-8")
-    (out / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copy(ROOT / "site" / "src" / "index.html", out / "404.html")
 
     n_files = sum(1 for p in out.rglob("*") if p.is_file())

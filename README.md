@@ -4,7 +4,7 @@ Michigan standards organized into one Markdown file per standard, with substanda
 
 ## Browse online and use the API
 
-**[standards.inquiryforge.tech](https://standards.inquiryforge.tech)** is a searchable, filterable view of every record, with a hierarchy browser and CSV export. The same data is available as read-only JSON at `https://standards.inquiryforge.tech/api/v1/`; see the [API guide](https://standards.inquiryforge.tech/api/). The site is built from `catalog.json` by `tools/build_site.py` and published by GitHub Actions whenever the data changes.
+**[standards.inquiryforge.tech](https://standards.inquiryforge.tech)** is a searchable, filterable view of every record, with a hierarchy browser and CSV export. The same data is available as read-only JSON at `https://standards.inquiryforge.tech/api/v1/`; see the [API guide](https://standards.inquiryforge.tech/api/). The site is built from `catalog.json` by `tools/build_site.py`. The InquiryForge server pulls this repository from GitHub every 15 minutes and publishes a fresh build when anything has changed (see [`deploy/vps`](deploy/vps/README.md)), and GitHub Actions checks the same build on every push.
 
 ## Browse all subjects
 

@@ -1,0 +1,19 @@
+[Unit]
+Description=Update the Michigan Standards site from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=standards
+Group=standards
+ExecStart=/opt/inquiryforge/standards-site/deploy/update-site.sh
+TimeoutStartSec=900
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=1500M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/inquiryforge/standards-site/src /opt/inquiryforge/standards-site/public /opt/inquiryforge/standards-site/state /opt/inquiryforge/standards-site/deploy/current-release.json

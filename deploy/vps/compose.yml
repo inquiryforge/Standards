@@ -1,0 +1,38 @@
+name: standards-site
+services:
+  web:
+    image: nginxinc/nginx-unprivileged@sha256:b9241c6e7b8e9a862f129d8d4199ab64b10390949a78bdd5603379b32c844083
+    container_name: standards-site
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp
+    volumes:
+      - ../public:/srv/public:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [edge]
+    logging:
+      driver: json-file
+      options: { max-size: 5m, max-file: '3' }
+    labels:
+      traefik.enable: 'true'
+      traefik.docker.network: web-inquiryforge
+      traefik.http.routers.standards-site.rule: Host(`standards.inquiryforge.tech`)
+      traefik.http.routers.standards-site.entrypoints: websecure
+      traefik.http.routers.standards-site.tls: 'true'
+      traefik.http.routers.standards-site.tls.certresolver: letsencrypt
+      traefik.http.routers.standards-site.service: standards-site
+      traefik.http.routers.standards-site-http.rule: Host(`standards.inquiryforge.tech`)
+      traefik.http.routers.standards-site-http.entrypoints: web
+      traefik.http.routers.standards-site-http.middlewares: redirect-to-https@file
+      traefik.http.routers.standards-site-http.service: standards-site
+      traefik.http.services.standards-site.loadbalancer.server.port: '8080'
+networks:
+  edge:
+    name: web-inquiryforge
+    external: true
