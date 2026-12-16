@@ -33,12 +33,27 @@ function fmtGrades(g) {
 }
 const fetchJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); };
 const qs = obj => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(obj)) if (v !== undefined && v !== null && v !== "") p.set(k, v); const s = p.toString(); return s ? "?" + s : "/"; };
+const DEFAULT_DESC = (document.querySelector("meta[name=description]") || {}).content || "";
+const setDesc = t => { const m = document.querySelector("meta[name=description]"); if (m) m.setAttribute("content", t || DEFAULT_DESC); };
 const setTitle = t => { document.title = (t ? t + ": " : "") + "Michigan Standards: InquiryForge"; };
 /* Shorten at a word boundary. */
 const clip = (s, n) => { s = String(s ?? "").trim(); if (s.length <= n) return s; const c = s.slice(0, n - 1); return c.slice(0, c.lastIndexOf(" ") > n * 0.6 ? c.lastIndexOf(" ") : c.length).replace(/[,;:\s-]+$/, "") + "…"; };
 /* Source headings arrive in capitals; show them as words. */
-const nice = s => { s = String(s ?? ""); return s === s.toUpperCase() && /[A-Z]{4}/.test(s) ? title(s.toLowerCase()) : s; };
+const SMALL_WORDS = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "in", "nor", "of", "on", "or", "the", "to", "vs", "with"]);
+const ACRONYMS = new Set(["whg", "ce", "bce", "us", "usa", "ush", "cte", "stem", "ela", "wida", "ii", "iii", "iv", "vi", "vii", "viii", "ix", "xi", "xii", "pe", "ap", "jrotc", "hvac", "ems", "cad", "cnc", "ccss", "mi", "mde", "k-12", "cg"]);
+/* Source headings arrive in capitals; show them as proper title case. */
+const nice = s => {
+  s = String(s ?? "").replace(/(\d)(ST|ND|RD|TH)\b/g, (m, d, t) => d + t.toLowerCase());
+  const letters = s.replace(/[^A-Za-z]/g, "");
+  if (letters.length < 6 || (s.replace(/[^A-Z]/g, "").length / letters.length) < 0.8) return s;
+  return s.toLowerCase().replace(/[a-z0-9][a-z0-9'’\-\/&.]*/g, (w, i) => {
+    if (ACRONYMS.has(w) || (/\d/.test(w) && /[a-z]/.test(w) && w.length <= 6)) return w.toUpperCase();
+    if (i > 0 && SMALL_WORDS.has(w)) return w;
+    return (w.charAt(0).toUpperCase() + w.slice(1)).replace(/-([a-z])/g, (m, c) => "-" + c.toUpperCase());
+  });
+};
 const ico = (n, c = "") => `<svg class="i ${c}" aria-hidden="true" focusable="false"><use href="icons.svg#${n}"></use></svg>`;
+const rowInner = (x, n) => (x.c ? `<span class="c">${esc(x.c)}</span>` : "") + `<span class="t">${esc(clip(x.lab, n))}${x.desc ? `<small>${esc(clip(x.desc, 180))}</small>` : ""}</span>`;
 const gradeLabel = g => !g || !g.length ? "No grade" : g.length === 1 ? (g[0] === 0 ? "Kindergarten" : "Grade " + g[0]) : "Grades " + fmtGrades(g);
 const csvCell = v => { v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 
@@ -65,6 +80,8 @@ function loadRows(onProgress) {
         r.sub = s.slug;
         r.si = SUBJ_IDX.get(s.slug);
         r.text = r.x || r.t;
+        r.lab = nice(r.hd ? r.t : r.text);
+        r.desc = r.hd ? (r.x || "") : "";
         r.area = r.a !== undefined ? d.areas[r.a] : "";
         r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
         r.h = ((r.c || "") + " " + r.t + " " + (r.x || "")).toLowerCase();
@@ -177,7 +194,7 @@ function filterRows(st) {
     rel: (a, b) => b.sc - a.sc || a.idx - b.idx,
     order: (a, b) => a.idx - b.idx,
     code: (a, b) => coll.compare(a.c || "", b.c || "") || a.idx - b.idx,
-    title: (a, b) => coll.compare(a.text, b.text),
+    title: (a, b) => coll.compare(a.lab, b.lab),
     subject: (a, b) => a.si - b.si || a.idx - b.idx,
     grade: (a, b) => a.gmin - b.gmin || a.idx - b.idx,
     type: (a, b) => TYPE_ORDER.indexOf(a.k) - TYPE_ORDER.indexOf(b.k) || a.idx - b.idx,
@@ -323,10 +340,10 @@ function renderBrowse(st) {
   const rowsHtml = slice.map(r => {
     const subj = META.subjects[r.si];
     const trail = [r.cluster, r.area].filter(Boolean).join(", ");
-    const txt = r.text.length > 520 ? r.text.slice(0, 520) + "…" : r.text;
+    const txt = r.lab.length > 520 ? r.lab.slice(0, 520) + "…" : r.lab;
     return `<tr>
       <td class="code"><a href="${qs({id: r.i})}">${highlight(r.c || "No Code", terms)}</a></td>
-      <td class="stmt"><a href="${qs({id: r.i})}"><span class="clamp">${highlight(txt, terms)}</span></a>${trail ? `<div class="trail">${esc(trail)}</div>` : ""}</td>
+      <td class="stmt"><a href="${qs({id: r.i})}"><span class="clamp${r.hd ? " hd" : ""}">${highlight(txt, terms)}</span></a>${r.desc ? `<div class="desc">${highlight(clip(r.desc, 260), terms)}</div>` : ""}${trail ? `<div class="trail">${esc(trail)}</div>` : ""}</td>
       ${oneS ? "" : `<td class="nowrap"><span class="swatch" style="background:${COLORS[r.si % COLORS.length]}"></span>${esc(subj.name)}</td>`}
       <td class="nowrap">${esc(fmtGrades(r.g))}</td>
       <td class="muted nowrap">${esc(TYPE_LABEL[r.k])}</td>
@@ -397,8 +414,8 @@ function browseEvents() {
 }
 function exportCSV() {
   const out = document.getElementById("results")._export || [];
-  const head = ["id", "code", "subject", "edition", "grades", "record_type", "status", "area", "statement"];
-  const lines = [head.join(",")].concat(out.map(r => [r.i, r.c, META.subjects[r.si].name, r.e, fmtGrades(r.g), r.k, r.s, r.area, r.text].map(csvCell).join(",")));
+  const head = ["id", "code", "subject", "edition", "grades", "record_type", "status", "area", "statement", "description"];
+  const lines = [head.join(",")].concat(out.map(r => [r.i, r.c, META.subjects[r.si].name, r.e, fmtGrades(r.g), r.k, r.s, r.area, r.lab, r.desc].map(csvCell).join(",")));
   const blob = new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "michigan-standards.csv"; a.click();
@@ -418,35 +435,42 @@ async function viewRecord() {
   const sibs = r.p ? KIDS.get(r.p) || [] : [];
   const parent = r.p ? BY_ID.get(r.p) : null;
   const at = sibs.indexOf(r), prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
-  setTitle((r.c ? r.c + " " : "") + r.text.slice(0, 70));
+  setTitle((r.c ? r.c + " " : "") + r.lab.slice(0, 70));
   const groupName = x => /^Grouping for /i.test(x.t) ? (x.c || x.t) : nice(x.t);
   const isCte = r.sub === "career-technical-education";
   const crumbs = [`<a href="/">Standards</a>`, `<a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a>`]
     .concat(anc.filter(a => a.d > (isCte ? 2 : 3)).map(a => `<a href="${qs({id: a.i})}">${esc(clip(groupName(a), 42))}</a>`));
+  const upRow = parent && parent.d > (isCte ? 2 : 3) ? parent : null;
+  const back = `<a class="crumb-back" href="${upRow ? qs({id: upRow.i}) : qs({v: "browse", s: r.sub})}">${ico("arrow-left")}<span>${esc(upRow ? clip(groupName(upRow), 60) : subj.name)}</span></a>`;
   const apiUrl = `${SITE}/api/v1/standards/${r.i}.json`;
   const permalink = `${SITE}/${qs({id: r.i})}`;
-  const kidsHtml = kids.slice(0, 250).map(k => `<a href="${qs({id: k.i})}"><span class="c">${esc(k.c || "")}</span><span>${esc(clip(k.text, 240))}</span></a>`).join("");
+  const kidsHtml = kids.slice(0, 250).map(k => `<a href="${qs({id: k.i})}"${k.c ? "" : ' class="nocode"'}>${rowInner(k, 240)}</a>`).join("");
   const stClass = r.s === "active" ? "ok" : r.s === "structural" ? "structural" : "na";
-  const size = r.text.length <= 100 ? "short" : r.text.length <= 240 ? "mid" : "long";
+  /* A named heading shows its title, with its text as the description. A statement shows its first paragraph, with the rest (such as examples) below. */
+  const paras = (r.hd ? r.desc : r.text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  const lead = r.hd ? r.lab : (paras.shift() || r.lab);
+  const more = paras;
+  const size = lead.length <= 100 ? "short" : lead.length <= 240 ? "mid" : "long";
+  setDesc(clip(`${subj.name}, ${gradeLabel(r.g)}: ${lead}`, 158));
 
   let sibHtml = "";
   if (sibs.length > 1) {
     const span = 12, lo = Math.max(0, Math.min(at - 5, sibs.length - span)), hi = Math.min(sibs.length, lo + span);
     const rows = sibs.slice(lo, hi).map(s => {
-      const inner = `<span class="c">${esc(s.c || "")}</span><span>${esc(clip(s.text, 150))}</span>`;
-      return s === r ? `<div class="here" aria-current="true">${inner}</div>` : `<a href="${qs({id: s.i})}">${inner}</a>`;
+      const inner = rowInner(s, 150), nc = s.c ? "" : " nocode";
+      return s === r ? `<div class="here${nc}" aria-current="true">${inner}</div>` : `<a href="${qs({id: s.i})}"${s.c ? "" : ' class="nocode"'}>${inner}</a>`;
     }).join("");
     sibHtml = `<section class="section"><h2>In This Group</h2>${parent ? `<p class="sub">${esc(clip(groupName(parent), 90))}: ${nf.format(sibs.length)} records</p>` : ""}<div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</section>`;
   }
-  const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.text, 140))}">${ico("arrow-left")}${esc(prev.c || "Previous")}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.text, 140))}">${esc(next.c || "Next")}${ico("arrow-right")}</a>` : ""}</nav>` : "";
+  const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.lab, 140))}">${ico("arrow-left")}${esc(prev.c || clip(prev.lab, 24))}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.lab, 140))}">${esc(next.c || clip(next.lab, 24))}${ico("arrow-right")}</a>` : ""}</nav>` : "";
 
   app.innerHTML = `<div class="wrap rec" style="--scope:${COLORS[r.si % COLORS.length]}">
-    <nav class="crumbs" aria-label="Breadcrumb">${crumbs.join('<span class="sep">/</span>')}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><div class="crumbs-full">${crumbs.join('<span class="sep">/</span>')}</div>${back}</nav>
     <div class="rec-grid">
       <article>
         <header class="rec-head">
           ${r.c ? `<span class="code">${esc(r.c)}</span>` : ""}
-          <h1 class="${size}">${esc(r.text)}</h1>
+          <h1 class="${size}">${esc(lead)}</h1>${more.length ? `<div class="rec-more">${more.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
           <div class="meta"><span class="badge ${stClass}">${esc(STATUS_LABEL[r.s] || r.s)}</span><span class="badge">${esc(gradeLabel(r.g))}</span>${r.e ? `<span class="badge">${esc(r.e)} Edition</span>` : ""}${nav}</div>
         </header>
         <div id="extra"></div>
@@ -511,7 +535,7 @@ async function viewTree() {
   const mk = r => {
     const kids = KIDS.get(r.i) || [];
     const li = document.createElement("li");
-    li.innerHTML = `<div class="tn">${kids.length ? `<button type="button" aria-expanded="false" aria-label="Expand">${ico("caret-right")}</button>` : `<span class="sp"></span>`}<div class="lbl">${r.c ? `<span class="cc">${esc(r.c)}</span>` : ""}<a href="${qs({id: r.i})}">${esc(r.text.length > 200 ? r.text.slice(0, 200) + "…" : r.text)}</a>${kids.length ? `<span class="ct">${nf.format(kids.length)} ${kids.length === 1 ? "Item" : "Items"}</span>` : ""}</div></div>`;
+    li.innerHTML = `<div class="tn">${kids.length ? `<button type="button" aria-expanded="false" aria-label="Expand">${ico("caret-right")}</button>` : `<span class="sp"></span>`}<div class="lbl">${r.c ? `<span class="cc">${esc(r.c)}</span>` : ""}<a href="${qs({id: r.i})}">${esc(clip(r.lab, 200))}</a>${kids.length ? `<span class="ct">${nf.format(kids.length)} ${kids.length === 1 ? "Item" : "Items"}</span>` : ""}</div></div>`;
     li._row = r;
     return li;
   };
@@ -548,6 +572,7 @@ async function viewTree() {
 function route() {
   const st = readState();
   document.body.dataset.view = st.v;
+  setDesc("");
   document.querySelectorAll("[data-nav]").forEach(a => a.removeAttribute("aria-current"));
   const nav = {overview: "overview", browse: "browse", tree: "tree", rec: "browse"}[st.v];
   const el = document.querySelector(`[data-nav="${nav}"]`); if (el) el.setAttribute("aria-current", "page");

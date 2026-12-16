@@ -192,6 +192,8 @@ def main():
                 row["r"] = r["record_role"]
             if r.get("proficiency"):
                 row["f"] = r["proficiency"]
+            if r.get("title_origin") != "statement-excerpt" and r["title"] != r["text"]:
+                row["hd"] = 1  # the title is the record's name; text is its description
             rows.append(row)
         write_json(out / "data" / f"{slug}.json", {
             "areas": [a["title"] for a in meta["areas"]],
