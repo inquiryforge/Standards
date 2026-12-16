@@ -47,3 +47,5 @@ mv -T /opt/inquiryforge/standards-site/public/.current.new /opt/inquiryforge/sta
 ```
 
 Stop updating (keeps serving the current release): `sudo systemctl disable --now standards-site-update.timer`
+
+Status: live since 16/12/2026 at https://standards.inquiryforge.tech, registered on the server as inquiry-forge.standards-site.
