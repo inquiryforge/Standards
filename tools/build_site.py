@@ -91,6 +91,8 @@ def main():
             "depth": len(ch),
             "area_id": ch[3]["id"] if len(ch) > 3 else None,
             "cluster_id": ch[2]["id"] if len(ch) > 2 and r["subject"] == "career-technical-education" else None,
+            # A high school course (or strand): the node directly under a high school area.
+            "course_id": ch[4]["id"] if len(ch) > 4 and re.search(r"high school|grades? 9", ch[3]["title"], re.I) else None,
         }
 
     generated = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
@@ -121,6 +123,7 @@ def main():
         rec["depth"] = d["depth"]
         rec["area"] = by_id[d["area_id"]]["title"] if d["area_id"] else None
         rec["cluster"] = by_id[d["cluster_id"]]["title"] if d["cluster_id"] else None
+        rec["course"] = by_id[d["course_id"]]["title"] if d["course_id"] else None
         rec["ancestors"] = [{"id": a["id"], "code": a["code"], "title": a["title"], "node_type": a["node_type"]} for a in ch[:-1]]
         rec["links"] = links
         rec["api_url"] = f"{API}/standards/{r['id']}.json"
@@ -144,6 +147,8 @@ def main():
         area_index = {a: i for i, a in enumerate(area_ids)}
         cluster_ids = sorted({derived[r["id"]]["cluster_id"] for r in recs if derived[r["id"]]["cluster_id"]}, key=lambda a: by_id[a]["title"].lower())
         cluster_index = {a: i for i, a in enumerate(cluster_ids)}
+        course_ids = sorted({derived[r["id"]]["course_id"] for r in recs if derived[r["id"]]["course_id"]}, key=lambda a: by_id[a]["title"].lower())
+        course_index = {a: i for i, a in enumerate(course_ids)}
         meta = {
             "slug": slug,
             "name": SUBJECT_NAMES.get(slug, slug),
@@ -162,6 +167,8 @@ def main():
         }
         if cluster_ids:
             meta["clusters"] = [{"id": c, "title": by_id[c]["title"]} for c in cluster_ids]
+        if course_ids:
+            meta["courses"] = [{"id": c, "title": by_id[c]["title"]} for c in course_ids]
         subject_meta.append(meta)
         matrix[slug] = meta["grades"]
 
@@ -188,6 +195,8 @@ def main():
                 row["a"] = area_index[d["area_id"]]
             if d["cluster_id"] is not None:
                 row["l"] = cluster_index[d["cluster_id"]]
+            if d["course_id"] is not None:
+                row["o"] = course_index[d["course_id"]]
             if r.get("record_role"):
                 row["r"] = r["record_role"]
             if r.get("proficiency"):
@@ -198,6 +207,7 @@ def main():
         write_json(out / "data" / f"{slug}.json", {
             "areas": [a["title"] for a in meta["areas"]],
             "clusters": [c["title"] for c in meta.get("clusters", [])],
+            "courses": [c["title"] for c in meta.get("courses", [])],
             "rows": rows,
         })
 

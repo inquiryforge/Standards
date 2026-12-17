@@ -16,7 +16,7 @@ const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:"base"});
 const nf = new Intl.NumberFormat("en-US");
 
 let META = null, ROWS = [], BY_ID = new Map(), KIDS = new Map(), SUBJ = new Map(), SUBJ_IDX = new Map();
-let rowsPromise = null;
+let rowsPromise = null, rowsReady = false;
 
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -155,6 +155,7 @@ function loadRows(onProgress) {
         }
         r.area = r.a !== undefined ? d.areas[r.a] : "";
         r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
+        r.course = r.o !== undefined && d.courses ? tcase(d.courses[r.o]) : "";
         r.h = ((r.c || "") + " " + r.t + " " + (r.x || "")).toLowerCase();
         r.ck = (r.c || "").toLowerCase();
         r.gmin = r.g.length ? Math.min(...r.g) : 99;
@@ -164,6 +165,7 @@ function loadRows(onProgress) {
       }
     }
     for (const r of ROWS) if (r.p) { let a = KIDS.get(r.p); if (!a) KIDS.set(r.p, a = []); a.push(r); }
+    rowsReady = true;
     return ROWS;
   })();
   return rowsPromise;
@@ -171,7 +173,7 @@ function loadRows(onProgress) {
 function ancestors(r) { const out = []; let p = r.p && BY_ID.get(r.p); while (p) { out.unshift(p); p = p.p && BY_ID.get(p.p); } return out; }
 
 /* ---------- URL state ---------- */
-const SETS = ["s", "g", "t", "e", "st", "a", "cl", "ro"];
+const SETS = ["s", "g", "t", "e", "st", "a", "co", "cl", "ro"];
 function readState() {
   const p = new URLSearchParams(location.search), st = {};
   st.v = p.get("v") || (p.get("id") ? "rec" : "overview");
@@ -216,7 +218,7 @@ function parseQuery(q) {
 function filterRows(st) {
   const terms = parseQuery(st.q);
   const multi = st.s.size === 1;
-  const counts = {s: new Map(), g: new Map(), t: new Map(), e: new Map(), st: new Map(), a: new Map(), cl: new Map(), ro: new Map(), leaf: 0};
+  const counts = {s: new Map(), g: new Map(), t: new Map(), e: new Map(), st: new Map(), a: new Map(), co: new Map(), cl: new Map(), ro: new Map(), leaf: 0};
   const out = [];
   const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
   for (const r of ROWS) {
@@ -228,6 +230,7 @@ function filterRows(st) {
       e: !st.e.size || st.e.has(r.e || "none"),
       st: !st.st.size || st.st.has(r.s),
       a: !st.a.size || st.a.has(r.area),
+      co: !st.co.size || st.co.has(r.course),
       cl: !st.cl.size || st.cl.has(r.cluster),
       ro: !st.ro.size || st.ro.has(r.r || ""),
       leaf: !st.leaf || r.n === 0,
@@ -242,6 +245,7 @@ function filterRows(st) {
     if (need("e")) bump(counts.e, r.e || "none");
     if (need("st")) bump(counts.st, r.s);
     if (need("a") && r.area) bump(counts.a, r.area);
+    if (need("co") && r.course) bump(counts.co, r.course);
     if (need("cl") && r.cluster) bump(counts.cl, r.cluster);
     if (need("ro") && r.r) bump(counts.ro, r.r);
     if (need("leaf") && r.n === 0) counts.leaf++;
@@ -341,7 +345,7 @@ async function viewOverview() {
 const openGroups = new Set(["s", "g", "t"]);
 async function viewBrowse() {
   setTitle("Browse");
-  app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
+  if (!rowsReady) app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
   await loadRows((d, n) => { const p = document.getElementById("prog"); if (p) p.textContent = `Loading the standards, ${d} of ${n} subjects.`; });
   const st = readState();
   app.innerHTML = `<div class="wrap browse">
@@ -350,6 +354,52 @@ async function viewBrowse() {
   </div>`;
   renderBrowse(st);
 }
+/* ---------- styled dropdowns: a button and listbox that stand in for each native select ---------- */
+function enhanceSelects(root) {
+  root.querySelectorAll("select:not([data-cs])").forEach(sel => {
+    sel.dataset.cs = "1";
+    const wrap = document.createElement("div"); wrap.className = "cs";
+    const lab = sel.labels && sel.labels[0];
+    const name = sel.getAttribute("aria-label") || (lab ? [...lab.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(" ").trim() || lab.textContent.trim() : "");
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "cs-btn";
+    btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); if (name) btn.setAttribute("aria-label", name);
+    const list = document.createElement("ul"); list.className = "cs-list"; list.setAttribute("role", "listbox"); list.hidden = true; list.tabIndex = -1;
+    sel.parentNode.insertBefore(wrap, sel); wrap.append(btn, sel, list);
+    sel.classList.add("cs-native"); sel.tabIndex = -1; sel.setAttribute("aria-hidden", "true");
+    const opts = () => [...sel.options];
+    const iconFor = o => /^[a-z-]+$/.test(o.value) && SICON[o.value] ? sico(o.value) : "";
+    const paint = () => { const o = sel.options[sel.selectedIndex]; btn.innerHTML = `<span class="cs-val">${o ? iconFor(o) + esc(o.text) : ""}</span>${ico("caret-down", "cs-chev")}`; };
+    let act = 0, typed = "", typedAt = 0;
+    const fill = () => { list.innerHTML = opts().map((o, i) => `<li role="option" id="${(sel.id || "cs") + "-o" + i}" data-i="${i}" aria-selected="${i === sel.selectedIndex}">${iconFor(o)}<span>${esc(o.text)}</span></li>`).join(""); };
+    const mark = (i, scroll) => { act = Math.max(0, Math.min(opts().length - 1, i)); list.querySelectorAll("li").forEach((li, k) => li.classList.toggle("act", k === act)); const li = list.children[act]; if (li) { btn.setAttribute("aria-activedescendant", li.id); if (scroll) li.scrollIntoView({block: "nearest"}); } };
+    const close = focus => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.removeAttribute("aria-activedescendant"); if (focus) btn.focus(); };
+    const open = () => { fill(); list.hidden = false; btn.setAttribute("aria-expanded", "true"); mark(sel.selectedIndex, true); };
+    const choose = i => { close(true); if (i !== sel.selectedIndex) { sel.selectedIndex = i; paint(); sel.dispatchEvent(new Event("change", {bubbles: true})); } };
+    btn.addEventListener("click", () => list.hidden ? open() : close(false));
+    list.addEventListener("mousedown", e => e.preventDefault());
+    list.addEventListener("click", e => { const li = e.target.closest("li"); if (li) choose(+li.dataset.i); });
+    list.addEventListener("mousemove", e => { const li = e.target.closest("li"); if (li && +li.dataset.i !== act) mark(+li.dataset.i, false); });
+    btn.addEventListener("keydown", e => {
+      const isOpen = !list.hidden, n = opts().length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!isOpen) return open(); mark(act + (e.key === "ArrowDown" ? 1 : -1), true); }
+      else if (e.key === "Home" && isOpen) { e.preventDefault(); mark(0, true); }
+      else if (e.key === "End" && isOpen) { e.preventDefault(); mark(n - 1, true); }
+      else if ((e.key === "Enter" || e.key === " ") && isOpen) { e.preventDefault(); choose(act); }
+      else if (e.key === "Escape" && isOpen) { e.preventDefault(); close(true); }
+      else if (e.key === "Tab" && isOpen) close(false);
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== " ") {
+        const now = Date.now(); typed = (now - typedAt > 700 ? "" : typed) + e.key.toLowerCase(); typedAt = now;
+        const hit = opts().findIndex(o => o.text.toLowerCase().startsWith(typed));
+        if (hit >= 0) { if (!isOpen) open(); mark(hit, true); }
+      }
+    });
+    btn.addEventListener("blur", () => { setTimeout(() => { if (!list.hidden && document.activeElement !== btn) close(false); }, 0); });
+    paint();
+  });
+}
+document.addEventListener("mousedown", e => { document.querySelectorAll(".cs-list:not([hidden])").forEach(l => { if (!l.parentNode.contains(e.target)) { l.hidden = true; const b = l.parentNode.querySelector(".cs-btn"); if (b) b.setAttribute("aria-expanded", "false"); } }); });
+new MutationObserver(() => enhanceSelects(app)).observe(app, {childList: true, subtree: true});
+
 function optList(key, items, st, counts, labelFn) {
   return items.map(([val, label]) => {
     const n = counts.get(val) || 0, on = st[key].has(val);
@@ -372,6 +422,7 @@ function renderBrowse(st) {
   const roleItems = [...new Set([...counts.ro.keys(), ...st.ro])].sort().map(x => [x, title(x)]);
   const oneSubj = st.s.size === 1 ? SUBJ.get([...st.s][0]) : null;
   const areaItems = oneSubj ? oneSubj.areas.map(a => [a.title, a.title]) : [];
+  const courseItems = oneSubj && oneSubj.courses ? [...new Set(oneSubj.courses.map(c => tcase(c.title)))].map(t => [t, t]) : [];
   const clusterItems = oneSubj && oneSubj.clusters ? oneSubj.clusters.map(c => [c.title, c.title]) : [];
   const grades = Array.from({length: 13}, (_, g) => {
     const n = counts.g.get(g) || 0, on = st.g.has(g);
@@ -385,6 +436,7 @@ function renderBrowse(st) {
     ${group("e", "Edition", `<div class="opts">${optList("e", edItems, st, counts.e)}</div>`)}
     ${group("st", "Status", `<div class="opts">${optList("st", stItems, st, counts.st)}</div>`)}
     ${areaItems.length ? group("a", "Area", `<div class="opts">${optList("a", areaItems, st, counts.a)}</div>`) : ""}
+    ${courseItems.length ? group("co", st.s.has("social-studies") ? "High School Course" : "High School Topic", `<div class="opts">${optList("co", courseItems, st, counts.co)}</div>`) : ""}
     ${clusterItems.length ? group("cl", "Career Cluster", `<div class="opts">${optList("cl", clusterItems, st, counts.cl)}</div>`) : ""}
     ${roleItems.length ? group("ro", "Record Role", `<div class="opts">${optList("ro", roleItems, st, counts.ro)}</div>`) : ""}
     ${group("leaf", "Hierarchy", `<label class="opt"><input type="checkbox" data-leaf="1" data-fk="leaf" ${st.leaf ? "checked" : ""}><span>Only Records Without Children</span><span class="n">${nf.format(counts.leaf)}</span></label>`)}
@@ -399,7 +451,7 @@ function renderBrowse(st) {
   const th = (key, label) => `<th scope="col" ${sortKey === key ? `aria-sort="${st.dir === "desc" ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${key}">${label}${sortKey === key ? ico(st.dir === "desc" ? "arrow-down" : "arrow-up") : ""}</button></th>`;
   const chips = [];
   if (st.q) chips.push(["q", "", `Search: ${st.q}`]);
-  for (const k of ["s", "g", "t", "e", "a", "cl", "ro"]) for (const v of st[k]) {
+  for (const k of ["s", "g", "t", "e", "a", "co", "cl", "ro"]) for (const v of st[k]) {
     const lab = k === "s" ? SUBJ.get(v)?.name : k === "g" ? "Grade " + glab(+v) : k === "t" ? TYPE_LABEL[v] : k === "ro" ? title(v) : v === "none" ? "Edition not stated" : k === "e" ? "Edition " + v : v;
     chips.push([k, v, lab]);
   }
@@ -409,7 +461,7 @@ function renderBrowse(st) {
   const oneS = st.s.size === 1;
   const rowsHtml = slice.map(r => {
     const subj = META.subjects[r.si];
-    const trail = [r.cluster, r.area].filter(Boolean).join(", ");
+    const trail = [r.cluster, r.area, r.course].filter(Boolean).join(", ");
     const txt = r.lab.length > 520 ? r.lab.slice(0, 520) + "…" : r.lab;
     return `<tr style="--rc:${COLORS[r.si % COLORS.length]}">
       <td class="code"><a href="${qs({id: r.i})}">${highlight(r.c || "No Code", terms)}</a></td>
@@ -457,7 +509,7 @@ function browseEvents() {
     if (t.id === "nsel") { st.n = +t.value; st.pg = 1; return go(stateToURL(st)); }
     if (t.dataset.leaf) { st.leaf = t.checked; st.pg = 1; return go(stateToURL(st)); }
     if (t.dataset.f) { const set = st[t.dataset.f]; t.checked ? set.add(t.value) : set.delete(t.value);
-      if (t.dataset.f === "s") { st.a.clear(); st.cl.clear(); }
+      if (t.dataset.f === "s") { st.a.clear(); st.co.clear(); st.cl.clear(); }
       st.pg = 1; go(stateToURL(st)); }
   });
   let timer;
@@ -495,7 +547,7 @@ function exportCSV() {
 /* ---------- views: record ---------- */
 async function viewRecord() {
   const st = readState();
-  app.innerHTML = `<div class="wrap"><p class="loading">Loading the record.</p></div>`;
+  if (!rowsReady) app.innerHTML = `<div class="wrap"><p class="loading">Loading the record.</p></div>`;
   await loadRows();
   const r = BY_ID.get(st.id);
   if (!r) { setTitle("Not Found"); app.innerHTML = `<div class="wrap"><p class="empty">No record has the id ${esc(st.id)}. <a href="?v=browse">Browse all standards</a>.</p></div>`; return; }
@@ -531,12 +583,10 @@ async function viewRecord() {
 
   let sibHtml = "";
   if (sibs.length > 1) {
-    const span = 12, lo = Math.max(0, Math.min(at - 5, sibs.length - span)), hi = Math.min(sibs.length, lo + span);
-    const rows = sibs.slice(lo, hi).map(s => {
-      const inner = rowInner(s, 150), nc = s.c ? "" : " nocode";
-      return s === r ? `<div class="here${nc}" aria-current="true">${inner}</div>` : `<a href="${qs({id: s.i})}"${s.c ? "" : ' class="nocode"'}>${inner}</a>`;
-    }).join("");
-    sibHtml = `<section class="section"><details class="acc"><summary><span class="at"><span class="ah">Related Standards</span><span class="as">${parent ? `${withCode(parent, 90)}: ` : ""}${nf.format(sibs.length - 1)} others in the same group</span></span>${ico("caret-down")}</summary><div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</details></section>`;
+    const others = sibs.filter(x => x !== r);
+    const span = 12, lo = Math.max(0, Math.min(at - 5, others.length - span)), hi = Math.min(others.length, lo + span);
+    const rows = others.slice(lo, hi).map(s => `<a href="${qs({id: s.i})}"${s.c ? "" : ' class="nocode"'}>${rowInner(s, 150)}</a>`).join("");
+    sibHtml = `<section class="section"><details class="acc"><summary><span class="at"><span class="ah">Related Standards</span><span class="as">${parent ? `${withCode(parent, 90)}: ` : ""}${nf.format(others.length)} ${others.length === 1 ? "other" : "others"} in the same group</span></span>${ico("caret-down")}</summary><div class="kids">${rows}</div>${others.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(others.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</details></section>`;
   }
   const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.lab, 140))}">${ico("arrow-left")}${esc(prev.c || clip(prev.lab, 24))}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.lab, 140))}">${esc(next.c || clip(next.lab, 24))}${ico("arrow-right")}</a>` : ""}</nav>` : "";
 
@@ -570,6 +620,7 @@ async function viewRecord() {
           ${kids.length ? `<div><dt>Contains</dt><dd>${nf.format(kids.length)} ${kids.length === 1 ? "record" : "records"}</dd></div>` : ""}
           ${exGroups.length ? `<div><dt>Examples</dt><dd>${exGroups.reduce((n, g) => n + g.items.length, 0)} in ${exGroups.length} ${exGroups.length === 1 ? "group" : "groups"}</dd></div>` : ""}
           ${r.area ? `<div><dt>Area</dt><dd><a href="${qs({v: "browse", s: r.sub, a: r.area})}">${esc(r.area)}</a></dd></div>` : ""}
+          ${r.course ? `<div><dt>Course</dt><dd><a href="${qs({v: "browse", s: r.sub, co: r.course})}">${esc(r.course)}</a></dd></div>` : ""}
           ${r.cluster ? `<div><dt>Cluster</dt><dd>${esc(r.cluster)}</dd></div>` : ""}
           ${r.r ? `<div><dt>Role</dt><dd>${esc(title(r.r))}</dd></div>` : ""}
           ${r.f ? `<div><dt>Proficiency</dt><dd>${esc(r.f)}</dd></div>` : ""}
@@ -606,7 +657,7 @@ async function viewRecord() {
 /* ---------- views: hierarchy ---------- */
 async function viewTree() {
   setTitle("Hierarchy");
-  app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
+  if (!rowsReady) app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
   await loadRows();
   const st = readState();
   const slug = [...st.s][0] || META.subjects[0].slug;
