@@ -484,4 +484,20 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 .facts a.sbadge:hover{background:color-mix(in srgb,var(--sc) 18%,#fff)}
 .facts a.sbadge .i{color:var(--sc)}
 @media (max-width:720px){.cs-btn{min-height:2.75rem}.treebar .cs{min-width:0;width:100%}.cs-list li{padding:12px}}
+.treefilters{display:flex;flex-wrap:wrap;gap:var(--ds-space-3);align-items:center;margin:0 0 var(--ds-space-3)}
+.treefilters .field{flex:1 1 260px;max-width:380px;min-height:var(--ds-control)}
+.treefilters .cs{min-width:10.5rem}
+.treefilters .cs-btn{width:100%}
+.treefilters .cs-val{max-width:16rem}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:var(--ds-control);cursor:pointer}
+.chk input{width:1.125rem;height:1.125rem;accent-color:var(--ds-atlas-blue)}
+.treetools{display:flex;justify-content:space-between;align-items:center;gap:var(--ds-space-4);margin:0 0 var(--ds-space-3);flex-wrap:wrap}
+.treesum{margin:0;color:var(--ds-text-muted);font-size:.875rem}
+.treebtns{display:inline-flex;gap:var(--ds-space-4)}
+.tn.ctx .lbl a{color:var(--ds-text-muted)}
+.tn.ctx .cc{color:var(--ds-text-muted)}
+.tn mark{background:#ffe9a3;color:inherit;border-radius:2px}
+#tclear[hidden]{display:none}
+@media (max-width:720px){.treefilters .field{max-width:none;flex-basis:100%}.treefilters .cs{flex:1 1 9rem}}
 
+.table th{border-bottom:0;box-shadow:inset 0 -1px 0 var(--ds-border-strong)}

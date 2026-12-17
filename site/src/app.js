@@ -394,6 +394,7 @@ function enhanceSelects(root) {
       }
     });
     btn.addEventListener("blur", () => { setTimeout(() => { if (!list.hidden && document.activeElement !== btn) close(false); }, 0); });
+    sel.addEventListener("change", paint);
     paint();
   });
 }
@@ -659,19 +660,39 @@ async function viewTree() {
   setTitle("Hierarchy");
   if (!rowsReady) app.innerHTML = `<div class="wrap"><p class="loading" id="prog">Loading the standards.</p></div>`;
   await loadRows();
-  const st = readState();
+  const st = readState(), P = new URLSearchParams(location.search);
   const slug = [...st.s][0] || META.subjects[0].slug;
+  const subj = SUBJ.get(slug);
   const root = ROWS.find(r => r.sub === slug && r.d === 2);
+  const subjRows = ROWS.filter(r => r.sub === slug && r.d > 2);
+  const gradesHave = Array.from({length: 13}, (_, g) => g).filter(g => subjRows.some(r => r.g.includes(g)));
+  const typesHave = TYPE_ORDER.filter(t => subjRows.some(r => r.k === t));
+  const areas = [...new Set(subjRows.map(r => r.area).filter(Boolean))].sort((x, y) => coll.compare(x, y));
+  const courses = [...new Set(subjRows.map(r => r.course).filter(Boolean))].sort((x, y) => coll.compare(x, y));
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? "selected" : ""}>${esc(l)}</option>`;
+  const f0 = {q: st.q, g: [...st.g][0] ?? "", t: [...st.t][0] || "", a: [...st.a][0] || "", co: [...st.co][0] || "", only: P.get("only") === "1"};
   app.innerHTML = `<div class="wrap treewrap">
     <h1>Hierarchy</h1>
     <div class="treebar"><label for="tsub" class="skip">Subject</label><select id="tsub">${META.subjects.map(s => `<option value="${s.slug}" ${s.slug === slug ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
     <a class="btn" href="${qs({v: "browse", s: slug})}">Browse as a Table</a></div>
+    <div class="treefilters" id="tf" role="search" aria-label="Filter this hierarchy">
+      <input class="field" id="tq2" type="search" placeholder="Find in ${esc(subj.name)}" aria-label="Find in this hierarchy" value="${esc(f0.q)}" autocomplete="off">
+      <select id="tg" aria-label="Grade">${opt("", "Any Grade", f0.g)}${gradesHave.map(g => opt(g, g === 0 ? "Kindergarten" : "Grade " + g, f0.g)).join("")}</select>
+      <select id="tt" aria-label="Record Type">${opt("", "Any Record Type", f0.t)}${typesHave.map(t => opt(t, TYPE_LABEL[t], f0.t)).join("")}</select>
+      ${areas.length > 1 ? `<select id="ta" aria-label="Area">${opt("", "Any Area", f0.a)}${areas.map(x => opt(x, clip(x, 60), f0.a)).join("")}</select>` : ""}
+      ${courses.length ? `<select id="tc" aria-label="${subj.slug === "social-studies" ? "High School Course" : "High School Topic"}">${opt("", subj.slug === "social-studies" ? "Any High School Course" : "Any High School Topic", f0.co)}${courses.map(x => opt(x, clip(x, 60), f0.co)).join("")}</select>` : ""}
+      <label class="chk"><input type="checkbox" id="tonly" ${f0.only ? "checked" : ""}><span>Active Standards Only</span></label>
+      <button type="button" class="linkbtn" id="tclear">Clear Filters</button>
+    </div>
+    <div class="treetools"><p class="treesum" id="tsum" role="status" aria-live="polite"></p><span class="treebtns"><button type="button" class="linkbtn" id="texp">Expand All</button><button type="button" class="linkbtn" id="tcol">Collapse All</button></span></div>
     <div class="card treecard"><ul class="tree" id="tree"></ul></div></div>`;
-  const tree = document.getElementById("tree");
+  const tree = document.getElementById("tree"), sum = document.getElementById("tsum");
+  let kidsOf = r => KIDS.get(r.i) || [], hits = null, terms = [];
   const mk = r => {
-    const kids = KIDS.get(r.i) || [];
+    const kids = kidsOf(r);
     const li = document.createElement("li");
-    li.innerHTML = `<div class="tn">${kids.length ? `<button type="button" aria-expanded="false" aria-label="Expand">${ico("caret-right")}</button>` : `<span class="sp"></span>`}<div class="lbl">${r.c ? `<span class="cc">${esc(r.c)}</span>` : ""}<a href="${qs({id: r.i})}">${esc(clip(r.lab, 200))}</a>${kids.length ? `<span class="ct">${nf.format(kids.length)} ${kids.length === 1 ? "Item" : "Items"}</span>` : ""}</div></div>`;
+    const ctx = hits && !hits.has(r.i);
+    li.innerHTML = `<div class="tn${ctx ? " ctx" : ""}">${kids.length ? `<button type="button" aria-expanded="false" aria-label="Expand">${ico("caret-right")}</button>` : `<span class="sp"></span>`}<div class="lbl">${r.c ? `<span class="cc">${terms.length && !ctx ? highlight(r.c, terms) : esc(r.c)}</span>` : ""}<a href="${qs({id: r.i})}">${terms.length && !ctx ? highlight(clip(r.lab, 200), terms) : esc(clip(r.lab, 200))}</a>${kids.length ? `<span class="ct">${nf.format(kids.length)} ${kids.length === 1 ? "Item" : "Items"}</span>` : ""}</div></div>`;
     li._row = r;
     return li;
   };
@@ -679,7 +700,7 @@ async function viewTree() {
     const b = li.querySelector(":scope > .tn > button");
     if (!b || li._open) return;
     const ul = document.createElement("ul");
-    (KIDS.get(li._row.i) || []).forEach(k => ul.appendChild(mk(k)));
+    kidsOf(li._row).forEach(k => ul.appendChild(mk(k)));
     li.appendChild(ul); li._open = true;
     b.innerHTML = ico("caret-down"); b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-label", "Collapse");
   };
@@ -688,20 +709,69 @@ async function viewTree() {
     li.querySelector(":scope > ul")?.remove(); li._open = false;
     b.innerHTML = ico("caret-right"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-label", "Expand");
   };
-  (KIDS.get(root.i) || []).forEach(k => tree.appendChild(mk(k)));
-  if (tree.children.length === 1) expand(tree.firstElementChild);
+  const expandDeep = ul => { for (const li of [...ul.children]) { expand(li); const c = li.querySelector(":scope > ul"); if (c) expandDeep(c); } };
+  const read = () => ({
+    q: document.getElementById("tq2").value.trim(), g: document.getElementById("tg").value, t: document.getElementById("tt").value,
+    a: document.getElementById("ta")?.value || "", co: document.getElementById("tc")?.value || "", only: document.getElementById("tonly").checked,
+  });
+  const urlFor = f => { const o = {v: "tree", s: slug}; if (f.q) o.q = f.q; if (f.g !== "") o.g = f.g; if (f.t) o.t = f.t; if (f.a) o.a = f.a; if (f.co) o.co = f.co; if (f.only) o.only = "1"; return qs(o); };
+  let first = true;
+  const draw = () => {
+    const f = read();
+    history.replaceState(null, "", urlFor(f));
+    terms = parseQuery(f.q);
+    const on = !!(f.q || f.g !== "" || f.t || f.a || f.co || f.only);
+    tree.innerHTML = "";
+    document.getElementById("tclear").hidden = !on;
+    if (!on) {
+      hits = null; kidsOf = r => KIDS.get(r.i) || [];
+      (KIDS.get(root.i) || []).forEach(k => tree.appendChild(mk(k)));
+      if (tree.children.length === 1) expand(tree.firstElementChild);
+      sum.textContent = `${nf.format(subjRows.length)} records in ${subj.name}.`;
+      if (first && st.focus && BY_ID.has(st.focus)) {
+        const chain = [...ancestors(BY_ID.get(st.focus)), BY_ID.get(st.focus)].filter(a => a.d > 2);
+        let ul = tree, li = null;
+        for (const a of chain) {
+          li = [...ul.children].find(x => x._row && x._row.i === a.i);
+          if (!li) break;
+          if (a !== chain[chain.length - 1]) { expand(li); ul = li.querySelector(":scope > ul"); }
+        }
+        if (li) { li.querySelector(".lbl a").style.fontWeight = "700"; li.scrollIntoView({block: "center"}); }
+      }
+      first = false;
+      return;
+    }
+    first = false;
+    const g = f.g === "" ? null : +f.g;
+    const matches = subjRows.filter(r =>
+      (!terms.length || terms.every(t => r.h.includes(t))) && (g === null || r.g.includes(g)) && (!f.t || r.k === f.t) &&
+      (!f.a || r.area === f.a) && (!f.co || r.course === f.co) && (!f.only || r.s === "active"));
+    hits = new Set(matches.map(r => r.i));
+    const vis = new Set(hits);
+    for (const r of matches) for (const a of ancestors(r)) if (a.d > 2) vis.add(a.i);
+    kidsOf = r => (KIDS.get(r.i) || []).filter(k => vis.has(k.i));
+    kidsOf(root).forEach(k => tree.appendChild(mk(k)));
+    if (matches.length <= 600) expandDeep(tree); else [...tree.children].forEach(expand);
+    sum.textContent = matches.length ? `${nf.format(matches.length)} matching ${matches.length === 1 ? "record" : "records"} in ${subj.name}${matches.length > 600 ? ". Narrow the filters to open them all." : "."}` : `No records match. Clear a filter to see more.`;
+  };
+  let timer;
+  document.getElementById("tf").addEventListener("input", e => { if (e.target.id === "tq2") { clearTimeout(timer); timer = setTimeout(draw, 160); } });
+  document.getElementById("tf").addEventListener("change", draw);
+  document.getElementById("tclear").addEventListener("click", () => {
+    document.getElementById("tq2").value = ""; document.getElementById("tonly").checked = false;
+    for (const id of ["tg", "tt", "ta", "tc"]) { const el = document.getElementById(id); if (el) { el.selectedIndex = 0; el.dispatchEvent(new Event("change", {bubbles: false})); } }
+    draw();
+    document.getElementById("tq2").focus();
+  });
+  document.getElementById("texp").addEventListener("click", () => {
+    const n = hits ? tree.querySelectorAll("li").length : subjRows.length;
+    if (!hits && subjRows.length > 3000) { sum.textContent = `${nf.format(subjRows.length)} records is too many to open at once. Use the filters to narrow it first.`; return; }
+    expandDeep(tree);
+  });
+  document.getElementById("tcol").addEventListener("click", () => { for (const li of [...tree.children]) if (li._open) collapse(li); });
   tree.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const li = b.closest("li"); li._open ? collapse(li) : expand(li); });
   document.getElementById("tsub").addEventListener("change", e => go(qs({v: "tree", s: e.target.value})));
-  if (st.focus && BY_ID.has(st.focus)) {
-    const chain = [...ancestors(BY_ID.get(st.focus)), BY_ID.get(st.focus)].filter(a => a.d > 2);
-    let ul = tree, li = null;
-    for (const a of chain) {
-      li = [...ul.children].find(x => x._row && x._row.i === a.i);
-      if (!li) break;
-      if (a !== chain[chain.length - 1]) { expand(li); ul = li.querySelector(":scope > ul"); }
-    }
-    if (li) { li.querySelector(".lbl a").style.fontWeight = "700"; li.scrollIntoView({block: "center"}); }
-  }
+  draw();
 }
 
 /* ---------- routing ---------- */
