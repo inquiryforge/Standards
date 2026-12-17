@@ -509,11 +509,13 @@ async function viewRecord() {
   const at = sibs.indexOf(r), prev = at > 0 ? sibs[at - 1] : null, next = at >= 0 && at < sibs.length - 1 ? sibs[at + 1] : null;
   setTitle((r.c ? r.c + " " : "") + r.lab.slice(0, 70));
   const groupName = x => /^Grouping for /i.test(x.t) ? (x.c || x.t) : nice(x.t);
+  /* A code always travels with its name: "C3.2 Structure and Functions of ...". */
+  const withCode = (x, n) => `${x.c && !/^Grouping for /i.test(x.t) ? `<code class="cd">${esc(x.c)}</code> ` : ""}${esc(clip(groupName(x), n))}`;
   const isCte = r.sub === "career-technical-education";
   const crumbs = [`<a href="/">Standards</a>`, `<a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a>`]
-    .concat(anc.filter(a => a.d > (isCte ? 2 : 3)).map(a => `<a href="${qs({id: a.i})}">${esc(clip(groupName(a), 42))}</a>`));
+    .concat(anc.filter(a => a.d > (isCte ? 2 : 3)).map(a => `<a href="${qs({id: a.i})}">${withCode(a, 42)}</a>`));
   const upRow = parent && parent.d > (isCte ? 2 : 3) ? parent : null;
-  const back = `<a class="crumb-back" href="${upRow ? qs({id: upRow.i}) : qs({v: "browse", s: r.sub})}">${ico("arrow-left")}<span>${esc(upRow ? clip(groupName(upRow), 60) : subj.name)}</span></a>`;
+  const back = `<a class="crumb-back" href="${upRow ? qs({id: upRow.i}) : qs({v: "browse", s: r.sub})}">${ico("arrow-left")}<span>${upRow ? withCode(upRow, 60) : esc(subj.name)}</span></a>`;
   const apiUrl = `${SITE}/api/v1/standards/${r.i}.json`;
   const permalink = `${SITE}/${qs({id: r.i})}`;
   const kidsHtml = kids.slice(0, 250).map(k => `<a href="${qs({id: k.i})}"${k.c ? "" : ' class="nocode"'}>${rowInner(k, 240)}</a>`).join("");
@@ -536,7 +538,7 @@ async function viewRecord() {
       const inner = rowInner(s, 150), nc = s.c ? "" : " nocode";
       return s === r ? `<div class="here${nc}" aria-current="true">${inner}</div>` : `<a href="${qs({id: s.i})}"${s.c ? "" : ' class="nocode"'}>${inner}</a>`;
     }).join("");
-    sibHtml = `<section class="section"><details class="acc"><summary><span class="at"><span class="ah">Related Standards</span><span class="as">${parent ? `${esc(clip(groupName(parent), 90))}: ` : ""}${nf.format(sibs.length - 1)} others in the same group</span></span>${ico("caret-down")}</summary><div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</details></section>`;
+    sibHtml = `<section class="section"><details class="acc"><summary><span class="at"><span class="ah">Related Standards</span><span class="as">${parent ? `${withCode(parent, 90)}: ` : ""}${nf.format(sibs.length - 1)} others in the same group</span></span>${ico("caret-down")}</summary><div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</details></section>`;
   }
   const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.lab, 140))}">${ico("arrow-left")}${esc(prev.c || clip(prev.lab, 24))}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.lab, 140))}">${esc(next.c || clip(next.lab, 24))}${ico("arrow-right")}</a>` : ""}</nav>` : "";
 
@@ -565,7 +567,7 @@ async function viewRecord() {
           <div><dt>Grades</dt><dd>${esc(gradeLabel(r.g))}</dd></div>
           ${r.e ? `<div><dt>Edition</dt><dd>${esc(r.e)}</dd></div>` : ""}
           ${r.c ? `<div><dt>Code</dt><dd><code>${esc(r.c)}</code></dd></div>` : ""}
-          ${parent ? `<div><dt>Part Of</dt><dd><a href="${qs({id: parent.i})}">${esc(clip(groupName(parent), 70))}</a></dd></div>` : ""}
+          ${parent ? `<div><dt>Part Of</dt><dd><a href="${qs({id: parent.i})}">${withCode(parent, 90)}</a></dd></div>` : ""}
           ${at >= 0 && sibs.length > 1 ? `<div><dt>Position</dt><dd>${at + 1} of ${nf.format(sibs.length)} in its group</dd></div>` : ""}
           ${kids.length ? `<div><dt>Contains</dt><dd>${nf.format(kids.length)} ${kids.length === 1 ? "record" : "records"}</dd></div>` : ""}
           ${exGroups.length ? `<div><dt>Examples</dt><dd>${exGroups.reduce((n, g) => n + g.items.length, 0)} in ${exGroups.length} ${exGroups.length === 1 ? "group" : "groups"}</dd></div>` : ""}
