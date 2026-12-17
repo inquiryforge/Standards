@@ -54,6 +54,69 @@ const nice = s => {
   });
 };
 const ico = (n, c = "") => `<svg class="i ${c}" aria-hidden="true" focusable="false"><use href="icons.svg#${n}"></use></svg>`;
+/* Split a standard's text into its statement, required bullets, examples and anything else. */
+const tcase = s => s.split(/\s+/).map((w, i) => (i > 0 && SMALL_WORDS.has(w.toLowerCase())) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const splitOutside = (s, ch) => {
+  const out = []; let depth = 0, cur = "";
+  for (const c of s) {
+    if (c === "(") depth++; else if (c === ")") depth = Math.max(0, depth - 1);
+    if (c === ch && depth === 0) { out.push(cur); cur = ""; } else cur += c;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+};
+const cleanItem = s => { s = s.replace(/^(and|or)\s+/i, "").replace(/[.\s]+$/, ""); return s.charAt(0).toUpperCase() + s.slice(1); };
+/* "voting in national, state, and local elections" is one phrase with a shared noun, not three items. */
+const mergeSeries = parts => {
+  const out = [];
+  for (let i = 0; i < parts.length; i++) {
+    if (/\b(?:in|of|for|on|to|with|by)\s+\w+$/i.test(parts[i])) {
+      let j = i + 1;
+      while (j < parts.length && !/\s/.test(parts[j])) j++;
+      if (j > i + 1 && j < parts.length && /^(and|or)\s+\S+\s+\S/i.test(parts[j])) { out.push(parts.slice(i, j + 1).join(", ")); i = j; continue; }
+    }
+    out.push(parts[i]);
+  }
+  return out;
+};
+function splitItems(body) {
+  body = body.replace(/\s+/g, " ").trim().replace(/\.$/, "");
+  let parts = splitOutside(body, ";");
+  if (parts.length < 2) {
+    parts = mergeSeries(splitOutside(body, ","));
+    const avg = parts.reduce((n, p) => n + p.length, 0) / (parts.length || 1);
+    if (parts.length < 3 || avg > 44 || parts.some(p => p.length > 100)) parts = [body];
+  }
+  return parts.map(cleanItem);
+}
+const SENTENCE = /(?<![A-Z]\.)(?<!e\.g\.)(?<!i\.e\.)(?<=[.!?])\s+(?=[A-Z])/;
+const isIllustration = p => /^[.\s]*(?:Era \d+\s+)?Examples?\b/i.test(p) || /^[^:]{0,100}\bmay include but (?:are|is) not limited to:/i.test(p);
+function parseExamples(p) {
+  const flat = p.replace(/\s+/g, " ").replace(/^[.\s]+/, "");
+  const m = flat.match(/^([^:]{1,140}):\s*(.*)$/);
+  if (!m) return {title: "", items: [flat], notes: [], open: false};
+  const star = m[1].includes("*") ? "*" : "";
+  const head = m[1].replace(/\*/g, "").replace(/\s+(may\s+)?includes?(\s+but\s+(are|is)\s+not\s+limited\s+to)?\s*$/i, "").trim();
+  const sentences = m[2] ? m[2].split(SENTENCE).map(x => x.trim()).filter(Boolean) : [];
+  return {title: (/^examples?$/i.test(head) ? "" : tcase(head)) + (head && !/^examples?$/i.test(head) ? star : ""), items: sentences.length ? splitItems(sentences[0]) : [], notes: sentences.slice(1), open: !sentences.length};
+}
+function parseText(text) {
+  const ps = String(text || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  const lead = ps.shift() || "";
+  const isBullet = q => /^[-\u2022*]\s+/.test(q), isLabel = q => /^[A-Z][^:.]{1,45}:\s/.test(q);
+  const strip = q => q.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ").trim();
+  let req = [], other = [], cur = null;
+  const ex = [], notes = [];
+  for (const q of ps) {
+    if (isIllustration(q)) { const g = parseExamples(q); ex.push(g); cur = g.open ? g : null; }
+    else if (cur && (isBullet(q) || isLabel(q))) cur.items.push(cleanItem(strip(q)));
+    else if (isBullet(q)) { req.push(strip(q)); cur = null; }
+    else if (/^(\*\S|Note:|\d+\s+[A-Z])/.test(q)) { notes.push(q.replace(/\s+/g, " ")); cur = null; }
+    else { other.push(q); cur = null; }
+  }
+  if (other.length >= 3 && other.every(isLabel)) { req = req.concat(other.map(o => o.replace(/\s+/g, " "))); other = []; }
+  return {lead, req, ex: ex.filter(g => g.items.length), notes, other};
+}
 const rowInner = (x, n) => (x.c ? `<span class="c">${esc(x.c)}</span>` : "") + `<span class="t">${esc(clip(x.lab, n))}${x.desc ? `<small>${esc(clip(x.desc, 180))}</small>` : ""}</span>`;
 const gradeLabel = g => !g || !g.length ? "No grade" : g.length === 1 ? (g[0] === 0 ? "Kindergarten" : "Grade " + g[0]) : "Grades " + fmtGrades(g);
 const csvCell = v => { v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
@@ -83,6 +146,11 @@ function loadRows(onProgress) {
         r.text = r.x || r.t;
         r.lab = nice(r.hd ? r.t : r.text);
         r.desc = r.hd ? (r.x || "") : "";
+        if (!r.hd && /\n\s*\n/.test(r.text)) {
+          const ps = r.text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+          r.lab = nice(ps[0]);
+          r.desc = ps.slice(1).map(p => p.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ")).join(" ");
+        }
         r.area = r.a !== undefined ? d.areas[r.a] : "";
         r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
         r.h = ((r.c || "") + " " + r.t + " " + (r.x || "")).toLowerCase();
@@ -451,11 +519,15 @@ async function viewRecord() {
   const kidsHtml = kids.slice(0, 250).map(k => `<a href="${qs({id: k.i})}"${k.c ? "" : ' class="nocode"'}>${rowInner(k, 240)}</a>`).join("");
   const stClass = r.s === "active" ? "ok" : r.s === "structural" ? "structural" : "na";
   /* A named heading shows its title, with its text as the description. A statement shows its first paragraph, with the rest (such as examples) below. */
-  const paras = (r.hd ? r.desc : r.text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  const lead = r.hd ? r.lab : (paras.shift() || r.lab);
-  const more = paras;
+  const P = r.hd ? null : parseText(r.text);
+  const hdParas = r.hd ? r.desc.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean) : [];
+  const lead = r.hd ? r.lab : nice(P.lead || r.lab);
+  const more = r.hd ? hdParas : P.other;
+  const reqList = r.hd ? [] : P.req, exGroups = r.hd ? [] : P.ex, noteList = r.hd ? [] : P.notes;
   const size = lead.length <= 100 ? "short" : lead.length <= 240 ? "mid" : "long";
   setDesc(clip(`${subj.name}, ${gradeLabel(r.g)}: ${lead}`, 158));
+  const exTitle = exGroups.every(g => !g.title || /examples?/i.test(g.title)) ? "Examples" : "Examples and Guidance";
+  const exHtml = exGroups.length ? `<section class="section"><h2>${exTitle}</h2><p class="sub">Illustrations given with the standard. The standard is not limited to these.</p><div class="card exblock">${exGroups.map(g => `<div class="exg">${g.title ? `<h3>${esc(g.title)}</h3>` : ""}${g.items.length === 1 ? `<p>${esc(g.items[0])}.</p>` : `<ul class="exl${g.items.some(i => i.length > 48) ? " wide" : ""}">${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>`}${g.notes.map(n => `<p class="exn">${esc(n)}</p>`).join("")}</div>`).join("")}</div></section>` : "";
 
   let sibHtml = "";
   if (sibs.length > 1) {
@@ -474,9 +546,11 @@ async function viewRecord() {
       <article>
         <header class="rec-head">
           ${r.c ? `<span class="code">${esc(r.c)}</span>` : ""}
-          <h1 class="${size}">${esc(lead)}</h1>${more.length ? `<div class="rec-more">${more.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+          <h1 class="${size}">${esc(lead)}</h1>${reqList.length ? `<ul class="req">${reqList.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${more.length ? `<div class="rec-more">${more.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+          ${noteList.length ? `<div class="rec-notes">${noteList.map(n => `<p>${esc(n)}</p>`).join("")}</div>` : ""}
           <div class="meta"><span class="badge ${stClass}">${esc(STATUS_LABEL[r.s] || r.s)}</span><span class="badge">${esc(gradeLabel(r.g))}</span>${r.e ? `<span class="badge">${esc(r.e)} Edition</span>` : ""}${nav}</div>
         </header>
+        ${exHtml}
         <div id="extra"></div>
         ${kids.length ? `<section class="section"><h2>Contains ${nf.format(kids.length)} ${kids.length === 1 ? "Record" : "Records"}</h2><div class="kids">${kidsHtml}</div>${kids.length > 250 ? `<p class="hint">Showing the first 250. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> for all of them.</p>` : ""}</section>` : ""}
         ${sibHtml}
