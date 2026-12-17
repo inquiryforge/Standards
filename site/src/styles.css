@@ -362,8 +362,7 @@ mark{background:#fff3c2;color:inherit;padding:0 1px;border-radius:2px}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr;gap:var(--ds-space-5);padding-top:var(--ds-space-6);padding-bottom:var(--ds-space-6)}
   .two{grid-template-columns:1fr}
-  .hero-art{justify-self:start;width:min(100%,520px)}
-  .mrow i{aspect-ratio:1/.6}
+  .hero-art{justify-self:start;width:min(100%,400px)}
   .cols{gap:6px}
   .col{flex:1 0 46px}
   .rec-grid{grid-template-columns:1fr}
@@ -448,3 +447,10 @@ mark{background:#fff3c2;color:inherit;padding:0 1px;border-radius:2px}
   .treebar select{min-width:0;width:100%}
 }
 code.cd{font-family:var(--ds-mono);font-size:.875em;font-weight:700;color:var(--scope,var(--ds-accent));margin-right:.25em;white-space:nowrap}
+a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin-right:0;white-space:normal}
+.as code.cd{font:inherit;color:inherit;margin-right:0}
+.stile{grid-template-rows:auto auto auto auto;align-content:start;gap:var(--ds-space-1)}
+.stile .spark{height:40px;margin-bottom:var(--ds-space-4)}
+.sname{min-height:2.6em}
+
+.mcap{max-width:34rem}

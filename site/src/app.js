@@ -309,7 +309,7 @@ async function viewOverview() {
   const edChart = `<div class="cols">${yearEd.map(x => `<a class="col" href="${qs({v: "browse", e: x.value})}&st=" title="${esc(x.value)}: ${nf.format(x.records)} records"><b>${nf.format(x.records)}</b><i style="height:${Math.max(3, Math.round(150 * x.records / edMax))}px"></i><span>${esc(x.value)}</span></a>`).join("")}</div>${edNote}`;
   const gradesOf = s => Array.from({length: 13}, (_, g) => s.grades[g] || 0);
   const mosaic = `<div class="mosaic" aria-hidden="true">${subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), col = COLORS[i % COLORS.length]; return `<div class="mrow">${v.map((c, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<i style="background:${col};opacity:${c ? (0.3 + 0.7 * Math.sqrt(c / mx)).toFixed(2) : 0.07}"></i>`).join("")}</div>`; }).join("")}</div>`;
-  const tiles = subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), gs = v.map((c, g) => c ? g : -1).filter(g => g >= 0); return `<a class="stile" style="--sc:${COLORS[i % COLORS.length]}" href="${qs({v: "browse", s: s.slug})}"><span class="spark" aria-hidden="true">${v.map(c => `<i style="height:${c ? Math.max(12, Math.round(100 * Math.sqrt(c / mx))) : 0}%"></i>`).join("")}</span><span class="sname">${esc(s.name)}</span><span class="smeta">${esc(gradeLabel(gs))}</span><span class="smeta">${nf.format(s.standards)} standards</span></a>`; }).join("");
+  const tiles = subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), gs = v.map((c, g) => c ? g : -1).filter(g => g >= 0); return `<a class="stile" style="--sc:${COLORS[i % COLORS.length]}" href="${qs({v: "browse", s: s.slug})}"><span class="spark" aria-hidden="true">${v.map((c, g) => `<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="height:${c ? Math.max(12, Math.round(100 * Math.sqrt(c / mx))) : 0}%"></i>`).join("")}</span><span class="sname">${esc(s.name)}</span><span class="smeta">${esc(gradeLabel(gs))}</span><span class="smeta">${nf.format(s.standards)} standards</span></a>`; }).join("");
   app.innerHTML = `<section class="band"><div class="wrap hero">
       <div class="hero-main">
         <h1>Every Michigan Academic Standard, Searchable</h1>
@@ -322,12 +322,6 @@ async function viewOverview() {
     </div></section>
     <div class="wrap">
     <section class="block"><div class="block-head"><h2>Browse by Subject</h2><p>Fourteen subject areas. The small chart shows how many standards each has in every grade, kindergarten on the left.</p></div><div class="stiles">${tiles}</div></section>
-    <section class="block"><div class="card block-in">
-      <div class="block-head"><h2>Standards by Subject and Grade</h2><p>Each cell counts active standards for that grade. Shading is relative to the subject's busiest grade. Select a cell to see the standards.</p></div>
-      <div class="heat-scroll"><table class="heat"><thead><tr class="bands"><td></td><th colspan="9" scope="colgroup">Kindergarten to Grade 8</th><td class="sp"></td><th colspan="4" scope="colgroup">High School</th><td></td></tr><tr><th><span class="vh">Subject</span></th>${cols.map((c, g) => (g === 9 ? `<td class="sp"></td>` : "") + `<th scope="col">${c}</th>`).join("")}<th class="tot" scope="col">Total</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
-      <div class="legend"><span>Fewer</span><i></i><span>More standards in the subject's busiest grade</span></div>
-      <p class="hint">Career and technical education counts competencies, indicators and aligned industry standards from 52 program workbooks. Counts are records, not distinct assessment targets.</p>
-    </div></section>
     <section class="block two">
       <div class="card block-in"><div class="block-head"><h2>Record Types</h2></div><div class="bars">${types}</div></div>
       <div class="card block-in"><div class="block-head"><h2>Editions</h2><p>Records by the edition of the published document. Select a bar to see them.</p></div>${edChart}</div>
