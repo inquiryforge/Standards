@@ -462,3 +462,5 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 .ml .i{width:1.2em;height:1.2em;margin-right:6px;vertical-align:-.25em;color:var(--sc)}
 .ml{display:flex;align-items:center;min-width:0}
 .ml .i{flex:none}
+.sbadge{display:inline-flex;align-items:center;gap:6px}
+.sbadge .i{width:1.15em;height:1.15em;flex:none;color:var(--sc)}

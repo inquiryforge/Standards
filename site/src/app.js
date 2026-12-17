@@ -9,6 +9,8 @@ const app = document.getElementById("app");
 const COLORS = ["#24549a","#63429c","#17665b","#805615","#356842","#934661","#00727a","#7a3a7e","#07549a","#8a3b1f","#4a5a8c","#5c6b1e","#2f6f8f","#6b5b3e"];
 const TYPE_ORDER = ["group","collection","domain","cluster","strand","topic","standard","substandard","state-extension","not-applicable"];
 const TYPE_LABEL = {group:"Group",collection:"Collection",domain:"Domain",cluster:"Cluster",strand:"Strand",topic:"Topic",standard:"Standard",substandard:"Substandard","state-extension":"State Extension","not-applicable":"Not Applicable"};
+const SICON = {"arts": "palette", "career-readiness": "briefcase", "career-technical-education": "wrench", "computer-science": "code", "english-language-arts": "book-open-text", "english-language-development": "chat-circle-text", "health": "heartbeat", "mathematics": "math-operations", "personal-finance": "coins", "physical-education": "person-simple-run", "science": "flask", "social-studies": "globe-hemisphere-west", "technology": "cpu", "world-languages": "translate"};
+const sico = slug => SICON[slug] ? ico(SICON[slug]) : "";
 const STATUS_LABEL = {active:"Active Standard",structural:"Structural Heading","not-applicable":"Not Applicable"};
 const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:"base"});
 const nf = new Intl.NumberFormat("en-US");
@@ -308,8 +310,6 @@ async function viewOverview() {
   const edNote = otherEd.length ? `<p class="hint">Also: ${otherEd.map(x => `<a href="${qs({v: "browse", e: x.value})}&st=">${nf.format(x.records)} ${x.value === "undated" ? "undated records" : "records from " + esc(x.value.replace(/-/g, " "))}</a>`).join(", ")}.</p>` : "";
   const edChart = `<div class="cols">${yearEd.map(x => `<a class="col" href="${qs({v: "browse", e: x.value})}&st=" title="${esc(x.value)}: ${nf.format(x.records)} records"><b>${nf.format(x.records)}</b><i style="height:${Math.max(3, Math.round(150 * x.records / edMax))}px"></i><span>${esc(x.value)}</span></a>`).join("")}</div>${edNote}`;
   const gradesOf = s => Array.from({length: 13}, (_, g) => s.grades[g] || 0);
-  const SICON = {"arts": "palette", "career-readiness": "briefcase", "career-technical-education": "wrench", "computer-science": "code", "english-language-arts": "book-open-text", "english-language-development": "chat-circle-text", "health": "heartbeat", "mathematics": "math-operations", "personal-finance": "coins", "physical-education": "person-simple-run", "science": "flask", "social-studies": "globe-hemisphere-west", "technology": "cpu", "world-languages": "translate"};
-  const sico = slug => SICON[slug] ? ico(SICON[slug]) : "";
   const gl = g => g === 0 ? "K" : String(g);
   const SHORT = {"career-technical-education": "Career Tech Ed", "computer-science": "Computer Science", "english-language-arts": "English Arts", "english-language-development": "English Lang. Dev.", "technology": "Technology", "physical-education": "Physical Ed", "personal-finance": "Personal Finance", "world-languages": "World Languages"};
   const mosaic = `<div class="mosaic" role="img" aria-label="Standards per grade for each subject; darker squares mean more standards"><div class="mrow mh"><span class="ml"></span>${Array.from({length: 13}, (_, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<span class="mg">${gl(g)}</span>`).join("")}</div>${subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), col = COLORS[i % COLORS.length]; return `<div class="mrow"><span class="ml" style="--sc:${col}">${sico(s.slug)}${esc(SHORT[s.slug] || s.name)}</span>${v.map((c, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="background:${col};opacity:${c ? (0.3 + 0.7 * Math.sqrt(c / mx)).toFixed(2) : 0.07}"></i>`).join("")}</div>`; }).join("")}</div>`;
@@ -414,7 +414,7 @@ function renderBrowse(st) {
     return `<tr style="--rc:${COLORS[r.si % COLORS.length]}">
       <td class="code"><a href="${qs({id: r.i})}">${highlight(r.c || "No Code", terms)}</a></td>
       <td class="stmt"><a href="${qs({id: r.i})}"><span class="clamp${r.hd ? " hd" : ""}">${highlight(txt, terms)}</span></a>${r.desc ? `<div class="desc">${highlight(clip(r.desc, 260), terms)}</div>` : ""}${trail ? `<div class="trail">${esc(trail)}</div>` : ""}</td>
-      ${oneS ? "" : `<td class="nowrap"><span class="swatch" style="background:${COLORS[r.si % COLORS.length]}"></span>${esc(subj.name)}</td>`}
+      ${oneS ? "" : `<td class="nowrap"><span class="sbadge" style="--sc:${COLORS[r.si % COLORS.length]}">${sico(subj.slug)}${esc(subj.name)}</span></td>`}
       <td class="nowrap">${esc(fmtGrades(r.g))}</td>
       <td class="muted nowrap">${esc(TYPE_LABEL[r.k])}</td>
       <td class="muted nowrap">${esc(r.e || "Not Stated")}</td></tr>`;
@@ -559,7 +559,7 @@ async function viewRecord() {
       <aside class="card sidecard">
         <h2>About This Standard</h2>
         <dl class="facts">
-          <div><dt>Subject</dt><dd><a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a></dd></div>
+          <div><dt>Subject</dt><dd><a class="sbadge" style="--sc:${COLORS[r.si % COLORS.length]}" href="${qs({v: "browse", s: r.sub})}">${sico(r.sub)}${esc(subj.name)}</a></dd></div>
           <div><dt>Framework</dt><dd>${esc(subj.framework || "")}</dd></div>
           <div><dt>Type</dt><dd>${esc(TYPE_LABEL[r.k])}</dd></div>
           <div><dt>Grades</dt><dd>${esc(gradeLabel(r.g))}</dd></div>
