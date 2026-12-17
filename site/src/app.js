@@ -536,7 +536,7 @@ async function viewRecord() {
       const inner = rowInner(s, 150), nc = s.c ? "" : " nocode";
       return s === r ? `<div class="here${nc}" aria-current="true">${inner}</div>` : `<a href="${qs({id: s.i})}"${s.c ? "" : ' class="nocode"'}>${inner}</a>`;
     }).join("");
-    sibHtml = `<section class="section"><h2>In This Group</h2>${parent ? `<p class="sub">${esc(clip(groupName(parent), 90))}: ${nf.format(sibs.length)} records</p>` : ""}<div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</section>`;
+    sibHtml = `<section class="section"><details class="acc"><summary><span class="at"><span class="ah">Related Standards</span><span class="as">${parent ? `${esc(clip(groupName(parent), 90))}: ` : ""}${nf.format(sibs.length - 1)} others in the same group</span></span>${ico("caret-down")}</summary><div class="kids">${rows}</div>${sibs.length > hi - lo ? `<p class="hint">Showing ${hi - lo} of ${nf.format(sibs.length)}. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> to see them all.</p>` : ""}</details></section>`;
   }
   const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.lab, 140))}">${ico("arrow-left")}${esc(prev.c || clip(prev.lab, 24))}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.lab, 140))}">${esc(next.c || clip(next.lab, 24))}${ico("arrow-right")}</a>` : ""}</nav>` : "";
 
@@ -562,12 +562,19 @@ async function viewRecord() {
           <div><dt>Subject</dt><dd><a href="${qs({v: "browse", s: r.sub})}">${esc(subj.name)}</a></dd></div>
           <div><dt>Framework</dt><dd>${esc(subj.framework || "")}</dd></div>
           <div><dt>Type</dt><dd>${esc(TYPE_LABEL[r.k])}</dd></div>
+          <div><dt>Grades</dt><dd>${esc(gradeLabel(r.g))}</dd></div>
+          ${r.e ? `<div><dt>Edition</dt><dd>${esc(r.e)}</dd></div>` : ""}
+          ${r.c ? `<div><dt>Code</dt><dd><code>${esc(r.c)}</code></dd></div>` : ""}
+          ${parent ? `<div><dt>Part Of</dt><dd><a href="${qs({id: parent.i})}">${esc(clip(groupName(parent), 70))}</a></dd></div>` : ""}
+          ${at >= 0 && sibs.length > 1 ? `<div><dt>Position</dt><dd>${at + 1} of ${nf.format(sibs.length)} in its group</dd></div>` : ""}
+          ${kids.length ? `<div><dt>Contains</dt><dd>${nf.format(kids.length)} ${kids.length === 1 ? "record" : "records"}</dd></div>` : ""}
+          ${exGroups.length ? `<div><dt>Examples</dt><dd>${exGroups.reduce((n, g) => n + g.items.length, 0)} in ${exGroups.length} ${exGroups.length === 1 ? "group" : "groups"}</dd></div>` : ""}
           ${r.area ? `<div><dt>Area</dt><dd><a href="${qs({v: "browse", s: r.sub, a: r.area})}">${esc(r.area)}</a></dd></div>` : ""}
           ${r.cluster ? `<div><dt>Cluster</dt><dd>${esc(r.cluster)}</dd></div>` : ""}
           ${r.r ? `<div><dt>Role</dt><dd>${esc(title(r.r))}</dd></div>` : ""}
           ${r.f ? `<div><dt>Proficiency</dt><dd>${esc(r.f)}</dd></div>` : ""}
+          <div><dt>Id</dt><dd><code class="idc">${esc(r.i)}</code></dd></div>
         </dl>
-        <p class="rid"><span>Id</span><code>${esc(r.i)}</code></p>
         <div class="actions">
           <button class="btn" type="button" data-copy="${esc(permalink)}" title="Copy the address of this page">${ico("link-simple")}Copy Link</button>
           <button class="btn" type="button" data-copy="${esc(`${subj.framework}${r.e ? " (" + r.e + ")" : ""}${r.c ? ", " + r.c : ""}. Michigan Department of Education. Retrieved from InquiryForge Michigan Standards, ${permalink}`)}" title="Copy a citation for this standard">${ico("quotes")}Cite</button>
