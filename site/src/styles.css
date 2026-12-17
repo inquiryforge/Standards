@@ -501,3 +501,15 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 @media (max-width:720px){.treefilters .field{max-width:none;flex-basis:100%}.treefilters .cs{flex:1 1 9rem}}
 
 .table th{border-bottom:0;box-shadow:inset 0 -1px 0 var(--ds-border-strong)}
+.srclist .src{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--ds-space-4);padding:var(--ds-space-4) 0}
+.srci .i{width:1.75rem;height:1.75rem;color:var(--scope,var(--ds-atlas-blue))}
+.srcb{display:grid;gap:2px;min-width:0}
+.srct{font-weight:700;color:var(--ds-text-strong);line-height:1.35}
+.srcact{display:flex;flex-wrap:wrap;gap:var(--ds-space-2);justify-content:flex-end}
+.btn.sm{min-height:2.25rem;padding:0 var(--ds-space-4);gap:6px;font-weight:700}
+.btn.sm .i{width:1em;height:1em}
+@media (max-width:720px){.srclist .src{grid-template-columns:auto minmax(0,1fr)}.srcact{grid-column:1 / -1;justify-content:flex-start}.btn.sm{min-height:2.75rem}}
+/* nav labels reserve their bold width so links never change size when they become current */
+.top nav a .lbl{display:inline-flex;flex-direction:column;align-items:center}
+.top nav a .lbl::after{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden;white-space:nowrap}
+

@@ -646,9 +646,12 @@ async function viewRecord() {
     if (d.related_competency_ids && d.related_competency_ids.length) extra.push(`<section class="section"><h2>Also Aligned To</h2><div class="kids">${d.related_competency_ids.map(id => { const x = BY_ID.get(id); return x ? `<a href="${qs({id})}"><span class="c">${esc(x.c || "")}</span><span>${esc(x.t)}</span></a>` : ""; }).join("")}</div></section>`);
     document.getElementById("extra").innerHTML = extra.join("");
     const srcs = d.source.map(s => {
-      const pages = s.pages ? (s.pages.length === 1 ? "Page " : "Pages ") + s.pages.map((p, i) => s.page_urls ? `<a href="${esc(s.page_urls[i])}">${p}</a>` : p).join(", ") : "";
+      const pgs = s.pages || [];
+      const links = pgs.map((p, i) => s.page_urls ? `<a class="btn sm" href="${esc(s.page_urls[i])}">${pgs.length === 1 ? "Open Page " : "Page "}${esc(p)}${ico("arrow-square-out")}</a>` : "").join("");
       const sheet = s.sheet ? `Sheet ${esc(s.sheet)}${s.cells ? ", cells " + esc(s.cells.slice(0, 6).join(", ")) + (s.cells.length > 6 ? ", and more" : "") : ""}` : "";
-      return `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.title || s.source_id)}${ico("arrow-square-out")}</a>` : esc(s.title || s.source_id)}${[pages, sheet].filter(Boolean).length ? `<span class="srcmeta">${[pages, sheet].filter(Boolean).join("; ")}</span>` : ""}</li>`;
+      const meta = [pgs.length ? (pgs.length === 1 ? "Page " : "Pages ") + esc(pgs.join(", ")) : "", sheet].filter(Boolean).join("; ");
+      const open = !links && s.url ? `<a class="btn sm" href="${esc(s.url)}">Open Document${ico("arrow-square-out")}</a>` : "";
+      return `<li class="src"><span class="srci">${ico("file-text")}</span><div class="srcb"><span class="srct">${esc(s.title || s.source_id)}</span><span class="srcmeta">${meta}</span></div><span class="srcact">${links}${open}</span></li>`;
     });
     const gh = document.getElementById("ghlink"); if (gh) gh.href = d.links.record;
     document.getElementById("srcs").innerHTML = srcs.join("") || `<li>No source recorded.</li>`;
