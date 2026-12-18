@@ -38,6 +38,7 @@ SUBJECT_NAMES = {
     "english-language-development": "English Language Development (WIDA)",
     "career-technical-education": "Career and Technical Education",
     "career-readiness": "Career Readiness",
+    "advanced-placement": "Advanced Placement",
 }
 NODE_TYPE_LABELS = {
     "group": "Group", "collection": "Collection", "domain": "Domain",

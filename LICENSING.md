@@ -19,3 +19,7 @@ Standards statements, examples, publisher-supplied headings and descriptions, so
 The repository's licenses apply only to rights InquiryForge is authorized to grant. They do not relicense Michigan Department of Education publications or material belonging to WIDA, Common Core, ISTE, CSTA, industry publishers, or other rights holders. Public-domain material remains public domain. No additional restriction is imposed on uses permitted by law or by a source publication's own terms.
 
 Publisher attribution is recorded in [ATTRIBUTION.md](ATTRIBUTION.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), individual source citations, and the [source manifest](sources/manifest.json).
+
+## Advanced Placement
+
+Advanced Placement record text belongs to the College Board and keeps its terms. The CC BY 4.0 licence covers only this repository's organization, metadata and schemas.

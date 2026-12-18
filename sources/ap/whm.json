@@ -1,0 +1,4892 @@
+{
+ "course": "whm",
+ "units": {
+  "1": "The Global Tapestry",
+  "2": "Networks of Exchange",
+  "3": "Land-Based Empires",
+  "4": "Transoceanic Interconnections",
+  "5": "Revolutions",
+  "6": "Consequences of Industrialization",
+  "7": "Global Conflict",
+  "8": "Cold War and Decolonization",
+  "9": "Globalization"
+ },
+ "topics": [
+  {
+   "code": "1.1",
+   "title": "Developments in East Asia from c. 1200 to c. 1450",
+   "unit": 1,
+   "page": 45,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.A",
+    "desc": "Identify and describe a historical context for a specific historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "A",
+     "text": "Explain the systems of government employed by Chinese dynasties and how they developed over time.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 45
+    },
+    {
+     "unit": 1,
+     "letter": "B",
+     "text": "Explain the effects of Chinese cultural traditions on East Asia over time.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 221,
+     "page": 46
+    },
+    {
+     "unit": 1,
+     "letter": "C",
+     "text": "Explain the effects of innovation on the Chinese economy over time.",
+     "theme": "Economics Systems",
+     "y": 447,
+     "page": 46
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.2.I.A",
+     "text": "Empires and states in Afro-Eurasia and the Americas demonstrated continuity, innovation, and diversity in the 13th century. This included the Song Dynasty of China, which utilized traditional methods of Confucianism and an imperial bureaucracy to maintain and justify its rule.",
+     "lo": "A",
+     "page": 45,
+     "y": 415
+    },
+    {
+     "code": "KC-3.1.III.D.i",
+     "text": "Chinese cultural traditions continued, and they influenced neighboring regions.",
+     "lo": "B",
+     "page": 46,
+     "y": 221
+    },
+    {
+     "code": "KC-3.1.III.D.ii",
+     "text": "Buddhism and its core beliefs continued to shape societies in Asia and included a variety of branches, schools, and practices.",
+     "lo": "B",
+     "page": 46,
+     "y": 261
+    },
+    {
+     "code": "KC-3.3.III.A.i",
+     "text": "The economy of Song China became increasingly commercialized while continuing to depend on free peasant and artisanal labor.",
+     "lo": "C",
+     "page": 46,
+     "y": 447
+    },
+    {
+     "code": "KC-3.1.I.D",
+     "text": "The economy of Song China flourished as a result of increased productive capacity, expanding trade networks, and innovations in agriculture and manufacturing.",
+     "lo": "C",
+     "page": 46,
+     "y": 498
+    }
+   ],
+   "examples": [
+    {
+     "label": "Cultural traditions:",
+     "items": [
+      "Filial piety in East Asia",
+      "Influence of Neo-Confucianism and Buddhism in East Asia",
+      "Confucian traditions of both respect for and expected deference from women",
+      "Chinese literary and scholarly traditions and their spread to Heian Japan and Korea"
+     ]
+    },
+    {
+     "label": "Branches of Buddhism:",
+     "items": [
+      "Theravada",
+      "Mahayana",
+      "Tibetan"
+     ]
+    },
+    {
+     "label": "Technological innovations:",
+     "items": [
+      "Champa rice",
+      "Transportation innovations, like the Grand Canal expansion",
+      "Steel and iron production",
+      "Textiles and porcelains for export"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "1.2",
+   "title": "Developments in Dar al-Islam from c. 1200 to c. 1450",
+   "unit": 1,
+   "page": 47,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.A",
+    "desc": "Identify and describe a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "D",
+     "text": "Explain how systems of belief and their practices affected society in the period from c. 1200 to c. 1450.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 47
+    },
+    {
+     "unit": 1,
+     "letter": "E",
+     "text": "Explain the causes and effects of the rise of Islamic states over time.",
+     "theme": "Governance",
+     "y": 624,
+     "page": 47
+    },
+    {
+     "unit": 1,
+     "letter": "E",
+     "text": "Explain the causes and effects of the rise of Islamic states over time.",
+     "theme": "Governance",
+     "y": 131,
+     "page": 48
+    },
+    {
+     "unit": 1,
+     "letter": "F",
+     "text": "Explain the effects of intellectual innovation in Dar al-Islam.",
+     "theme": "Technology and Innovation",
+     "y": 340,
+     "page": 48
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.III.D.iii",
+     "text": "Islam, Judaism, Christianity, and the core beliefs and practices of these religions continued to shape societies in Africa and Asia.",
+     "lo": "D",
+     "page": 47,
+     "y": 404
+    },
+    {
+     "code": "KC-3.2.I",
+     "text": "As the Abbasid Caliphate fragmented, new Islamic political entities emerged, most of which were dominated by Turkic peoples. These states demonstrated continuity, innovation, and diversity.",
+     "lo": "E",
+     "page": 47,
+     "y": 624
+    },
+    {
+     "code": "KC-3.1.III.A",
+     "text": "Muslim rule continued to expand to many parts of Afro-Eurasia due to military expansion, and Islam subsequently expanded through the activities of merchants, missionaries, and Sufis.",
+     "lo": "E",
+     "page": 48,
+     "y": 131
+    },
+    {
+     "code": "KC-3.2.II.A.i",
+     "text": "Muslim states and empires encouraged significant intellectual innovations and transfers.",
+     "lo": "F",
+     "page": 48,
+     "y": 340
+    }
+   ],
+   "examples": [
+    {
+     "label": "New Islamic political entities:",
+     "items": [
+      "Seljuk Empire",
+      "Mamluk sultanate of Egypt",
+      "Delhi sultanates"
+     ]
+    },
+    {
+     "label": "Innovations:",
+     "items": [
+      "Advances in mathematics (Nasir al-Din al-Tusi)",
+      "Advances in literature ('A'ishah al-Ba'uniyyah)",
+      "Advances in medicine"
+     ]
+    },
+    {
+     "label": "Transfers:",
+     "items": [
+      "Preservation and commentaries on Greek moral and natural philosophy",
+      "House of Wisdom in Abbasid Bagdad",
+      "Scholarly and cultural transfers in Muslim and Christian Spain"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "1.3",
+   "title": "Developments in South and Southeast Asia from c. 1200 to c. 1450",
+   "unit": 1,
+   "page": 49,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.A",
+    "desc": "Identify and describe a claim and/or argument in a text-based or non-text-based source."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "G",
+     "text": "Explain how the various belief systems and practices of South and Southeast Asia affected society over time.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 49
+    },
+    {
+     "unit": 1,
+     "letter": "H",
+     "text": "Explain how and why various states of South and Southeast Asia developed and maintained power over time.",
+     "theme": "Governance",
+     "y": 624,
+     "page": 49
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.III.D.iv",
+     "text": "Hinduism, Islam, and Buddhism, and their core beliefs and practices, continued to shape societies in South and Southeast Asia.",
+     "lo": "G",
+     "page": 49,
+     "y": 404
+    },
+    {
+     "code": "KC-3.2.I.B.i",
+     "text": "State formation and development demonstrated continuity, innovation, and diversity, including the new Hindu and Buddhist states that emerged in South and Southeast Asia.",
+     "lo": "H",
+     "page": 49,
+     "y": 624
+    }
+   ],
+   "examples": [
+    {
+     "label": "Beliefs and practices:",
+     "items": [
+      "Bhakti movement",
+      "Sufism",
+      "Buddhist monasticism"
+     ]
+    },
+    {
+     "label": "Hindu/Buddhist states:",
+     "items": [
+      "Vijayanagara Empire",
+      "Srivijaya Empire",
+      "Rajput kingdoms",
+      "Khmer Empire",
+      "Majapahit",
+      "Sukhothai kingdom",
+      "Sinhala dynasties"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "1.4",
+   "title": "State Building in the Americas",
+   "unit": 1,
+   "page": 50,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.B",
+    "desc": "Identify the evidence used in a source to support an argument."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "I",
+     "text": "Explain how and why states in the Americas developed and changed over time.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 50
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.2.I.D.i",
+     "text": "In the Americas, as in Afro-Eurasia, state systems demonstrated continuity, innovation, and diversity, and expanded in scope and reach.",
+     "lo": "I",
+     "page": 50,
+     "y": 415
+    }
+   ],
+   "examples": [
+    {
+     "label": "State systems in the Americas:",
+     "items": [
+      "Maya city-states",
+      "Mexica",
+      "Inca",
+      "Chaco",
+      "Mesa Verde",
+      "Cahokia"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "1.5",
+   "title": "State Building in Africa",
+   "unit": 1,
+   "page": 51,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "J",
+     "text": "Explain how and why states in Africa developed and changed over time.",
+     "theme": "",
+     "y": 415,
+     "page": 51
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.2.I.D.ii",
+     "text": "In Africa, as in Eurasia and the Americas, state systems demonstrated continuity, innovation, and diversity and expanded in scope and reach.",
+     "lo": "J",
+     "page": 51,
+     "y": 415
+    }
+   ],
+   "examples": [
+    {
+     "label": "State systems in Africa:",
+     "items": [
+      "Great Zimbabwe",
+      "Ethiopia",
+      "Hausa kingdoms THEMATIC FOCUS Governance GOV"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "1.6",
+   "title": "Developments in Europe from c. 1200 to c. 1450",
+   "unit": 1,
+   "page": 52,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.A",
+    "desc": "Identify a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "K",
+     "text": "Explain how the beliefs and practices of the predominant religions in Europe affected European society.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 52
+    },
+    {
+     "unit": 1,
+     "letter": "L",
+     "text": "Explain the causes and consequences of political decentralization in Europe from c. 1200 to c. 1450.",
+     "theme": "Governance",
+     "y": 624,
+     "page": 52
+    },
+    {
+     "unit": 1,
+     "letter": "M",
+     "text": "Explain the effects of agriculture on social organization in Europe from c. 1200 to c. 1450.",
+     "theme": "Social Interactions and Organization",
+     "y": 221,
+     "page": 53
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.III.D.v",
+     "text": "Christianity, Judaism, Islam, and the core beliefs and practices of these religions continued to shape societies in Europe.",
+     "lo": "K",
+     "page": 52,
+     "y": 404
+    },
+    {
+     "code": "KC-3.2.I.B.ii",
+     "text": "Europe was politically fragmented and characterized by decentralized monarchies, feudalism, and the manorial system.",
+     "lo": "L",
+     "page": 52,
+     "y": 624
+    },
+    {
+     "code": "KC-3.3.III.C",
+     "text": "Europe was largely an agricultural society dependent on free and coerced labor, including serfdom.",
+     "lo": "M",
+     "page": 53,
+     "y": 221
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "1.7",
+   "title": "Comparison in the Period from c. 1200 to c. 1450",
+   "unit": 1,
+   "page": 54,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.A",
+    "desc": "Make a historically defensible claim."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 1,
+     "letter": "N",
+     "text": "Explain the similarities and differences in the processes of state formation from c. 1200 to c. 1450.",
+     "theme": "",
+     "y": 357,
+     "page": 54
+    },
+    {
+     "unit": 1,
+     "letter": "N",
+     "text": "Explain the similarities and differences in the processes of state formation from c. 1200 to c. 1450.",
+     "theme": "",
+     "y": 131,
+     "page": 55
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.2",
+     "text": "State formation and development demonstrated continuity, innovation, and diversity in various regions.",
+     "lo": "N",
+     "page": 54,
+     "y": 357
+    },
+    {
+     "code": "KC-3.2.I",
+     "text": "As the Abbasid Caliphate fragmented, new Islamic political entities emerged, most of which were dominated by Turkic peoples. These states demonstrated continuity, innovation, and diversity.",
+     "lo": "N",
+     "page": 54,
+     "y": 407
+    },
+    {
+     "code": "KC-3.2.I.A",
+     "text": "Empires and states in Afro-Eurasia and the Americas demonstrated continuity, innovation, and diversity in the 13th century. This included the Song Dynasty of China, which utilized traditional methods of Confucianism and an imperial bureaucracy to maintain and justify its rule.",
+     "lo": "N",
+     "page": 54,
+     "y": 483
+    },
+    {
+     "code": "KC-3.2.I.B.i",
+     "text": "State formation and development demonstrated continuity, innovation, and diversity, including the new Hindu and Buddhist states that emerged in South and Southeast Asia.",
+     "lo": "N",
+     "page": 54,
+     "y": 581
+    },
+    {
+     "code": "KC-3.2.I.D.i",
+     "text": "In the Americas, as in Afro-Eurasia, state systems demonstrated continuity, innovation, and diversity, and expanded in scope and reach.",
+     "lo": "N",
+     "page": 55,
+     "y": 130
+    },
+    {
+     "code": "KC-3.2.I.D.ii",
+     "text": "In Africa, as in Eurasia and the Americas, state systems demonstrated continuity, innovation, and diversity, and expanded in scope and reach.",
+     "lo": "N",
+     "page": 55,
+     "y": 195
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "2.1",
+   "title": "The Silk Roads",
+   "unit": 2,
+   "page": 61,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.A",
+    "desc": "Identify and describe a historical context for a specific historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "A",
+     "text": "Explain the causes and effects of growth of networks of exchange after 1200.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 61
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.I.A.i",
+     "text": "Improved commercial practices led to an increased volume of trade and expanded the geographical range of existing trade routes— including the Silk Roads—promoting the growth of powerful new trading cities.",
+     "lo": "A",
+     "page": 61,
+     "y": 393
+    },
+    {
+     "code": "KC-3.1.I.C.i",
+     "text": "The growth of interregional trade in luxury goods was encouraged by innovations in previously existing transportation and commercial technologies, including the caravanserai, forms of credit, and the development of money economies.",
+     "lo": "A",
+     "page": 61,
+     "y": 466
+    },
+    {
+     "code": "KC-3.3.I.B",
+     "text": "Demand for luxury goods increased in Afro- Eurasia. Chinese, Persian, and Indian artisans and merchants expanded their production of textiles and porcelains for export; manufacture of iron and steel expanded in China.",
+     "lo": "A",
+     "page": 61,
+     "y": 551
+    }
+   ],
+   "examples": [
+    {
+     "label": "Trading cities:",
+     "items": [
+      "Kashgar",
+      "Samarkand"
+     ]
+    },
+    {
+     "label": "New forms of credit and money economies:",
+     "items": [
+      "Bills of exchange",
+      "Banking houses",
+      "Use of paper money"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.2",
+   "title": "The Mongol Empire and the Making of the Modern World",
+   "unit": 2,
+   "page": 62,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    },
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "B",
+     "text": "Explain the process of state building and decline in Eurasia over time.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 62
+    },
+    {
+     "unit": 2,
+     "letter": "C",
+     "text": "Explain how the expansion of empires influenced trade and communication over time.",
+     "theme": "Economics Systems",
+     "y": 602,
+     "page": 62
+    },
+    {
+     "unit": 2,
+     "letter": "D",
+     "text": "Explain the significance of the Mongol Empire in larger patterns of continuity and change.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 221,
+     "page": 63
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.2.I.B.iii",
+     "text": "Empires collapsed in different regions of the world and in some areas were replaced by new imperial states, including the Mongol khanates.",
+     "lo": "B",
+     "page": 62,
+     "y": 415
+    },
+    {
+     "code": "KC-3.1.I.E.i",
+     "text": "The expansion of empires—including the Mongols—facilitated Afro-Eurasian trade and communication as new people were drawn into their conquerors’ economies and trade networks.",
+     "lo": "C",
+     "page": 62,
+     "y": 602
+    },
+    {
+     "code": "KC-3.2.II.A.ii",
+     "text": "Interregional contacts and conflicts between states and empires, including the Mongols, encouraged significant technological and cultural transfers.",
+     "lo": "D",
+     "page": 63,
+     "y": 221
+    }
+   ],
+   "examples": [
+    {
+     "label": "Technological and cultural transfers:",
+     "items": [
+      "Transfer of Greco– Islamic medical knowledge to western Europe",
+      "Transfer of numbering systems to Europe",
+      "Adoption of Uyghur script"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.3",
+   "title": "Exchange in the Indian Ocean",
+   "unit": 2,
+   "page": 64,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    },
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "E",
+     "text": "Explain the causes of the growth of networks of exchange after 1200.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 64
+    },
+    {
+     "unit": 2,
+     "letter": "F",
+     "text": "Explain the effects of the growth of networks of exchange after 1200.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 221,
+     "page": 65
+    },
+    {
+     "unit": 2,
+     "letter": "G",
+     "text": "Explain the role of environmental factors in the development of networks of exchange in the period from c. 1200 to c. 1450.",
+     "theme": "Humans and the Environments",
+     "y": 515,
+     "page": 65
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.I.A.ii",
+     "text": "Improved transportation technologies and commercial practices led to an increased volume of trade and expanded the geographical range of existing trade routes, including the Indian Ocean, promoting the growth of powerful new trading cities.",
+     "lo": "E",
+     "page": 64,
+     "y": 393
+    },
+    {
+     "code": "KC-3.1.I.C.ii",
+     "text": "The growth of interregional trade in luxury goods was encouraged by significant innovations in previously existing transportation and commercial technologies, including the use of the compass, the astrolabe, and larger ship designs.",
+     "lo": "E",
+     "page": 64,
+     "y": 478
+    },
+    {
+     "code": "KC-3.1.I.A.iii",
+     "text": "The Indian Ocean trading network fostered the growth of states.",
+     "lo": "E",
+     "page": 64,
+     "y": 562
+    },
+    {
+     "code": "KC-3.1.III.B",
+     "text": "In key places along important trade routes, merchants set up diasporic communities where they introduced their own cultural traditions into the indigenous cultures and, in turn, indigenous cultures influenced merchant cultures.",
+     "lo": "F",
+     "page": 65,
+     "y": 221
+    },
+    {
+     "code": "KC-3.2.II.A.iii",
+     "text": "Interregional contacts and conflicts between states and empires encouraged significant technological and cultural transfers, including during Chinese maritime activity led by Ming Admiral Zheng He.",
+     "lo": "F",
+     "page": 65,
+     "y": 306
+    },
+    {
+     "code": "KC-3.1.II.A.i",
+     "text": "The expansion and intensification of long-distance trade routes often depended on environmental knowledge, including advanced knowledge of the monsoon winds.",
+     "lo": "G",
+     "page": 65,
+     "y": 515
+    }
+   ],
+   "examples": [
+    {
+     "label": "Growth of states:",
+     "items": [
+      "City-states of the Swahili Coast",
+      "Gujarat",
+      "Sultanate of Malacca"
+     ]
+    },
+    {
+     "label": "Diasporic communities:",
+     "items": [
+      "Arab and Persian communities in East Africa",
+      "Chinese merchant communities in Southeast Asia",
+      "Malay communities in the Indian Ocean basin"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.4",
+   "title": "Trans-Saharan Trade Routes",
+   "unit": 2,
+   "page": 66,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    },
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "H",
+     "text": "Explain the causes and effects of the growth of trans-Saharan trade.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 66
+    },
+    {
+     "unit": 2,
+     "letter": "I",
+     "text": "Explain how the expansion of empires influenced trade and communication over time.",
+     "theme": "Governance",
+     "y": 232,
+     "page": 67
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.II.A.ii",
+     "text": "The growth of interregional trade was encouraged by innovations in existing transportation technologies.",
+     "lo": "H",
+     "page": 66,
+     "y": 404
+    },
+    {
+     "code": "KC-3.1.I.A.iv",
+     "text": "Improved transportation technologies and commercial practices led to an increased volume of trade and expanded the geographical range of existing trade routes, including the trans-Saharan trade network.",
+     "lo": "H",
+     "page": 66,
+     "y": 455
+    },
+    {
+     "code": "KC-3.1.I.E.ii",
+     "text": "The expansion of empires—including Mali in West Africa–facilitated Afro-Eurasian trade and communication as new people were drawn into the economies and trade networks.",
+     "lo": "I",
+     "page": 67,
+     "y": 232
+    }
+   ],
+   "examples": [
+    {
+     "label": "Technologies encouraging interregional trade:",
+     "items": [
+      "Camel saddle",
+      "Caravans"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.5",
+   "title": "Cultural Consequences of Connectivity",
+   "unit": 2,
+   "page": 68,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.A",
+    "desc": "Identify a source’s point of view, purpose, historical situation, and/or audience."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "J",
+     "text": "Explain the intellectual and cultural effects of the various networks of exchange in Afro-Eurasia from c. 1200 to c. 1450.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 68
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.III.D",
+     "text": "Increased cross-cultural interactions resulted in the diffusion of literary, artistic, and cultural traditions, as well as scientific and technological innovations.",
+     "lo": "J",
+     "page": 68,
+     "y": 404
+    },
+    {
+     "code": "KC-3.3.II",
+     "text": "The fate of cities varied greatly, with periods of significant decline and periods of increased urbanization, buoyed by rising productivity and expanding trade networks.",
+     "lo": "J",
+     "page": 68,
+     "y": 466
+    },
+    {
+     "code": "KC-3.1.III.C",
+     "text": "As exchange networks intensified, an increasing number of travelers within Afro- Eurasia wrote about their travels.",
+     "lo": "J",
+     "page": 68,
+     "y": 529
+    }
+   ],
+   "examples": [
+    {
+     "label": "Diffusion of cultural traditions:",
+     "items": [
+      "The influence of Buddhism in East Asia",
+      "The spread of Hinduism and Buddhism into Southeast Asia",
+      "The spread of Islam in sub-Saharan Africa and Asia"
+     ]
+    },
+    {
+     "label": "Diffusion of scientific or technological innovations:",
+     "items": [
+      "Gunpowder from China",
+      "Paper from China"
+     ]
+    },
+    {
+     "label": "Travelers:",
+     "items": [
+      "Ibn Battuta",
+      "Margery Kempe",
+      "Marco Polo"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.6",
+   "title": "Environmental Consequences of Connectivity",
+   "unit": 2,
+   "page": 69,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "K",
+     "text": "Explain the environmental effects of the various networks of exchange in Afro-Eurasia from c. 1200 to c. 1450.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 69
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1.IV",
+     "text": "There was continued diffusion of crops and pathogens, with epidemic diseases, including the bubonic plague, along trade routes.",
+     "lo": "K",
+     "page": 69,
+     "y": 393
+    }
+   ],
+   "examples": [
+    {
+     "label": "Diffusion of crops:",
+     "items": [
+      "Bananas in Africa",
+      "New rice varieties in East Asia",
+      "Spread of citrus in the Mediterranean"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "2.7",
+   "title": "Comparison of Economic Exchange",
+   "unit": 2,
+   "page": 70,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.B",
+    "desc": "Support an argument using specific and relevant evidence."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 2,
+     "letter": "L",
+     "text": "Explain the similarities and differences among the various networks of exchange in the period from c. 1200 to c. 1450.",
+     "theme": "",
+     "y": 358,
+     "page": 70
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-3.1",
+     "text": "A deepening and widening of networks of human interaction within and across regions contributed to cultural, technological, and biological diffusion within and between various societies.",
+     "lo": "L",
+     "page": 70,
+     "y": 358
+    },
+    {
+     "code": "KC-3.1.I.A.i",
+     "text": "Improved commercial practices led to an increased volume of trade and expanded the geographical range of existing trade routes—including the Silk Roads—promoting the growth of powerful new trading cities.",
+     "lo": "L",
+     "page": 70,
+     "y": 419
+    },
+    {
+     "code": "KC-3.1.I.C.i",
+     "text": "The growth of interregional trade in luxury goods was encouraged by innovations in previously existing transportation and commercial technologies, including the caravanserai, forms of credit, and the development of money economies.",
+     "lo": "L",
+     "page": 70,
+     "y": 495
+    },
+    {
+     "code": "KC-3.3",
+     "text": "Changes in trade networks resulted from and stimulated increasing productive capacity, with important implications for social and gender structures and environmental processes.",
+     "lo": "L",
+     "page": 70,
+     "y": 583
+    },
+    {
+     "code": "KC-3.3.I.B",
+     "text": "Demand for luxury goods increased in Afro-Eurasia. Chinese, Persian, and Indian artisans and merchants expanded their production of textiles and porcelains for export; manufacture of iron and steel expanded in China.",
+     "lo": "L",
+     "page": 70,
+     "y": 644
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "3.1",
+   "title": "Empires Expand",
+   "unit": 3,
+   "page": 76,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 3,
+     "letter": "A",
+     "text": "Explain how and why various land-based empires developed and expanded from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 76
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.3.II",
+     "text": "Imperial expansion relied on the increased use of gunpowder, cannons, and armed trade to establish large empires in both hemispheres.",
+     "lo": "A",
+     "page": 76,
+     "y": 415
+    },
+    {
+     "code": "KC-4.3.II.B",
+     "text": "Land empires included the Manchu in Central and East Asia; the Mughal in South and Central Asia; the Ottoman in Southern Europe, the Middle East, and North Africa; and the Safavids in the Middle East.",
+     "lo": "A",
+     "page": 76,
+     "y": 466
+    },
+    {
+     "code": "KC-4.3.III.i",
+     "text": "Political and religious disputes led to rivalries and conflict between states.",
+     "lo": "A",
+     "page": 76,
+     "y": 540
+    }
+   ],
+   "examples": [
+    {
+     "label": "State rivalries:",
+     "items": [
+      "Safavid–Mughal conflict",
+      "Songhai Empire’s conflict with Morocco"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "3.2",
+   "title": "Empires: Administration",
+   "unit": 3,
+   "page": 77,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.A",
+    "desc": "Identify and describe a historical context for a specific historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 3,
+     "letter": "B",
+     "text": "Explain how rulers used a variety of methods to legitimize and consolidate their power in land-based empires from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 77
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.3.I.C",
+     "text": "Recruitment and use of bureaucratic elites, as well as the development of military professionals, became more common among rulers who wanted to maintain centralized control over their populations and resources.",
+     "lo": "B",
+     "page": 77,
+     "y": 415
+    },
+    {
+     "code": "KC-4.3.I.A",
+     "text": "Rulers continued to use religious ideas, art, and monumental architecture to legitimize their rule.",
+     "lo": "B",
+     "page": 77,
+     "y": 489
+    },
+    {
+     "code": "KC-4.3.I.D",
+     "text": "Rulers used tribute collection, tax farming, and innovative tax-collection systems to generate revenue in order to forward state power and expansion.",
+     "lo": "B",
+     "page": 77,
+     "y": 540
+    }
+   ],
+   "examples": [
+    {
+     "label": "Bureaucratic elites or military professionals:",
+     "items": [
+      "Ottoman devshirme",
+      "Salaried samurai"
+     ]
+    },
+    {
+     "label": "Religious ideas:",
+     "items": [
+      "Mexica practice of human sacrifice",
+      "European notions of divine right",
+      "Songhai promotion of Islam"
+     ]
+    },
+    {
+     "label": "Art and monumental architecture:",
+     "items": [
+      "Qing imperial portraits",
+      "Incan sun temple of Cuzco",
+      "Mughal mausolea and mosques",
+      "European palaces, such as Versailles"
+     ]
+    },
+    {
+     "label": "Tax-collection systems:",
+     "items": [
+      "Mughal zamindar tax collection",
+      "Ottoman tax farming",
+      "Mexica tribute lists",
+      "Ming practice of collecting taxes in hard currency"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "3.3",
+   "title": "Empires: Belief Systems",
+   "unit": 3,
+   "page": 78,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.B",
+    "desc": "Explain the point of view, purpose, historical situation, and/or audience of a source."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 3,
+     "letter": "C",
+     "text": "Explain continuity and change within the various belief systems during the period from 1450 to 1750.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 78
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1.VI.i",
+     "text": "The Protestant Reformation marked a break with existing Christian traditions and both the Protestant and Catholic reformations contributed to the growth of Christianity.",
+     "lo": "C",
+     "page": 78,
+     "y": 404
+    },
+    {
+     "code": "KC-4.1.VI.ii",
+     "text": "Political rivalries between the Ottoman and Safavid empires intensified the split within Islam between Sunni and Shi’a.",
+     "lo": "C",
+     "page": 78,
+     "y": 466
+    },
+    {
+     "code": "KC-4.1.VI.iii",
+     "text": "Sikhism developed in South Asia in a context of interactions between Hinduism and Islam.",
+     "lo": "C",
+     "page": 78,
+     "y": 517
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "3.4",
+   "title": "Comparison in Land-Based Empires",
+   "unit": 3,
+   "page": 79,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.B",
+    "desc": "Support an argument using specific and relevant evidence."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 3,
+     "letter": "D",
+     "text": "Compare the methods by which various empires increased their influence from 1450 to 1750.",
+     "theme": "",
+     "y": 358,
+     "page": 79
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1",
+     "text": "The interconnection of the Eastern and Western Hemispheres made possible by transoceanic voyaging, transformed trade and had a significant social impact on the world.",
+     "lo": "D",
+     "page": 79,
+     "y": 358
+    },
+    {
+     "code": "KC-4.1.VI",
+     "text": "In some cases, the increase and intensification of interactions between newly connected hemispheres expanded the reach and furthered development of existing religions, and contributed to religious conflicts and the development of syncretic belief systems and practices.",
+     "lo": "D",
+     "page": 79,
+     "y": 419
+    },
+    {
+     "code": "KC-4.3",
+     "text": "Empires achieved increased scope and influence around the world, shaping and being shaped by the diverse populations they incorporated.",
+     "lo": "D",
+     "page": 79,
+     "y": 515
+    },
+    {
+     "code": "KC-4.3.II",
+     "text": "Imperial expansion relied on the increased use of gunpowder, cannons, and armed trade to establish large empires in both hemispheres.",
+     "lo": "D",
+     "page": 79,
+     "y": 565
+    },
+    {
+     "code": "KC-4.3.II.B",
+     "text": "Land empires included the Manchu in Central and East Asia; Mughal in South and Central Asia; Ottoman in Southern Europe, the Middle East, and North Africa; and the Safavids in the Middle East.",
+     "lo": "D",
+     "page": 79,
+     "y": 616
+    },
+    {
+     "code": "KC-4.3.III.i",
+     "text": "Political and religious disputes led to rivalries and conflict between states.",
+     "lo": "D",
+     "page": 79,
+     "y": 688
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "4.1",
+   "title": "Technological Innovations from 1450 to 1750",
+   "unit": 4,
+   "page": 85,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.A",
+    "desc": "Identify and describe a historical context for a specific historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "A",
+     "text": "Explain how cross-cultural interactions resulted in the diffusion of technology and facilitated changes in patterns of trade and travel from 1450 to 1750.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 85
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1.II",
+     "text": "Knowledge, scientific learning, and technology from the Classical, Islamic, and Asian worlds spread, facilitating European technological developments and innovation.",
+     "lo": "A",
+     "page": 85,
+     "y": 404
+    },
+    {
+     "code": "KC-4.1.II.A",
+     "text": "The developments included the production of new tools, innovations in ship designs, and an improved understanding of regional wind and currents patterns—all of which made transoceanic travel and trade possible.",
+     "lo": "A",
+     "page": 85,
+     "y": 466
+    }
+   ],
+   "examples": [
+    {
+     "label": "Innovations in ship design:",
+     "items": [
+      "Caravel",
+      "Carrack",
+      "Fluyt"
+     ]
+    },
+    {
+     "label": "European technological developments influenced by cross-cultural interactions with the Classical, Islamic, and Asian worlds:",
+     "items": [
+      "Lateen sail",
+      "Compass",
+      "Astronomical charts"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.2",
+   "title": "Exploration: Causes and Events from 1450 to 1750",
+   "unit": 4,
+   "page": 86,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "B",
+     "text": "Describe the role of states in the expansion of maritime exploration from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 86
+    },
+    {
+     "unit": 4,
+     "letter": "C",
+     "text": "Explain the economic causes and effects of maritime exploration by the various European states.",
+     "theme": "Economics Systems",
+     "y": 613,
+     "page": 86
+    },
+    {
+     "unit": 4,
+     "letter": "C",
+     "text": "Explain the economic causes and effects of maritime exploration by the various European states.",
+     "theme": "Economics Systems",
+     "y": 131,
+     "page": 87
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1.III",
+     "text": "New state-supported transoceanic maritime exploration occurred in this period.",
+     "lo": "B",
+     "page": 86,
+     "y": 415
+    },
+    {
+     "code": "KC-4.1.III.A",
+     "text": "Portuguese development of maritime technology and navigational skills led to increased travel to and trade with Africa and Asia and resulted in the construction of a global trading-post empire.",
+     "lo": "C",
+     "page": 86,
+     "y": 613
+    },
+    {
+     "code": "KC-4.1.III.B",
+     "text": "Spanish sponsorship of the voyages of Columbus and subsequent voyages across the Atlantic and Pacific dramatically increased European interest in transoceanic travel and trade.",
+     "lo": "C",
+     "page": 87,
+     "y": 131
+    },
+    {
+     "code": "KC-4.1.III.C",
+     "text": "Northern Atlantic crossings were undertaken under English, French, and Dutch sponsorship, often with the goal of finding alternative sailing routes to Asia.",
+     "lo": "C",
+     "page": 87,
+     "y": 205
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "4.3",
+   "title": "Columbian Exchange",
+   "unit": 4,
+   "page": 88,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.B",
+    "desc": "Identify the evidence used in a source to support an argument."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "D",
+     "text": "Explain the causes of the Columbian Exchange and its effects on the Eastern and Western Hemispheres.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 88
+    },
+    {
+     "unit": 4,
+     "letter": "D",
+     "text": "Explain the causes of the Columbian Exchange and its effects on the Eastern and Western Hemispheres.",
+     "theme": "Humans and the Environments",
+     "y": 131,
+     "page": 89
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1.V",
+     "text": "The new connections between the Eastern and Western Hemispheres resulted in the exchange of new plants, animals, and diseases, known as the Columbian Exchange.",
+     "lo": "D",
+     "page": 88,
+     "y": 393
+    },
+    {
+     "code": "KC-4.1.V.A",
+     "text": "European colonization of the Americas led to the unintentional transfer of disease vectors, including mosquitoes and rats, and the spread of diseases that were endemic in the Eastern Hemisphere, including smallpox, measles, and malaria. Some of these diseases substantially reduced the indigenous populations, with catastrophic effects in many areas.",
+     "lo": "D",
+     "page": 88,
+     "y": 455
+    },
+    {
+     "code": "KC-4.1.V.B",
+     "text": "American foods became staple crops in various parts of Europe, Asia, and Africa. Cash crops were grown primarily on plantations with coerced labor and were exported mostly to Europe and the Middle East.",
+     "lo": "D",
+     "page": 88,
+     "y": 562
+    },
+    {
+     "code": "KC-4.1.V.C",
+     "text": "Afro-Eurasian fruit trees, grains, sugar, and domesticated animals were brought by Europeans to the Americas, while other foods were brought by African enslaved persons.",
+     "lo": "D",
+     "page": 89,
+     "y": 131
+    },
+    {
+     "code": "KC-4.1.V.D",
+     "text": "Populations in Afro-Eurasia benefitted nutritionally from the increased diversity of American food crops.",
+     "lo": "D",
+     "page": 89,
+     "y": 194
+    }
+   ],
+   "examples": [
+    {
+     "label": "Domesticated animals:",
+     "items": [
+      "Horses",
+      "Pigs",
+      "Cattle"
+     ]
+    },
+    {
+     "label": "Foods brought by African enslaved persons:",
+     "items": [
+      "Okra",
+      "Rice"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.4",
+   "title": "Maritime Empires Established",
+   "unit": 4,
+   "page": 90,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.A",
+    "desc": "Identify a source’s point of view, purpose, historical situation, and/or audience."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    },
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "E",
+     "text": "Explain the process of state building and expansion among various empires and states in the period from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 90
+    },
+    {
+     "unit": 4,
+     "letter": "F",
+     "text": "Explain the continuities and changes in economic systems and labor systems from 1450 to 1750.",
+     "theme": "Economics Systems",
+     "y": 210,
+     "page": 91
+    },
+    {
+     "unit": 4,
+     "letter": "G",
+     "text": "Explain changes and continuities in systems of slavery in the period from 1450 to 1750.",
+     "theme": "Social Interactions and Organization",
+     "y": 526,
+     "page": 91
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.3.II.A.i",
+     "text": "Europeans established new trading posts in Africa and Asia, which proved profitable for the rulers and merchants involved in new global trade networks. Some Asian states sought to limit the disruptive economic and cultural effects of European-dominated long-distance trade by adopting restrictive or isolationist trade policies.",
+     "lo": "E",
+     "page": 90,
+     "y": 415
+    },
+    {
+     "code": "KC-4.3.II.C",
+     "text": "Driven largely by political, religious, and economic rivalries, European states established new maritime empires, including the Portuguese, Spanish, Dutch, French, and British.",
+     "lo": "E",
+     "page": 90,
+     "y": 523
+    },
+    {
+     "code": "KC-4.3.II.A.ii",
+     "text": "The expansion of maritime trading networks fostered the growth of states in Africa, including the Asante and the Kingdom of the Kongo, whose participation in trading networks led to an increase in their influence.",
+     "lo": "E",
+     "page": 90,
+     "y": 596
+    },
+    {
+     "code": "KC-4.3.II.A.iii",
+     "text": "Despite some disruption and restructuring due to the arrival of Portuguese, Spanish, and Dutch merchants, existing trade networks in the Indian Ocean continued to flourish and included intra-Asian trade and Asian merchants.",
+     "lo": "F",
+     "page": 91,
+     "y": 210
+    },
+    {
+     "code": "KC-4.2.II.D",
+     "text": "Newly developed colonial economies in the Americas largely depended on agriculture, utilized existing labor systems, including the Incan mit’a, and introduced new labor systems including chattel slavery, indentured servitude, and encomienda and hacienda systems.",
+     "lo": "F",
+     "page": 91,
+     "y": 295
+    },
+    {
+     "code": "KC-4.2.II.B",
+     "text": "Enslavement in Africa continued in its traditional forms, including incorporation of enslaved persons into households and the export of enslaved persons to the Mediterranean and the Indian Ocean regions.",
+     "lo": "G",
+     "page": 91,
+     "y": 526
+    },
+    {
+     "code": "KC-4.2.II.C",
+     "text": "The growth of the plantation economy increased the demand for enslaved labor in the Americas, leading to significant demographic, social, and cultural changes.",
+     "lo": "G",
+     "page": 91,
+     "y": 600
+    }
+   ],
+   "examples": [
+    {
+     "label": "Asian states that adopted restrictive or isolationist trade policies:",
+     "items": [
+      "Ming China",
+      "Tokugawa Japan"
+     ]
+    },
+    {
+     "label": "Indian Ocean Asian merchants:",
+     "items": [
+      "Swahili Arabs",
+      "Omanis",
+      "Gujaratis",
+      "Javanese"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.5",
+   "title": "Maritime Empires Maintained and Developed",
+   "unit": 4,
+   "page": 92,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.A",
+    "desc": "Identify and describe a claim and/or argument in a text-based or non-text-based source."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    },
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    },
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "H",
+     "text": "Explain how rulers employed economic strategies to consolidate and maintain power throughout the period from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 92
+    },
+    {
+     "unit": 4,
+     "letter": "I",
+     "text": "Explain the continuities and changes in networks of exchange from 1450 to 1750.",
+     "theme": "Economics Systems",
+     "y": 210,
+     "page": 93
+    },
+    {
+     "unit": 4,
+     "letter": "J",
+     "text": "Explain how political, economic, and cultural factors affected society from 1450 to 1750.",
+     "theme": "Social Interactions and Organization",
+     "y": 591,
+     "page": 93
+    },
+    {
+     "unit": 4,
+     "letter": "K",
+     "text": "Explain the similarities and differences in how various belief systems affected societies from 1450 to 1750.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 221,
+     "page": 94
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1.IV.C",
+     "text": "Mercantilist policies and practices were used by European rulers to expand and control their economies and claim overseas territories. Joint-stock companies, influenced by these mercantilist principles, were used by rulers and merchants to finance exploration and were used by rulers to compete against one another in global trade.",
+     "lo": "H",
+     "page": 92,
+     "y": 415
+    },
+    {
+     "code": "KC-4.3.III.ii",
+     "text": "Economic disputes led to rivalries and conflict between states.",
+     "lo": "H",
+     "page": 92,
+     "y": 523
+    },
+    {
+     "code": "KC-4.1.IV.D.i",
+     "text": "The Atlantic trading system involved the movement of goods, wealth, and labor, including enslaved persons.",
+     "lo": "I",
+     "page": 93,
+     "y": 210
+    },
+    {
+     "code": "KC-4.1.IV",
+     "text": "The new global circulation of goods was facilitated by chartered European monopoly companies and the global flow of silver, especially from Spanish colonies in the Americas, which was used to purchase Asian goods for the Atlantic markets and satisfy Chinese demand for silver. Regional markets continued to flourish in Afro-Eurasia by using established commercial practices and new transoceanic and regional shipping services developed by European merchants.",
+     "lo": "I",
+     "page": 93,
+     "y": 261
+    },
+    {
+     "code": "KC-4.2.II.A",
+     "text": "Peasant and artisan labor continued and intensified in many regions as the demand for food and consumer goods increased.",
+     "lo": "I",
+     "page": 93,
+     "y": 402
+    },
+    {
+     "code": "KC-4.2.III.C",
+     "text": "Some notable gender and family restructuring occurred, including demographic changes in Africa that resulted from the trade of enslaved persons.",
+     "lo": "J",
+     "page": 93,
+     "y": 591
+    },
+    {
+     "code": "KC-4.1.IV.D.ii",
+     "text": "The Atlantic trading system involved the movement of labor—including enslaved persons and the mixing of African, American, and European cultures and peoples, with all parties contributing to this cultural synthesis.",
+     "lo": "J",
+     "page": 93,
+     "y": 654
+    },
+    {
+     "code": "KC-4.1.VI",
+     "text": "In some cases, the increase and intensification of interactions between newly connected hemispheres expanded the reach and furthered development of existing religions, and contributed to religious conflicts and the development of syncretic belief systems and practices.",
+     "lo": "K",
+     "page": 94,
+     "y": 221
+    }
+   ],
+   "examples": [
+    {
+     "label": "Competition over trade routes:",
+     "items": [
+      "Muslim–European rivalry in the Indian Ocean",
+      "Moroccan conflict with the Songhai Empire"
+     ]
+    },
+    {
+     "label": "Increased peasant and artisan labor:",
+     "items": [
+      "Western Europe— wool and linen",
+      "India—cotton",
+      "China—silk"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.6",
+   "title": "Internal and External Challenges to State Power from 1450 to 1750",
+   "unit": 4,
+   "page": 95,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "L",
+     "text": "Explain the effects of the development of state power from 1450 to 1750.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 95
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.3.III.iii",
+     "text": "State expansion and centralization led to resistance from an array of social, political, and economic groups on a local level.",
+     "lo": "L",
+     "page": 95,
+     "y": 415
+    },
+    {
+     "code": "KC-5.3.III.C",
+     "text": "Enslaved persons challenged existing authorities in the Americas through organized resistance.",
+     "lo": "L",
+     "page": 95,
+     "y": 466
+    }
+   ],
+   "examples": [
+    {
+     "label": "Local resistance:",
+     "items": [
+      "Pueblo Revolts",
+      "Fronde",
+      "Cossack revolts",
+      "Maratha conflict with Mughals",
+      "Ana Nzinga’s resistance (as ruler of Ndongo and Matamba)",
+      "Metacom’s War (King Philip’s War)"
+     ]
+    },
+    {
+     "label": "Resistance of enslaved persons:",
+     "items": [
+      "The establishment of Maroon societies in the Caribbean and Brazil",
+      "Resistance of enslaved persons in North America"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.7",
+   "title": "Changing Social Hierarchies from 1450 to 1750",
+   "unit": 4,
+   "page": 96,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.D",
+    "desc": "Explain how claims or evidence support, modify, or refute a source’s argument."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "M",
+     "text": "Explain how social categories, roles, and practices have been maintained or have changed over time.",
+     "theme": "Social Interactions and Organization",
+     "y": 404,
+     "page": 96
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.3.I.B",
+     "text": "Many states, such as the Mughal and Ottoman empires, adopted practices to accommodate the ethnic and religious diversity of their subjects or to utilize the economic, political, and military contributions of different ethnic or religious groups. In other cases, states suppressed diversity or limited certain groups’ roles in society, politics, or the economy.",
+     "lo": "M",
+     "page": 96,
+     "y": 404
+    },
+    {
+     "code": "KC-4.2.III.A",
+     "text": "Imperial conquests and widening global economic opportunities contributed to the formation of new political and economic elites, including in China with the transition to the Qing Dynasty and in the Americas with the rise of the Casta system.",
+     "lo": "M",
+     "page": 96,
+     "y": 511
+    },
+    {
+     "code": "KC-4.2.III.B",
+     "text": "The power of existing political and economic elites fluctuated as the elites confronted new challenges to their ability to affect the policies of the increasingly powerful monarchs and leaders.",
+     "lo": "M",
+     "page": 96,
+     "y": 596
+    }
+   ],
+   "examples": [
+    {
+     "label": "Differential treatment of groups in society, politics, and the economy:",
+     "items": [
+      "Expulsion of Jews from Spain and Portugal; the acceptance of Jews in the Ottoman Empire",
+      "Restrictive policies against Han Chinese in Qing China",
+      "Varying status of different classes of women within the Ottoman Empire"
+     ]
+    },
+    {
+     "label": "Existing elites:",
+     "items": [
+      "Ottoman timars",
+      "Russian boyars",
+      "European nobility"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "4.8",
+   "title": "Continuity and Change from 1450 to 1750",
+   "unit": 4,
+   "page": 97,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.C",
+    "desc": "Use historical reasoning to explain relationships among pieces of historical evidence."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 4,
+     "letter": "N",
+     "text": "Explain how economic developments from 1450 to 1750 affected social structures over time.",
+     "theme": "",
+     "y": 369,
+     "page": 97
+    },
+    {
+     "unit": 4,
+     "letter": "N",
+     "text": "Explain how economic developments from 1450 to 1750 affected social structures over time.",
+     "theme": "",
+     "y": 131,
+     "page": 98
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-4.1",
+     "text": "The interconnection of the Eastern and Western Hemispheres, made possible by transoceanic voyaging, transformed trade and had a significant social impact on the world.",
+     "lo": "N",
+     "page": 97,
+     "y": 369
+    },
+    {
+     "code": "KC-4.1.II",
+     "text": "Knowledge, scientific learning, and technology from the Classical, Islamic, and Asian worlds spread, facilitating European technological developments and innovation.",
+     "lo": "N",
+     "page": 97,
+     "y": 430
+    },
+    {
+     "code": "KC-4.1.II.A",
+     "text": "The developments included the production of new tools, innovations in ship designs, and an improved understanding of regional wind and currents patterns—all of which made transoceanic travel and trade possible.",
+     "lo": "N",
+     "page": 97,
+     "y": 495
+    },
+    {
+     "code": "KC-4.2",
+     "text": "Although the world’s productive systems continued to be heavily centered on agriculture, major changes occurred in agricultural labor, the systems and locations of manufacturing, gender and social structures, and environmental processes.",
+     "lo": "N",
+     "page": 98,
+     "y": 131
+    },
+    {
+     "code": "KC-4.2.II",
+     "text": "The demand for labor intensified as a result of the growing global demand for raw materials and finished products. Traditional peasant agriculture increased and changed in nature, plantations expanded, and the Atlantic slave trade developed and intensified.",
+     "lo": "N",
+     "page": 98,
+     "y": 215
+    },
+    {
+     "code": "KC-4.3",
+     "text": "Empires achieved increased scope and influence around the world, shaping and being shaped by the diverse populations they incorporated.",
+     "lo": "N",
+     "page": 98,
+     "y": 314
+    },
+    {
+     "code": "KC-4.3.III.ii",
+     "text": "Economic disputes led to rivalries and conflict between states.",
+     "lo": "N",
+     "page": 98,
+     "y": 376
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.1",
+   "title": "The Enlightenment",
+   "unit": 5,
+   "page": 105,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.A",
+    "desc": "Identify and describe a claim and/or argument in a text-based or non-text-based source."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    },
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "A",
+     "text": "Explain the intellectual and ideological context in which revolutions swept the Atlantic world from 1750 to 1900.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 105
+    },
+    {
+     "unit": 5,
+     "letter": "B",
+     "text": "Explain how the Enlightenment affected societies over time.",
+     "theme": "Social Interactions and Organization",
+     "y": 221,
+     "page": 106
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.3.I.A",
+     "text": "Enlightenment philosophies applied new ways of understanding and empiricist approaches to both the natural world and human relationships; they also reexamined the role that religion played in public life and emphasized the importance of reason. Philosophers developed new political ideas about the individual, natural rights, and the social contract.",
+     "lo": "A",
+     "page": 105,
+     "y": 404
+    },
+    {
+     "code": "KC-5.3.I",
+     "text": "The rise and diffusion of Enlightenment thought that questioned established traditions in all areas of life often preceded revolutions and rebellions against existing governments.",
+     "lo": "A",
+     "page": 105,
+     "y": 511
+    },
+    {
+     "code": "KC-5.3.II.i",
+     "text": "Nationalism also became a major force shaping the historical development of states and empires.",
+     "lo": "A",
+     "page": 105,
+     "y": 574
+    },
+    {
+     "code": "KC-5.3.I.C",
+     "text": "Enlightenment ideas and religious ideals influenced various reform movements. These reform movements contributed to the expansion of rights, as seen in expanded suffrage, the abolition of slavery, and the end of serfdom.",
+     "lo": "B",
+     "page": 106,
+     "y": 221
+    },
+    {
+     "code": "KC-5.3.IV.B",
+     "text": "Demands for women’s suffrage and an emergent feminism challenged political and gender hierarchies.",
+     "lo": "B",
+     "page": 106,
+     "y": 306
+    }
+   ],
+   "examples": [
+    {
+     "label": "Demands:",
+     "items": [
+      "Mary Wollstonecraft’s A Vindication of the Rights of Woman",
+      "Olympe de Gouges’s Declaration of the Rights of Woman and of the Female Citizen",
+      "Seneca Falls Conference (1848) organized by Elizabeth Cady Stanton and Lucretia Mott"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "5.2",
+   "title": "Nationalism and Revolutions in the Period from 1750 to 1900",
+   "unit": 5,
+   "page": 107,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.C",
+    "desc": "Compare the arguments or main ideas of two sources."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "C",
+     "text": "Explain causes and effects of the various revolutions in the period from 1750 to 1900.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 107
+    },
+    {
+     "unit": 5,
+     "letter": "C",
+     "text": "Explain causes and effects of the various revolutions in the period from 1750 to 1900.",
+     "theme": "Governance",
+     "y": 131,
+     "page": 108
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.3.II.ii",
+     "text": "People around the world developed a new sense of commonality based on language, religion, social customs, and territory. This was sometimes harnessed by governments to foster a sense of unity.",
+     "lo": "C",
+     "page": 107,
+     "y": 415
+    },
+    {
+     "code": "KC-5.3",
+     "text": "The 18th century marked the beginning of an intense period of revolution and rebellion against existing governments, leading to the establishment of new nation-states around the world.",
+     "lo": "C",
+     "page": 107,
+     "y": 489
+    },
+    {
+     "code": "KC-5.3.IV.A.i",
+     "text": "Discontent with monarchist and imperial rule encouraged the development of systems of government and various ideologies, including democracy and 19th-century liberalism.",
+     "lo": "C",
+     "page": 107,
+     "y": 562
+    },
+    {
+     "code": "KC-5.3.III.B",
+     "text": "Colonial subjects in the Americas led a series of rebellions inspired by democratic ideals. The American Revolution, and its successful establishment of a republic, the United States of America, was a model and inspiration for a number of the revolutions that followed. The American Revolution, the Haitian Revolution, and the Latin American independence movements facilitated the emergence of independent states in the Americas.",
+     "lo": "C",
+     "page": 108,
+     "y": 131
+    },
+    {
+     "code": "KC-5.3.I.B",
+     "text": "The ideas of Enlightenment philosophers, as reflected in revolutionary documents— including the American Declaration of Independence during the American Revolution, the French “Declaration of the Rights of Man and of the Citizen” during the French Revolution, and Bolívar’s “Letter from Jamaica” on the eve of the Latin American revolutions— influenced resistance to existing political authority, often in pursuit of independence and democratic ideals.",
+     "lo": "C",
+     "page": 108,
+     "y": 261
+    },
+    {
+     "code": "KC-5.3.II.iii",
+     "text": "Newly imagined national communities often linked this new national identity with borders of the state, and in some cases, nationalists challenged boundaries or sought unification of fragmented regions.",
+     "lo": "C",
+     "page": 108,
+     "y": 402
+    }
+   ],
+   "examples": [
+    {
+     "label": "Call for national unification or liberation:",
+     "items": [
+      "Propaganda Movement in the Philippines",
+      "Maori nationalism and the New Zealand wars in New Zealand",
+      "Puerto Rico—writings of Lola Rodríguez de Tió",
+      "German and Italian unifications",
+      "Balkan nationalisms",
+      "Ottomanism"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "5.3",
+   "title": "Industrial Revolution Begins",
+   "unit": 5,
+   "page": 109,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "D",
+     "text": "Explain how environmental factors contributed to industrialization from 1750 to 1900.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 109
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.I.A",
+     "text": "A variety of factors contributed to the growth of industrial production and eventually resulted in the Industrial Revolution, including:",
+     "lo": "D",
+     "page": 109,
+     "y": 393
+    },
+    {
+     "code": "KC-5.1.I.C",
+     "text": "The development of the factory system concentrated production in a single location and led to an increasing degree of specialization of labor.",
+     "lo": "D",
+     "page": 109,
+     "y": 564
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.4",
+   "title": "Industrialization Spreads in the Period from 1750 to 1900",
+   "unit": 5,
+   "page": 110,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "E",
+     "text": "Explain how different modes and locations of production have developed and changed over time.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 110
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.II.B",
+     "text": "The rapid development of steam-powered industrial production in European countries and the U.S. contributed to the increase in these regions’ share of global manufacturing during the first Industrial Revolution. While Middle Eastern and Asian countries continued to produce manufactured goods, these regions’ share in global manufacturing declined.",
+     "lo": "E",
+     "page": 110,
+     "y": 404
+    },
+    {
+     "code": "KC-5.1.I.D",
+     "text": "As new methods of industrial production became more common in parts of northwestern Europe, they spread to other parts of Europe and the United States, Russia, and Japan.",
+     "lo": "E",
+     "page": 110,
+     "y": 512
+    }
+   ],
+   "examples": [
+    {
+     "label": "Decline of Middle Eastern and Asian share in global manufacturing:",
+     "items": [
+      "Shipbuilding in India and Southeast Asia",
+      "Iron works in India",
+      "Textile production in India and Egypt"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "5.5",
+   "title": "Technology of the Industrial Age",
+   "unit": 5,
+   "page": 111,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "F",
+     "text": "Explain how technology shaped economic production over time.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 111
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.I.B",
+     "text": "The development of machines, including steam engines and the internal combustion engine, made it possible to take advantage of both existing and vast newly discovered resources of energy stored in fossil fuels, specifically coal and oil. The fossil fuels revolution greatly increased the energy available to human societies.",
+     "lo": "F",
+     "page": 111,
+     "y": 404
+    },
+    {
+     "code": "KC-5.1.I.E",
+     "text": "The “second industrial revolution” led to new methods in the production of steel, chemicals, electricity, and precision machinery during the second half of the 19th century.",
+     "lo": "F",
+     "page": 111,
+     "y": 512
+    },
+    {
+     "code": "KC-5.1.IV",
+     "text": "Railroads, steamships, and the telegraph made exploration, development, and communication possible in interior regions globally, which led to increased trade and migration.",
+     "lo": "F",
+     "page": 111,
+     "y": 574
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.6",
+   "title": "Industrialization: Government’s Role from 1750 to 1900",
+   "unit": 5,
+   "page": 112,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "G",
+     "text": "Explain the causes and effects of economic strategies of different states and empires.",
+     "theme": "Governance",
+     "y": 416,
+     "page": 112
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.V.C",
+     "text": "As the influence of the Industrial Revolution grew, a small number of states and governments promoted their own state-sponsored visions of industrialization.",
+     "lo": "G",
+     "page": 112,
+     "y": 416
+    },
+    {
+     "code": "KC-5.2.II.A",
+     "text": "The expansion of U.S. and European influence in Asia led to internal reform in Japan that supported industrialization and led to the growing regional power of Japan in the Meiji Era.",
+     "lo": "G",
+     "page": 112,
+     "y": 478
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.7",
+   "title": "Economic Developments and Innovations in the Industrial Age",
+   "unit": 5,
+   "page": 113,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "H",
+     "text": "Explain the development of economic systems, ideologies, and institutions and how they contributed to change in the period from 1750 to 1900.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 113
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.III.A",
+     "text": "Western European countries began abandoning mercantilism and adopting free trade policies, partly in response to the growing acceptance of Adam Smith’s theories of laissez-faire capitalism and free markets.",
+     "lo": "H",
+     "page": 113,
+     "y": 393
+    },
+    {
+     "code": "KC-5.1.III.B",
+     "text": "The global nature of trade and production contributed to the proliferation of large-scale transnational businesses that relied on new practices in banking and finance.",
+     "lo": "H",
+     "page": 113,
+     "y": 467
+    },
+    {
+     "code": "KC-5.1",
+     "text": "The development of industrial capitalism led to increased standards of living for some, and to continued improvement in manufacturing methods that increased the availability, affordability, and variety of consumer goods.",
+     "lo": "H",
+     "page": 113,
+     "y": 529
+    }
+   ],
+   "examples": [
+    {
+     "label": "Transnational businesses:",
+     "items": [
+      "Hong Kong and Shanghai Banking Corporation (HSBC)",
+      "Unilever based in England and the Netherlands and operating in British West Africa and the Belgian Congo"
+     ]
+    },
+    {
+     "label": "Financial instruments:",
+     "items": [
+      "Stock markets",
+      "Limited-liability corporations"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "5.8",
+   "title": "Reactions to the Industrial Economy from 1750 to 1900",
+   "unit": 5,
+   "page": 114,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.B",
+    "desc": "Explain the point of view, purpose, historical situation, and/or audience of a source."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "I",
+     "text": "Explain the causes and effects of calls for changes in industrial societies from 1750 to 1900.",
+     "theme": "Social Interactions and Organization",
+     "y": 404,
+     "page": 114
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.V.D",
+     "text": "In response to the social and economic changes brought about by industrial capitalism, some governments, organizations, and individuals promoted various types of political, social, educational, and urban reforms.",
+     "lo": "I",
+     "page": 114,
+     "y": 404
+    },
+    {
+     "code": "KC-5.1.V.A",
+     "text": "In industrialized states, many workers organized themselves, often in labor unions, to improve working conditions, limit hours, and gain higher wages. Workers’ movements and political parties emerged in different areas, promoting alternative visions of society.",
+     "lo": "I",
+     "page": 114,
+     "y": 478
+    },
+    {
+     "code": "KC-5.3.IV.A.ii",
+     "text": "Discontent with established power structures encouraged the development of various ideologies, including those espoused by Karl Marx, and the ideas of socialism and communism.",
+     "lo": "I",
+     "page": 114,
+     "y": 563
+    },
+    {
+     "code": "KC-5.1.V.B",
+     "text": "In response to the expansion of industrializing states, some governments in Asia and Africa, including the Ottoman Empire and Qing China, sought to reform and modernize their economies and militaries. Reform efforts were often resisted by some members of government or established elite groups.",
+     "lo": "I",
+     "page": 114,
+     "y": 625
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.9",
+   "title": "Society and the Industrial Age",
+   "unit": 5,
+   "page": 115,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "J",
+     "text": "Explain how industrialization caused change in existing social hierarchies and standards of living.",
+     "theme": "Social Interactions and Organization",
+     "y": 404,
+     "page": 115
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.VI.A",
+     "text": "New social classes, including the middle class and the industrial working class, developed.",
+     "lo": "J",
+     "page": 115,
+     "y": 404
+    },
+    {
+     "code": "KC-5.1.VI.B",
+     "text": "While women and often children in working class families typically held wage-earning jobs to supplement their families’ income, middle-class women who did not have the same economic demands to satisfy were increasingly limited to roles in the household or roles focused on child development.",
+     "lo": "J",
+     "page": 115,
+     "y": 444
+    },
+    {
+     "code": "KC-5.1.VI.C",
+     "text": "The rapid urbanization that accompanied global capitalism at times led to a variety of challenges, including pollution, poverty, increased crime, public health crises, housing shortages, and insufficient infrastructure to accommodate urban growth.",
+     "lo": "J",
+     "page": 115,
+     "y": 540
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "5.10",
+   "title": "Continuity and Change in the Industrial Age",
+   "unit": 5,
+   "page": 116,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.C",
+    "desc": "Use historical reasoning to explain relationships among pieces of historical evidence."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 5,
+     "letter": "K",
+     "text": "Explain the extent to which industrialization brought change from 1750 to 1900.",
+     "theme": "",
+     "y": 362,
+     "page": 116
+    },
+    {
+     "unit": 5,
+     "letter": "K",
+     "text": "Explain the extent to which industrialization brought change from 1750 to 1900.",
+     "theme": "",
+     "y": 131,
+     "page": 117
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1",
+     "text": "The development of industrial capitalism led to increased standards of living for some, and to continued improvement in manufacturing methods that increased the availability, affordability, and variety of consumer goods.",
+     "lo": "K",
+     "page": 116,
+     "y": 362
+    },
+    {
+     "code": "KC-5.1.IV",
+     "text": "Railroads, steamships, and the telegraph made exploration, development, and communication possible in interior regions globally, which led to increased trade and migration.",
+     "lo": "K",
+     "page": 116,
+     "y": 435
+    },
+    {
+     "code": "KC-5.3",
+     "text": "The 18th century marked the beginning of an intense period of revolution and rebellion against existing governments, leading to the establishment of new nation-states around the world.",
+     "lo": "K",
+     "page": 117,
+     "y": 131
+    },
+    {
+     "code": "KC-5.3.I.A",
+     "text": "Enlightenment philosophies applied new ways of understanding and empiricist approaches to both the natural world and human relationships; they also reexamined the role that religion played in public life and emphasized the importance of reason. Philosophers developed new political ideas about the individual, natural rights, and the social contract.",
+     "lo": "K",
+     "page": 117,
+     "y": 204
+    },
+    {
+     "code": "KC-5.3.I",
+     "text": "The rise and diffusion of Enlightenment thought that questioned established traditions in all areas of life often preceded revolutions and rebellions against existing governments.",
+     "lo": "K",
+     "page": 117,
+     "y": 322
+    },
+    {
+     "code": "KC-5.3.II.i",
+     "text": "Nationalism also became a major force shaping the historical development of states and empires",
+     "lo": "K",
+     "page": 117,
+     "y": 394
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "6.1",
+   "title": "Rationales for Imperialism from 1750 to 1900",
+   "unit": 6,
+   "page": 123,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "A",
+     "text": "Explain how ideologies contributed to the development of imperialism from 1750 to 1900.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 123
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.2.III",
+     "text": "A range of cultural, religious, and racial ideologies were used to justify imperialism, including Social Darwinism, nationalism, the concept of the civilizing mission, and the desire to religiously convert indigenous populations.",
+     "lo": "A",
+     "page": 123,
+     "y": 404
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "6.2",
+   "title": "State Expansion from 1750 to 1900",
+   "unit": 6,
+   "page": 124,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "B",
+     "text": "Compare processes by which state power shifted in various parts of the world from 1750 to 1900.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 124
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.2.I.A",
+     "text": "Some states with existing colonies strengthened their control over those colonies and in some cases assumed direct control over colonies previously held by non-state entities.",
+     "lo": "B",
+     "page": 124,
+     "y": 415
+    },
+    {
+     "code": "KC-5.2.I.B",
+     "text": "European states as well as the United States and Japan acquired territories throughout Asia and the Pacific, while Spanish and Portuguese influence declined.",
+     "lo": "B",
+     "page": 124,
+     "y": 477
+    },
+    {
+     "code": "KC-5.2.I.C",
+     "text": "Many European states used both warfare and diplomacy to expand their empires in Africa.",
+     "lo": "B",
+     "page": 124,
+     "y": 540
+    },
+    {
+     "code": "KC-5.2.I.D",
+     "text": "Europeans established settler colonies in some parts of their empires.",
+     "lo": "B",
+     "page": 124,
+     "y": 579
+    },
+    {
+     "code": "KC-5.2.II.B",
+     "text": "The United States, Russia, and Japan expanded their land holdings by conquering and settling neighboring territories.",
+     "lo": "B",
+     "page": 124,
+     "y": 619
+    }
+   ],
+   "examples": [
+    {
+     "label": "Non-state to state colonial control:",
+     "items": [
+      "Shift from the private ownership of the Congo by King Leopold II to the Belgium government",
+      "Shift from the Dutch East India Company to Dutch government control in Indonesia and Southeast Asia"
+     ]
+    },
+    {
+     "label": "European states that expanded empires in Africa:",
+     "items": [
+      "Britain in West Africa",
+      "Belgium in the Congo",
+      "French in West Africa"
+     ]
+    },
+    {
+     "label": "Settler colonies established in empires:",
+     "items": [
+      "New Zealand"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.3",
+   "title": "Indigenous Responses to State Expansion from 1750 to 1900",
+   "unit": 6,
+   "page": 125,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "C",
+     "text": "Explain how and why internal and external factors have influenced the process of state building from 1750 to 1900.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 125
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.3.III.D",
+     "text": "Increasing questions about political authority and growing nationalism contributed to anticolonial movements.",
+     "lo": "C",
+     "page": 125,
+     "y": 415
+    },
+    {
+     "code": "KC-5.2.II.C",
+     "text": "Anti-imperial resistance took various forms, including direct resistance within empires and the creation of new states on the peripheries.",
+     "lo": "C",
+     "page": 125,
+     "y": 466
+    },
+    {
+     "code": "KC-5.3.III.E",
+     "text": "Increasing discontent with imperial rule led to rebellions, some of which were influenced by religious ideas.",
+     "lo": "C",
+     "page": 125,
+     "y": 517
+    }
+   ],
+   "examples": [
+    {
+     "label": "Direct resistance:",
+     "items": [
+      "Túpac Amaru II’s rebellion in Peru",
+      "Samory Touré’s military battles in West Africa",
+      "Yaa Asantewaa War in West Africa",
+      "1857 rebellion in India"
+     ]
+    },
+    {
+     "label": "New states:",
+     "items": [
+      "Establishment of independent states in the Balkans",
+      "Sokoto Caliphate in modern-day Nigeria",
+      "Cherokee Nation",
+      "Zulu Kingdom"
+     ]
+    },
+    {
+     "label": "Rebellions:",
+     "items": [
+      "Ghost Dance in the U.S.",
+      "Xhosa Cattle-Killing Movement in Southern Africa",
+      "Mahdist wars in Sudan"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.4",
+   "title": "Global Economic Development from 1750 to 1900",
+   "unit": 6,
+   "page": 126,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.B",
+    "desc": "Explain the point of view, purpose, historical situation, and/or audience of a source."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "D",
+     "text": "Explain how various environmental factors contributed to the development of the global economy from 1750 to 1900.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 126
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1.II.A",
+     "text": "The need for raw materials for factories and increased food supplies for the growing population in urban centers led to the growth of export economies around the world that specialized in commercial extraction of natural resources and the production of food and industrial crops. The profits from these raw materials were used to purchase finished goods.",
+     "lo": "D",
+     "page": 126,
+     "y": 393
+    }
+   ],
+   "examples": [
+    {
+     "label": "Resource export economies:",
+     "items": [
+      "Cotton production in Egypt",
+      "Rubber extraction in the Amazon and the Congo basin",
+      "The palm oil trade in West Africa",
+      "The guano industries in Peru and Chile",
+      "Meat from Argentina and Uruguay",
+      "Diamonds from Africa"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.5",
+   "title": "Economic Imperialism from 1750 to 1900",
+   "unit": 6,
+   "page": 127,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "E",
+     "text": "Explain how various economic factors contributed to the development of the global economy from 1750 to 1900.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 127
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.2.I.E",
+     "text": "Industrialized states and businesses within those states practiced economic imperialism primarily in Asia and Latin America.",
+     "lo": "E",
+     "page": 127,
+     "y": 393
+    },
+    {
+     "code": "KC-5.1.II.C",
+     "text": "Trade in some commodities was organized in a way that gave merchants and companies based in Europe and the U.S. a distinct economic advantage.",
+     "lo": "E",
+     "page": 127,
+     "y": 444
+    }
+   ],
+   "examples": [
+    {
+     "label": "Industrialized states practicing economic imperialism:",
+     "items": [
+      "Britain and France expanding their influence in China through the Opium Wars",
+      "The construction of the Port of Buenos Aires with the support of British firms"
+     ]
+    },
+    {
+     "label": "Commodities that contributed to European and American economic advantage:",
+     "items": [
+      "Opium produced in the Middle East or South Asia and exported to China",
+      "Cotton grown in South Asia and Egypt and exported to Great Britain and other European countries",
+      "Palm oil produced in sub-Saharan Africa and exported to European countries",
+      "Copper extracted in Chile"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.6",
+   "title": "Causes of Migration in an Interconnected World",
+   "unit": 6,
+   "page": 128,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "F",
+     "text": "Explain how various environmental factors contributed to the development of varied patterns of migration from 1750 to 1900.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 128
+    },
+    {
+     "unit": 6,
+     "letter": "G",
+     "text": "Explain how various economic factors contributed to the development of varied patterns of migration from 1750 to 1900.",
+     "theme": "Economics Systems",
+     "y": 210,
+     "page": 129
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.4.I",
+     "text": "Migration in many cases was influenced by changes in demographics in both industrialized and unindustrialized societies that presented challenges to existing patterns of living.",
+     "lo": "F",
+     "page": 128,
+     "y": 393
+    },
+    {
+     "code": "KC-5.4.I.B",
+     "text": "Because of the nature of new modes of transportation, both internal and external migrants increasingly relocated to cities. This pattern contributed to the significant global urbanization of the 19th century. The new methods of transportation also allowed for many migrants to return, periodically or permanently, to their home societies.",
+     "lo": "F",
+     "page": 128,
+     "y": 455
+    },
+    {
+     "code": "KC-5.4.II.A",
+     "text": "Many individuals chose freely to relocate, often in search of work.",
+     "lo": "G",
+     "page": 129,
+     "y": 210
+    },
+    {
+     "code": "KC-5.4.II.B",
+     "text": "The new global capitalist economy continued to rely on coerced and semicoerced labor migration, including enslavement Chinese and Indian indentured servitude, and convict labor.",
+     "lo": "G",
+     "page": 129,
+     "y": 250
+    }
+   ],
+   "examples": [
+    {
+     "label": "Return of migrants:",
+     "items": [
+      "Japanese agricultural workers in the Pacific",
+      "Lebanese merchants in the Americas",
+      "Italian industrial workers in Argentina"
+     ]
+    },
+    {
+     "label": "Migrants:",
+     "items": [
+      "Irish to the United States",
+      "British engineers and geologists to South Asia and Africa"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.7",
+   "title": "Effects of Migration",
+   "unit": 6,
+   "page": 130,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization.",
+     "abbr": "",
+     "desc": ""
+    }
+   ],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "H",
+     "text": "Explain how and why new patterns of migration affected society from 1750 to 1900.",
+     "theme": "Social Interactions and Organization The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization.",
+     "y": 404,
+     "page": 130
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.4.III.A",
+     "text": "Migrants tended to be male, leaving women to take on new roles in the home society that had been formerly occupied by men.",
+     "lo": "H",
+     "page": 130,
+     "y": 404
+    },
+    {
+     "code": "KC-5.4.III.B",
+     "text": "Migrants often created ethnic enclaves in different parts of the world that helped transplant their culture into new environments.",
+     "lo": "H",
+     "page": 130,
+     "y": 455
+    },
+    {
+     "code": "KC-5.4.III.C",
+     "text": "Receiving societies did not always embrace immigrants, as seen in the various degrees of ethnic and racial prejudice and the ways states attempted to regulate the increased flow of people across their borders.",
+     "lo": "H",
+     "page": 130,
+     "y": 507
+    }
+   ],
+   "examples": [
+    {
+     "label": "Migrant ethnic enclaves:",
+     "items": [
+      "Chinese in Southeast Asia, the Caribbean, South America, and North America",
+      "Indians in East and Southern Africa, the Caribbean, and Southeast Asia",
+      "Irish in North America",
+      "Italians in North and South America"
+     ]
+    },
+    {
+     "label": "Regulation of immigrants:",
+     "items": [
+      "Chinese Exclusion Act",
+      "White Australia policy"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "6.8",
+   "title": "Causation in the Imperial Age",
+   "unit": 6,
+   "page": 131,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.D",
+    "desc": "Corroborate, qualify, or modify an argument using diverse and alternative evidence in order to develop a complex argument. This argument might:"
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 6,
+     "letter": "I",
+     "text": "Explain the relative significance of the effects of imperialism from 1750 to 1900.",
+     "theme": "",
+     "y": 358,
+     "page": 131
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-5.1",
+     "text": "The development of industrial capitalism led to increased standards of living for some, and to continued improvement in manufacturing methods that increased the availability, affordability, and variety of consumer goods.",
+     "lo": "I",
+     "page": 131,
+     "y": 358
+    },
+    {
+     "code": "KC-5.2",
+     "text": "As states industrialized, they also expanded existing overseas empires and established new colonies and transoceanic relationships.",
+     "lo": "I",
+     "page": 131,
+     "y": 431
+    },
+    {
+     "code": "KC-5.3",
+     "text": "The 18th century marked the beginning of an intense period of revolution and rebellion against existing governments, leading to the establishment of new nation-states around the world.",
+     "lo": "I",
+     "page": 131,
+     "y": 482
+    },
+    {
+     "code": "KC-5.4",
+     "text": "As a result of the emergence of transoceanic empires and a global capitalist economy, migration patterns changed dramatically, and the numbers of migrants increased significantly.",
+     "lo": "I",
+     "page": 131,
+     "y": 556
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "7.1",
+   "title": "Shifting Power After 1900",
+   "unit": 7,
+   "page": 137,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "A",
+     "text": "Explain how internal and external factors contributed to change in various states after 1900.",
+     "theme": "Governance",
+     "y": 416,
+     "page": 137
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.I",
+     "text": "The West dominated the global political order at the beginning of the 20th century, but both land-based and maritime empires gave way to new states by the century’s end.",
+     "lo": "A",
+     "page": 137,
+     "y": 416
+    },
+    {
+     "code": "KC-6.2.I.A",
+     "text": "The older, land-based Ottoman, Russian, and Qing empires collapsed due to a combination of internal and external factors. These changes in Russia eventually led to communist revolution.",
+     "lo": "A",
+     "page": 137,
+     "y": 478
+    },
+    {
+     "code": "KC-6.2.II.D",
+     "text": "States around the world challenged the existing political and social order, including the Mexican Revolution that arose as a result of political crisis.",
+     "lo": "A",
+     "page": 137,
+     "y": 540
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "7.2",
+   "title": "Causes of World War I",
+   "unit": 7,
+   "page": 138,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "B",
+     "text": "Explain the causes and consequences of World War I.",
+     "theme": "Governance",
+     "y": 416,
+     "page": 138
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.B.i",
+     "text": "The causes of World War I included imperialist expansion and competition for resources. In addition, territorial and regional conflicts combined with a flawed alliance system and intense nationalism to escalate the tensions into global conflict.",
+     "lo": "B",
+     "page": 138,
+     "y": 416
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "7.3",
+   "title": "Conducting World War I",
+   "unit": 7,
+   "page": 139,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.B",
+    "desc": "Identify the evidence used in a source to support an argument."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "C",
+     "text": "Explain how governments used a variety of methods to conduct war.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 139
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.A.i",
+     "text": "World War I was the first total war. Governments used a variety of strategies, including political propaganda, art, media, and intensified forms of nationalism, to mobilize populations (both in the home countries and the colonies) for the purpose of waging war.",
+     "lo": "C",
+     "page": 139,
+     "y": 404
+    },
+    {
+     "code": "KC-6.1.III.C.i",
+     "text": "New military technology led to increased levels of wartime casualties.",
+     "lo": "C",
+     "page": 139,
+     "y": 489
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "7.4",
+   "title": "Economy in the Interwar Period",
+   "unit": 7,
+   "page": 140,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "D",
+     "text": "Explain how different governments responded to economic crisis after 1900.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 140
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.I.B",
+     "text": "Following World War I and the onset of the Great Depression, governments began to take a more active role in economic life.",
+     "lo": "D",
+     "page": 140,
+     "y": 393
+    },
+    {
+     "code": "KC-6.3.I.A.i",
+     "text": "In the Soviet Union, the government controlled the national economy through the Five Year Plans, often implementing repressive policies, with negative repercussions for the population.",
+     "lo": "D",
+     "page": 140,
+     "y": 444
+    }
+   ],
+   "examples": [
+    {
+     "label": "Government intervention in the economy:",
+     "items": [
+      "The New Deal",
+      "The fascist corporatist economy",
+      "Governments with strong popular support in Brazil and Mexico"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "7.5",
+   "title": "Unresolved Tensions After World War I",
+   "unit": 7,
+   "page": 141,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "E",
+     "text": "Explain the continuities and changes in territorial holdings from 1900 to the present.",
+     "theme": "Governance",
+     "y": 416,
+     "page": 141
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.I.B",
+     "text": "Between the two world wars, Western and Japanese imperial states predominantly maintained control over colonial holdings; in some cases, they gained additional territories through conquest or treaty settlement and in other cases faced anti-imperial resistance.",
+     "lo": "E",
+     "page": 141,
+     "y": 416
+    }
+   ],
+   "examples": [
+    {
+     "label": "Territorial gains:",
+     "items": [
+      "Transfer of former German colonies to Great Britain and France under the system of League of Nations mandates",
+      "Manchukuo/Greater East Asia Co-Prosperity Sphere"
+     ]
+    },
+    {
+     "label": "Anti-imperial resistance:",
+     "items": [
+      "Indian National Congress",
+      "West African resistance (strikes/congresses) to French rule"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "7.6",
+   "title": "Causes of World War II",
+   "unit": 7,
+   "page": 142,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Governance GOV A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes.",
+     "abbr": "",
+     "desc": ""
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "F",
+     "text": "Explain the causes and consequences of World War II.",
+     "theme": "Governance GOV A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes.",
+     "y": 415,
+     "page": 142
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.B.ii",
+     "text": "The causes of World War II included the unsustainable peace settlement after World War I, the global economic crisis engendered by the Great Depression, continued imperialist aspirations, and especially the rise to power of fascist and totalitarian regimes that resulted in the aggressive militarism of Nazi Germany under Adolf Hitler.",
+     "lo": "F",
+     "page": 142,
+     "y": 415
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "7.7",
+   "title": "Conducting World War II",
+   "unit": 7,
+   "page": 143,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.D",
+    "desc": "Explain how claims or evidence support, modify, or refute a source’s argument."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "G",
+     "text": "Explain similarities and differences in how governments used a variety of methods to conduct war.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 143
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.A.ii",
+     "text": "World War II was a total war. Governments used a variety of strategies, including political propaganda, art, media, and intensified forms of nationalism, to mobilize populations (both in the home countries and the colonies or former colonies) for the purpose of waging war. Governments used ideologies, including fascism and communism to mobilize all of their state’s resources for war and, in the case of totalitarian states, to repress basic freedoms and dominate many aspects of daily life during the course of the conflicts and beyond.",
+     "lo": "G",
+     "page": 143,
+     "y": 415
+    },
+    {
+     "code": "KC-6.1.III.C.ii",
+     "text": "New military technology and new tactics, including the atomic bomb, fire-bombing, and the waging of “total war” led to increased levels of wartime casualties.",
+     "lo": "G",
+     "page": 143,
+     "y": 568
+    }
+   ],
+   "examples": [
+    {
+     "label": "Western democracies mobilizing for war:",
+     "items": [
+      "Great Britain under Winston Churchill",
+      "United States under Franklin Roosevelt"
+     ]
+    },
+    {
+     "label": "Totalitarian states mobilizing for war:",
+     "items": [
+      "Germany under Adolf Hitler",
+      "USSR under Joseph Stalin"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "7.8",
+   "title": "Mass Atrocities After 1900",
+   "unit": 7,
+   "page": 144,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "H",
+     "text": "Explain the various causes and consequences of mass atrocities in the period from 1900 to the present.",
+     "theme": "Social Interactions and Organization",
+     "y": 404,
+     "page": 144
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.III.C",
+     "text": "The rise of extremist groups in power led to the attempted destruction of specific populations, notably the Nazi killing of the Jews in the Holocaust during World War II, and to other atrocities, acts of genocide, or ethnic violence.",
+     "lo": "H",
+     "page": 144,
+     "y": 404
+    }
+   ],
+   "examples": [
+    {
+     "label": "Genocide, ethnic violence, or attempted destruction of specific populations:",
+     "items": [
+      "Armenians in the Ottoman Empire during and after World War I",
+      "Cambodia during the late 1970s",
+      "Tutsi in Rwanda in the 1990s",
+      "Ukraine in the Soviet Union in the 1920s and 1930s"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "7.9",
+   "title": "Causation in Global Conflict",
+   "unit": 7,
+   "page": 145,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.D",
+    "desc": "Corroborate, qualify, or modify an argument using diverse and alternative evidence in order to develop a complex argument. This argument might:"
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 7,
+     "letter": "I",
+     "text": "Explain the relative significance of the causes of global conflict in the period 1900 to the present.",
+     "theme": "",
+     "y": 358,
+     "page": 145
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.1",
+     "text": "Rapid advances in science and technology altered the understanding of the universe and the natural world and led to advances in communication, transportation, industry, agriculture, and medicine.",
+     "lo": "I",
+     "page": 145,
+     "y": 358
+    },
+    {
+     "code": "KC-6.2",
+     "text": "Peoples and states around the world challenged the existing political and social order in varying ways, leading to unprecedented worldwide conflicts.",
+     "lo": "I",
+     "page": 145,
+     "y": 431
+    },
+    {
+     "code": "KC-6.2.I",
+     "text": "The West dominated the global political order at the beginning of the 20th century, but both land-based and maritime empires gave way to new states by the century’s end.",
+     "lo": "I",
+     "page": 145,
+     "y": 493
+    },
+    {
+     "code": "KC-6.2.I.A",
+     "text": "The older, land-based Ottoman, Russian, and Qing empires collapsed due to a combination of internal and external factors. These changes in Russia eventually led to communist revolution.",
+     "lo": "I",
+     "page": 145,
+     "y": 568
+    },
+    {
+     "code": "KC-6.2.II.D",
+     "text": "States around the world challenged the existing political and social order, including the Mexican Revolution that arose as a result of political crisis.",
+     "lo": "I",
+     "page": 145,
+     "y": 644
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "8.1",
+   "title": "Setting the Stage for the Cold War and Decolonization",
+   "unit": 8,
+   "page": 151,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "A",
+     "text": "Explain the historical context of the Cold War after 1945.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 151
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.II",
+     "text": "Hopes for greater self-government were largely unfulfilled following World War I; however, in the years following World War II, increasing anti-imperialist sentiment contributed to the dissolution of empires and the restructuring of states.",
+     "lo": "A",
+     "page": 151,
+     "y": 415
+    },
+    {
+     "code": "KC-6.2.IV.C.i",
+     "text": "Technological and economic gains experienced during World War II by the victorious nations shifted the global balance of power.",
+     "lo": "A",
+     "page": 151,
+     "y": 500
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "8.2",
+   "title": "The Cold War",
+   "unit": 8,
+   "page": 152,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.B",
+    "desc": "Explain the point of view, purpose, historical situation, and/or audience of a source."
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "B",
+     "text": "Explain the causes and effects of the ideological struggle of the Cold War.",
+     "theme": "",
+     "y": 404,
+     "page": 152
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.C.ii",
+     "text": "The global balance of economic and political power shifted during and after World War II and rapidly evolved into the Cold War. The democracy of the United States and the authoritarian communist Soviet Union emerged as superpowers, which led to ideological conflict and a power struggle between capitalism and communism across the globe.",
+     "lo": "B",
+     "page": 152,
+     "y": 404
+    },
+    {
+     "code": "KC-6.2.V.B",
+     "text": "Groups and individuals, including the Non-Aligned Movement, opposed and promoted alternatives to the existing economic, political, and social orders.",
+     "lo": "B",
+     "page": 152,
+     "y": 511
+    }
+   ],
+   "examples": [
+    {
+     "label": "Non-Aligned Movement:",
+     "items": [
+      "Sukarno in Indonesia",
+      "Kwame Nkrumah"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.3",
+   "title": "Effects of the Cold War",
+   "unit": 8,
+   "page": 153,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "C",
+     "text": "Compare the ways in which the United States and the Soviet Union sought to maintain influence over the course of the Cold War.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 153
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.D",
+     "text": "The Cold War produced new military alliances, including NATO and the Warsaw Pact, and led to nuclear proliferation and proxy wars between and within postcolonial states in Latin America, Africa, and Asia.",
+     "lo": "C",
+     "page": 153,
+     "y": 415
+    }
+   ],
+   "examples": [
+    {
+     "label": "Proxy wars:",
+     "items": [
+      "Korean War",
+      "Angolan Civil War",
+      "Sandinista-Contras conflict in Nicaragua"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.4",
+   "title": "Spread of Communism After 1900",
+   "unit": 8,
+   "page": 154,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    },
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "D",
+     "text": "Explain the causes and consequences of China’s adoption of communism.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 154
+    },
+    {
+     "unit": 8,
+     "letter": "E",
+     "text": "Explain the causes and effects of movements to redistribute economic resources.",
+     "theme": "Social Interactions and Organization",
+     "y": 664,
+     "page": 154
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.I.i",
+     "text": "As a result of internal tension and Japanese aggression, Chinese communists seized power. These changes in China eventually led to communist revolution.",
+     "lo": "D",
+     "page": 154,
+     "y": 393
+    },
+    {
+     "code": "KC-6.3.I.A.ii",
+     "text": "In communist China, the government controlled the national economy through the Great Leap Forward, often implementing repressive policies, with negative repercussions for the population.",
+     "lo": "D",
+     "page": 154,
+     "y": 455
+    },
+    {
+     "code": "KC-6.2.II.D.i",
+     "text": "Movements to redistribute land and resources developed within states in Africa, Asia, and Latin America, sometimes advocating communism or socialism.",
+     "lo": "E",
+     "page": 154,
+     "y": 664
+    }
+   ],
+   "examples": [
+    {
+     "label": "Land and resource redistribution:",
+     "items": [
+      "Communist Revolution for Vietnamese independence",
+      "Mengistu Haile Mariam in Ethiopia",
+      "Land reform in Kerala and other states within India",
+      "White Revolution in Iran"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.5",
+   "title": "Decolonization After 1900",
+   "unit": 8,
+   "page": 155,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "F",
+     "text": "Compare the processes by which various peoples pursued independence after 1900.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 155
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.II.A",
+     "text": "Nationalist leaders and parties in Asia and Africa sought varying degrees of autonomy within or independence from imperial rule.",
+     "lo": "F",
+     "page": 155,
+     "y": 415
+    },
+    {
+     "code": "KC-6.2.I.C",
+     "text": "After the end of World War II, some colonies negotiated their independence, while others achieved independence through armed struggle.",
+     "lo": "F",
+     "page": 155,
+     "y": 466
+    },
+    {
+     "code": "KC-6.2.II.B",
+     "text": "Regional, religious, and ethnic movements challenged colonial rule and inherited imperial boundaries. Some of these movements advocated for autonomy.",
+     "lo": "F",
+     "page": 155,
+     "y": 517
+    }
+   ],
+   "examples": [
+    {
+     "label": "Nationalist leaders and parties:",
+     "items": [
+      "Indian National Congress",
+      "Ho Chi Minh in French Indochina (Vietnam)",
+      "Kwame Nkrumah in British Gold Coast (Ghana)",
+      "Gamal Abdel Nasser in Egypt"
+     ]
+    },
+    {
+     "label": "Negotiated independence:",
+     "items": [
+      "India from the British Empire",
+      "The Gold Coast from the British Empire",
+      "French West Africa"
+     ]
+    },
+    {
+     "label": "Independence through armed struggle:",
+     "items": [
+      "Algeria from the French empire",
+      "Angola from the Portuguese empire",
+      "Vietnam from the French empire"
+     ]
+    },
+    {
+     "label": "Regional, religious, and ethnic movements:",
+     "items": [
+      "Muslim League in British India",
+      "Québécois separatist movement in Canada",
+      "Biafra secessionist movement in Nigeria"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.6",
+   "title": "Newly Independent States",
+   "unit": 8,
+   "page": 156,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.D",
+    "desc": "Explain how claims or evidence support, modify, or refute a source’s argument."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    },
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "G",
+     "text": "Explain how political changes in the period from c. 1900 to the present led to territorial, demographic, and nationalist developments.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 156
+    },
+    {
+     "unit": 8,
+     "letter": "H",
+     "text": "Explain the economic changes and continuities resulting from the process of decolonization.",
+     "theme": "Economics Systems",
+     "y": 210,
+     "page": 157
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.III.A.i",
+     "text": "The redrawing of political boundaries after the withdrawal of former colonial authorities led to the creation of new states.",
+     "lo": "G",
+     "page": 156,
+     "y": 415
+    },
+    {
+     "code": "KC-6.2.III.A.ii",
+     "text": "The redrawing of political boundaries in some cases led to conflict as well as population displacement and/or resettlements, including those related to the Partition of India and the creation of the state of Israel.",
+     "lo": "G",
+     "page": 156,
+     "y": 466
+    },
+    {
+     "code": "KC-6.3.I.C",
+     "text": "In newly independent states after World War II, governments often took on a strong role in guiding economic life to promote development.",
+     "lo": "H",
+     "page": 157,
+     "y": 210
+    },
+    {
+     "code": "KC-6.2.III.B",
+     "text": "The migration of former colonial subjects to imperial metropoles (the former colonizing country), usually in the major cities, maintained cultural and economic ties between the colony and the metropole even after the dissolution of empires.",
+     "lo": "H",
+     "page": 157,
+     "y": 261
+    }
+   ],
+   "examples": [
+    {
+     "label": "States created by redrawing of political boundaries:",
+     "items": [
+      "Israel",
+      "Cambodia",
+      "Pakistan"
+     ]
+    },
+    {
+     "label": "Governments guiding economic life:",
+     "items": [
+      "Gamal Abdel Nasser’s promotion of economic development in Egypt",
+      "Indira Gandhi's economic policies in India",
+      "Julius Nyerere’s modernization in Tanzania",
+      "Sirimavo Bandaranaike’s economic policies in Sri Lanka"
+     ]
+    },
+    {
+     "label": "Migrations:",
+     "items": [
+      "South Asians to Britain",
+      "Algerians to France",
+      "Filipinos to the United States"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.7",
+   "title": "Global Resistance to Established Power Structures After 1900",
+   "unit": 8,
+   "page": 158,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.B",
+    "desc": "Explain the point of view, purpose, historical situation, and/or audience of a source."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "I",
+     "text": "Explain various reactions to existing power structures in the period after 1900.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 158
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.V",
+     "text": "Although conflict dominated much of the 20th century, many individuals and groups— including states—opposed this trend. Some individuals and groups, however, intensified the conflicts.",
+     "lo": "I",
+     "page": 158,
+     "y": 404
+    },
+    {
+     "code": "KC-6.2.V.A",
+     "text": "Groups and individuals challenged the many wars of the century, and some, such as Mohandas Gandhi, Martin Luther King Jr., and Nelson Mandela, promoted the practice of nonviolence as a way to bring about political change.",
+     "lo": "I",
+     "page": 158,
+     "y": 478
+    },
+    {
+     "code": "KC-6.2.V.C",
+     "text": "Militaries and militarized states often responded to the proliferation of conflicts in ways that further intensified conflict.",
+     "lo": "I",
+     "page": 158,
+     "y": 562
+    },
+    {
+     "code": "KC-6.2.V.D",
+     "text": "Some movements used violence against civilians in an effort to achieve political aims.",
+     "lo": "I",
+     "page": 158,
+     "y": 614
+    }
+   ],
+   "examples": [
+    {
+     "label": "Responses that intensified conflict:",
+     "items": [
+      "Chile under Augusto Pinochet",
+      "Spain under Francisco Franco",
+      "Uganda under Idi Amin The buildup of the military–industrial complex and weapons trading"
+     ]
+    },
+    {
+     "label": "Movements that used violence:",
+     "items": [
+      "Shining Path",
+      "Al-Qaeda"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "8.8",
+   "title": "End of the Cold War",
+   "unit": 8,
+   "page": 159,
+   "skill": {
+    "name": "Developments and Processes",
+    "code": "1.B",
+    "desc": "Explain a historical concept, development, or process."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "J",
+     "text": "Explain the causes of the end of the Cold War.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 159
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2.IV.E",
+     "text": "Advances in U.S. military and technological development, the Soviet Union’s costly and ultimately failed invasion of Afghanistan, and public discontent and economic weakness in communist countries led to the end of the Cold War and the collapse of the Soviet Union.",
+     "lo": "J",
+     "page": 159,
+     "y": 415
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "8.9",
+   "title": "Causation in the Age of the Cold War and Decolonization",
+   "unit": 8,
+   "page": 160,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.D",
+    "desc": "Corroborate, qualify, or modify an argument using diverse and alternative evidence in order to develop a complex argument. This argument might:"
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 8,
+     "letter": "K",
+     "text": "Explain the extent to which the effects of the Cold War were similar in the Eastern and Western Hemispheres.",
+     "theme": "",
+     "y": 357,
+     "page": 160
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.2",
+     "text": "Peoples and states around the world challenged the existing political and social order in varying ways, leading to unprecedented worldwide conflicts.",
+     "lo": "K",
+     "page": 160,
+     "y": 357
+    },
+    {
+     "code": "KC-6.2.II",
+     "text": "Hopes for greater self-government were largely unfulfilled following the World War I; however, in the years following the World War II, increasing anti-imperialist sentiment contributed to the dissolution of empires and the restructuring of states.",
+     "lo": "K",
+     "page": 160,
+     "y": 418
+    },
+    {
+     "code": "KC-6.2.IV.C",
+     "text": "The Cold War conflict extended beyond its basic ideological origins to have profound effects on economic, political, social, and cultural aspects of global events.",
+     "lo": "K",
+     "page": 160,
+     "y": 517
+    },
+    {
+     "code": "KC-6.3",
+     "text": "The role of the state in the domestic economy varied, and new institutions of global association emerged and continued to develop throughout the century.",
+     "lo": "K",
+     "page": 160,
+     "y": 582
+    },
+    {
+     "code": "KC-6.3.I",
+     "text": "States responded in a variety of ways to the economic challenges of the 20th century.",
+     "lo": "K",
+     "page": 160,
+     "y": 643
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "9.1",
+   "title": "Advances in Technology and Exchange After 1900",
+   "unit": 9,
+   "page": 167,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.A",
+    "desc": "Identify patterns among or connections between historical developments and processes."
+   },
+   "themes": [
+    {
+     "name": "Technology and Innovation",
+     "abbr": "TEC",
+     "desc": "Human adaptation and innovation have resulted in increased efficiency, comfort, and security, and technological advances have shaped human development and interactions with both intended and unintended consequences."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "A",
+     "text": "Explain how the development of new technologies changed the world from 1900 to present.",
+     "theme": "Technology and Innovation",
+     "y": 404,
+     "page": 167
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.1.I.A",
+     "text": "New modes of communication—including radio communication, cellular communication, and the internet—as well as transportation, including air travel and shipping containers, reduced the problem of geographic distance.",
+     "lo": "A",
+     "page": 167,
+     "y": 404
+    },
+    {
+     "code": "KC-6.1.I.D",
+     "text": "Energy technologies, including the use of petroleum and nuclear power, raised productivity and increased the production of material goods.",
+     "lo": "A",
+     "page": 167,
+     "y": 478
+    },
+    {
+     "code": "KC-6.1.III.B",
+     "text": "More effective forms of birth control gave women greater control over fertility, transformed reproductive practices, and contributed to declining rates of fertility in much of the world.",
+     "lo": "A",
+     "page": 167,
+     "y": 540
+    },
+    {
+     "code": "KC-6.1.I.B",
+     "text": "The Green Revolution and commercial agriculture increased productivity and sustained the earth’s growing population as it spread chemically and genetically modified forms of agriculture.",
+     "lo": "A",
+     "page": 167,
+     "y": 602
+    },
+    {
+     "code": "KC-6.1.I.C",
+     "text": "Medical innovations, including vaccines and antibiotics, increased the ability of humans to survive and live longer lives.",
+     "lo": "A",
+     "page": 167,
+     "y": 676
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "9.2",
+   "title": "Technological Advances and Limitations After 1900: Disease",
+   "unit": 9,
+   "page": 168,
+   "skill": {
+    "name": "Making Connections",
+    "code": "5.B",
+    "desc": "Explain how a historical development or process relates to another historical development or process."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "B",
+     "text": "Explain how environmental factors affected human populations over time.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 168
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.1.III",
+     "text": "Diseases, as well as medical and scientific developments, had significant effects on populations around the world.",
+     "lo": "B",
+     "page": 168,
+     "y": 393
+    },
+    {
+     "code": "KC-6.1.III.A",
+     "text": "Diseases associated with poverty persisted while other diseases emerged as new epidemics and threats to human populations, in some cases leading to social disruption. These outbreaks spurred technological and medical advances. Some diseases occurred at higher incidence merely because of increased longevity.",
+     "lo": "B",
+     "page": 168,
+     "y": 444
+    }
+   ],
+   "examples": [
+    {
+     "label": "Diseases associated with poverty:",
+     "items": [
+      "Malaria",
+      "Tuberculosis",
+      "Cholera"
+     ]
+    },
+    {
+     "label": "Emergent epidemic diseases:",
+     "items": [
+      "1918 influenza pandemic",
+      "Ebola  HIV/AIDS"
+     ]
+    },
+    {
+     "label": "Diseases associated with increased longevity:",
+     "items": [
+      "Heart disease",
+      "Alzheimer’s disease"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "9.3",
+   "title": "Technological Advances: Debates About the Environment After 1900",
+   "unit": 9,
+   "page": 169,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Humans and the Environments",
+     "abbr": "ENV",
+     "desc": "The environment shapes human societies, and as populations grow and change, these populations in turn shape their environments."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "C",
+     "text": "Explain the causes and effects of environmental changes in the period from 1900 to present.",
+     "theme": "Humans and the Environments",
+     "y": 393,
+     "page": 169
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.1.II.A",
+     "text": "As human activity contributed to deforestation, desertification, a decline in air quality, and increased consumption of the world’s supply of fresh water, humans competed over these and other resources more intensely than ever before.",
+     "lo": "C",
+     "page": 169,
+     "y": 393
+    },
+    {
+     "code": "KC-6.1.II.B",
+     "text": "The release of greenhouse gases and pollutants into the atmosphere contributed to debates about the nature and causes of climate change.",
+     "lo": "C",
+     "page": 169,
+     "y": 478
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "9.4",
+   "title": "Economics in the Global Age",
+   "unit": 9,
+   "page": 170,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Economics Systems",
+     "abbr": "ECN",
+     "desc": "As societies develop, they affect and are affected by the ways that they produce, exchange, and consume goods and services."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "D",
+     "text": "Explain the continuities and changes in the global economy from 1900 to present.",
+     "theme": "Economics Systems",
+     "y": 393,
+     "page": 170
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.I.D",
+     "text": "In a trend accelerated by the end of the Cold War, many governments encouraged free-market economic policies and promoted economic liberalization in the late 20th century.",
+     "lo": "D",
+     "page": 170,
+     "y": 393
+    },
+    {
+     "code": "KC-6.3.I.E",
+     "text": "In the late 20th century, revolutions in information and communications technology led to the growth of knowledge economies in some regions, while industrial production and manufacturing were increasingly situated in Asia and Latin America.",
+     "lo": "D",
+     "page": 170,
+     "y": 455
+    },
+    {
+     "code": "KC-6.3.II.B",
+     "text": "Changing economic institutions, multinational corporations, and regional trade agreements reflected the spread of principles and practices associated with free-market economics throughout the world.",
+     "lo": "D",
+     "page": 170,
+     "y": 540
+    }
+   ],
+   "examples": [
+    {
+     "label": "Governments’ increased encouragement of free-market policies:",
+     "items": [
+      "The United States under Ronald Reagan  Britain under Margaret Thatcher  China under Deng Xiaoping",
+      "Chile under Augusto Pinochet"
+     ]
+    },
+    {
+     "label": "Knowledge economies:",
+     "items": [
+      "Finland",
+      "Japan",
+      "U.S."
+     ]
+    },
+    {
+     "label": "Asian production and manufacturing economies:",
+     "items": [
+      "Vietnam",
+      "Bangladesh"
+     ]
+    },
+    {
+     "label": "Latin American production and manufacturing economies:",
+     "items": [
+      "Mexico",
+      "Honduras"
+     ]
+    },
+    {
+     "label": "Economic institutions and regional trade agreements:",
+     "items": [
+      "World Trade Organization (WTO)",
+      "North American Free Trade Agreement (NAFTA)",
+      "Association of Southeast Asian Nations (ASEAN)"
+     ]
+    },
+    {
+     "label": "Multinational corporations:",
+     "items": [
+      "Nestlé",
+      "Nissan",
+      "Mahindra and Mahindra"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "9.5",
+   "title": "Calls for Reform and Responses After 1900",
+   "unit": 9,
+   "page": 171,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Social Interactions and Organization",
+     "abbr": "SIO",
+     "desc": "The process by which societies group their members and the norms that govern the interactions between these groups and between individuals influence political, economic, and cultural institutions and organization."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "E",
+     "text": "Explain how social categories, roles, and practices have been maintained and challenged over time.",
+     "theme": "Social Interactions and Organization",
+     "y": 404,
+     "page": 171
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.III.i",
+     "text": "Rights-based discourses challenged old assumptions about race, class, gender, and religion.",
+     "lo": "E",
+     "page": 171,
+     "y": 404
+    },
+    {
+     "code": "KC-6.3.III.ii",
+     "text": "In much of the world, access to education as well as participation in new political and professional roles became more inclusive in terms of race, class, gender, and religion.",
+     "lo": "E",
+     "page": 171,
+     "y": 455
+    },
+    {
+     "code": "KC-6.3.II.C",
+     "text": "Movements throughout the world protested the inequality of the environmental and economic consequences of global integration.",
+     "lo": "E",
+     "page": 171,
+     "y": 517
+    }
+   ],
+   "examples": [
+    {
+     "label": "Challenges to assumptions about race, class, gender, and religion:",
+     "items": [
+      "The U.N. Universal Declaration of Human Rights, especially as it sought to protect the rights of children, women, and refugees Global feminism movements Negritude movement Liberation theology in Latin America"
+     ]
+    },
+    {
+     "label": "Increased access to education and political and professional roles:",
+     "items": [
+      "The right to vote and/ or to hold public office granted to women in the United States (1920), Brazil (1932), Turkey (1934), Japan (1945), India (1947), and Morocco (1963)",
+      "The rising rate of female literacy and the increasing numbers of women in higher education, in most parts of the world",
+      "The U.S. Civil Rights Act of 1965",
+      "The end of apartheid",
+      "Caste reservation in India"
+     ]
+    },
+    {
+     "label": "Environmental movements:",
+     "items": [
+      "Greenpeace",
+      "Professor Wangari Maathai’s Green Belt Movement in Kenya"
+     ]
+    },
+    {
+     "label": "Economic movements:",
+     "items": [
+      "World Fair Trade Organization"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "9.6",
+   "title": "Globalized Culture After 1900",
+   "unit": 9,
+   "page": 172,
+   "skill": {
+    "name": "Contextualization",
+    "code": "4.B",
+    "desc": "Explain how a specific historical development or process is situated within a broader historical context."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "F",
+     "text": "Explain how and why globalization changed culture over time.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 172
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.IV.i",
+     "text": "Political and social changes of the 20th century led to changes in the arts and in the second half of the century, popular and consumer culture became more global.",
+     "lo": "F",
+     "page": 172,
+     "y": 404
+    },
+    {
+     "code": "KC-6.3.IV.ii",
+     "text": "Arts, entertainment, and popular culture increasingly reflected the influence of a globalized society.",
+     "lo": "F",
+     "page": 172,
+     "y": 466
+    },
+    {
+     "code": "KC-6.3.IV.iii",
+     "text": "Consumer culture became globalized and transcended national borders.",
+     "lo": "F",
+     "page": 172,
+     "y": 517
+    }
+   ],
+   "examples": [
+    {
+     "label": "Global culture:",
+     "items": [
+      "Music: Reggae",
+      "Movies: Bollywood",
+      "Social media: Facebook, Twitter",
+      "Television: BBC",
+      "Sports: World Cup soccer, the Olympics"
+     ]
+    },
+    {
+     "label": "Global consumerism:",
+     "items": [
+      "Online commerce: Alibaba, eBay",
+      "Global brands: Toyota, Coca-Cola"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "9.7",
+   "title": "Resistance to Globalization After 1900",
+   "unit": 9,
+   "page": 173,
+   "skill": {
+    "name": "Sourcing and Situation",
+    "code": "2.C",
+    "desc": "Explain the significance of a source’s point of view, purpose, historical situation, and/or audience, including how these might limit the use(s) of a source."
+   },
+   "themes": [
+    {
+     "name": "Cultural Developments and Interactions",
+     "abbr": "CDI",
+     "desc": "The development of ideas, beliefs, and religions illustrates how groups in society view themselves, and the interactions of societies and their beliefs often have political, social, and cultural implications."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "G",
+     "text": "Explain the various responses to increasing globalization from 1900 to present.",
+     "theme": "Cultural Developments and Interactions",
+     "y": 404,
+     "page": 173
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.IV.iv",
+     "text": "Responses to rising cultural and economic globalization took a variety of forms.",
+     "lo": "G",
+     "page": 173,
+     "y": 404
+    }
+   ],
+   "examples": [
+    {
+     "label": "Responses to economic globalization:",
+     "items": [
+      "Anti-IMF and anti-World Bank activism",
+      "Advent of locally developed social media (Weibo in China)"
+     ]
+    }
+   ]
+  },
+  {
+   "code": "9.8",
+   "title": "Institutions Developing in a Globalized World",
+   "unit": 9,
+   "page": 174,
+   "skill": {
+    "name": "Claims and Evidence in Sources",
+    "code": "3.C",
+    "desc": "Compare the arguments or main ideas of two sources."
+   },
+   "themes": [
+    {
+     "name": "Governance",
+     "abbr": "GOV",
+     "desc": "A variety of internal and external factors contribute to state formation, expansion, and decline. Governments maintain order through a variety of administrative institutions, policies, and procedures, and governments obtain, retain, and exercise power in different ways and for different purposes."
+    }
+   ],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "H",
+     "text": "Explain how and why globalization changed international interactions among states.",
+     "theme": "Governance",
+     "y": 415,
+     "page": 174
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.3.II.A",
+     "text": "New international organizations, including the United Nations, formed with the stated goal of maintaining world peace and facilitating international cooperation.",
+     "lo": "H",
+     "page": 174,
+     "y": 415
+    }
+   ],
+   "examples": []
+  },
+  {
+   "code": "9.9",
+   "title": "Continuity and Change in a Globalized World",
+   "unit": 9,
+   "page": 175,
+   "skill": {
+    "name": "Argumentation",
+    "code": "6.D",
+    "desc": "Corroborate, qualify, or modify an argument using diverse and alternative evidence in order to develop a complex argument. This argument might:"
+   },
+   "themes": [],
+   "los": [
+    {
+     "unit": 9,
+     "letter": "I",
+     "text": "Explain the extent to which science and technology brought change in the period from 1900 to the present.",
+     "theme": "",
+     "y": 358,
+     "page": 175
+    },
+    {
+     "unit": 9,
+     "letter": "I",
+     "text": "Explain the extent to which science and technology brought change in the period from 1900 to the present.",
+     "theme": "",
+     "y": 131,
+     "page": 176
+    }
+   ],
+   "kcs": [
+    {
+     "code": "KC-6.1",
+     "text": "Rapid advances in science and technology altered the understanding of the universe and the natural world and led to advances in communication, transportation, industry, agriculture, and medicine.",
+     "lo": "I",
+     "page": 175,
+     "y": 358
+    },
+    {
+     "code": "KC-6.1.I.A",
+     "text": "New modes of communication— including radio communication, cellular communication, and the internet—as well as transportation, including air travel and shipping containers, reduced the problem of geographic distance.",
+     "lo": "I",
+     "page": 175,
+     "y": 430
+    },
+    {
+     "code": "KC-6.1.I.D",
+     "text": "Energy technologies, including the use of petroleum and nuclear power, raised productivity and increased the production of material goods.",
+     "lo": "I",
+     "page": 175,
+     "y": 517
+    },
+    {
+     "code": "KC-6.1.III.B",
+     "text": "More effective forms of birth control gave women greater control over fertility, transformed reproductive practices, and contributed to declining rates of fertility in much of the world.",
+     "lo": "I",
+     "page": 175,
+     "y": 582
+    },
+    {
+     "code": "KC-6.1.I.B",
+     "text": "The Green Revolution and commercial agriculture increased productivity and sustained the earth’s growing population as it spread chemically and genetically modified forms of agriculture.",
+     "lo": "I",
+     "page": 176,
+     "y": 130
+    },
+    {
+     "code": "KC-6.1.I.C",
+     "text": "Medical innovations, including vaccines and antibiotics, increased the ability of humans to survive and live longer lives.",
+     "lo": "I",
+     "page": 176,
+     "y": 206
+    },
+    {
+     "code": "KC-6.3.I",
+     "text": "States responded in a variety of ways to the economic challenges of the 20th century.",
+     "lo": "I",
+     "page": 176,
+     "y": 260
+    },
+    {
+     "code": "KC-6.3.III.i",
+     "text": "Rights-based discourses challenged old assumptions about race, class, gender, and religion.",
+     "lo": "I",
+     "page": 176,
+     "y": 300
+    },
+    {
+     "code": "KC-6.3.III.ii",
+     "text": "In much of the world, access to education as well as participation in new political and professional roles became more inclusive in terms of race, class, gender, and religion.",
+     "lo": "I",
+     "page": 176,
+     "y": 351
+    },
+    {
+     "code": "KC-6.3.IV.i",
+     "text": "Political and social changes of the 20th century led to changes in the arts and in the second half of the century, popular and consumer culture became more global.",
+     "lo": "I",
+     "page": 176,
+     "y": 414
+    },
+    {
+     "code": "KC-6.3.IV.ii",
+     "text": "Arts, entertainment, and popular culture increasingly reflected the influence of a globalized society.",
+     "lo": "I",
+     "page": 176,
+     "y": 476
+    },
+    {
+     "code": "KC-6.3.IV.iii",
+     "text": "Consumer culture became globalized and transcended national borders.",
+     "lo": "I",
+     "page": 176,
+     "y": 527
+    }
+   ],
+   "examples": []
+  }
+ ],
+ "stats": {
+  "themes": 82,
+  "los": 101,
+  "kcs": 233
+ },
+ "pages": 256
+}

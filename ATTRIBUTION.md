@@ -19,3 +19,7 @@ The Michigan Department of Education supplies the Michigan standards publication
 Credit the applicable standards publisher when using its material. The [source manifest](sources/manifest.json) identifies each publication, authority, edition, URL, and file. Individual records identify the relevant PDF pages or workbook cells. Original source publications retain their copyright and license notices.
 
 Attribution to InquiryForge does not replace attribution to a standards publisher or imply endorsement by that publisher.
+
+## College Board
+
+The Advanced Placement course frameworks are published by the College Board and reproduced here with the repository owner's authorization. © College Board. AP is a registered trademark of the College Board, which does not endorse this repository. Each record links to the official Course and Exam Description.

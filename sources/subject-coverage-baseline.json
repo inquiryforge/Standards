@@ -1,6 +1,7 @@
 {
   "description": "Expected record counts by subject, grade band, and record type.",
   "standard_records_by_subject": {
+    "advanced-placement": 856,
     "arts": 961,
     "career-readiness": 12,
     "career-technical-education": 17335,
@@ -17,6 +18,8 @@
     "world-languages": 234
   },
   "records_by_subject_grade_and_kind": {
+    "advanced-placement|9,10,11,12|standard": 210,
+    "advanced-placement|9,10,11,12|substandard": 646,
     "arts|0|standard": 91,
     "arts|1|standard": 89,
     "arts|2|standard": 93,

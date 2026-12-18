@@ -18,12 +18,13 @@ def main():
     fields={'id','parent_id','node_type','code','title','jurisdiction','subject','framework','edition','grade_band','status','source','children','path','text','notes'}
     sources={s['id']:s for s in json.loads((ROOT/'sources/manifest.json').read_text(encoding='utf-8'))}
     for src in sources.values():
-        require(hashlib.sha256((ROOT/src['file']).read_bytes()).hexdigest()==src['sha256'],'Source checksum mismatch: '+src['file'])
+        if src.get('file'):require(hashlib.sha256((ROOT/src['file']).read_bytes()).hexdigest()==src['sha256'],'Source checksum mismatch: '+src['file'])
+        else:require(re.fullmatch(r'[0-9a-f]{64}',src['sha256']) and src.get('url'),'Linked source needs a url and the sha256 of the retrieved file: '+src['id'])
         if 'layout_file' in src:require(hashlib.sha256((ROOT/src['layout_file']).read_bytes()).hexdigest()==src['layout_sha256'],'Layout checksum mismatch')
     code_scopes=set()
     for n in records:
         require(fields<=n.keys(),'Missing metadata: '+n['id'])
-        require(n['title'] and n['jurisdiction']=='US-MI','Invalid title/jurisdiction: '+n['id'])
+        require(n['title'] and n['jurisdiction'] in {'US-MI','US'},'Invalid title/jurisdiction: '+n['id'])
         require(n['node_type'] in {'group','collection','domain','cluster','strand','topic','standard','substandard','state-extension','not-applicable'},'Unknown node type: '+n['id'])
         expected_status='active' if n['node_type'] in KINDS else ('not-applicable' if n['node_type']=='not-applicable' else 'structural')
         require(n['status']==expected_status,'Invalid record status: '+n['id'])

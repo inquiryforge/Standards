@@ -25,7 +25,7 @@ Michigan standards organized into one Markdown file per standard, with substanda
 | [Career and technical education](standards/us/mi/career-technical-education/README.md) | Per program | All 52 program workbooks linked by the state; competencies, standards, and indicators | 17,335 |
 | [Career readiness](standards/us/mi/career-readiness/state-workbooks/README.md) | state-workbooks | Twelve shared Career Ready Practices, with workbook occurrences linked | 12 |
 
-**22,194 standard, substandard, indicator, and state-extension records across 14 subject areas**, plus 23 explicit not-applicable ELA records and structural grouping pages. Counts include parents and their children, and career-program source headings; they are not a count of distinct assessment targets. Repeated career alignments are stored once within each program and link to their other competency parents.
+**23,050 standard, substandard, indicator, and state-extension records across 15 subject areas (14 Michigan subjects and Advanced Placement)**, plus 23 explicit not-applicable ELA records and structural grouping pages. Counts include parents and their children, and career-program source headings; they are not a count of distinct assessment targets. Repeated career alignments are stored once within each program and link to their other competency parents.
 
 The sources follow Michigan's [academic standards directory](https://www.michigan.gov/en/mde/Services/academic-standards) and its linked frameworks. All 52 state-listed CTE program workbooks are included. Some workbooks reference external industry manuals without reproducing them; this repository contains the content the state actually publishes, including its condensed index where that is all the workbook supplies.
 

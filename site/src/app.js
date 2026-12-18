@@ -6,10 +6,12 @@ const SITE = location.origin;
 const REPO = "https://github.com/inquiryforge/Standards";
 const app = document.getElementById("app");
 /* Library section and course colours first, then matching extras. */
+const AP_COLOR = "#8a1c3a";
 const COLORS = ["#24549a","#63429c","#17665b","#805615","#356842","#934661","#00727a","#7a3a7e","#07549a","#8a3b1f","#4a5a8c","#5c6b1e","#2f6f8f","#6b5b3e"];
+const scol = i => { const sj = META.subjects[i]; if (sj && sj.slug === "advanced-placement") return AP_COLOR; const off = META.subjects[0] && META.subjects[0].slug === "advanced-placement" ? 1 : 0; return COLORS[(i - off) % COLORS.length]; };
 const TYPE_ORDER = ["group","collection","domain","cluster","strand","topic","standard","substandard","state-extension","not-applicable"];
 const TYPE_LABEL = {group:"Group",collection:"Collection",domain:"Domain",cluster:"Cluster",strand:"Strand",topic:"Topic",standard:"Standard",substandard:"Substandard","state-extension":"State Extension","not-applicable":"Not Applicable"};
-const SICON = {"arts": "palette", "career-readiness": "briefcase", "career-technical-education": "wrench", "computer-science": "code", "english-language-arts": "book-open-text", "english-language-development": "chat-circle-text", "health": "heartbeat", "mathematics": "math-operations", "personal-finance": "coins", "physical-education": "person-simple-run", "science": "flask", "social-studies": "globe-hemisphere-west", "technology": "cpu", "world-languages": "translate"};
+const SICON = {"arts": "palette", "career-readiness": "briefcase", "career-technical-education": "wrench", "computer-science": "code", "english-language-arts": "book-open-text", "english-language-development": "chat-circle-text", "health": "heartbeat", "mathematics": "math-operations", "personal-finance": "coins", "physical-education": "person-simple-run", "science": "flask", "social-studies": "globe-hemisphere-west", "technology": "cpu", "world-languages": "translate", "advanced-placement": "graduation-cap"};
 const sico = slug => SICON[slug] ? ico(SICON[slug]) : "";
 const STATUS_LABEL = {active:"Active Standard",structural:"Structural Heading","not-applicable":"Not Applicable"};
 const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:"base"});
@@ -314,7 +316,7 @@ async function viewOverview() {
       if (dark) a = 0.82 + 0.18 * (a - 0.55) / 0.45;
       return `${sp}<td style="background:rgba(7,84,154,${a.toFixed(2)});color:${dark ? "#fff" : "#1d2530"}"><a href="${qs({v: "browse", s: s.slug, g})}" title="${esc(s.name)}, grade ${cols[g]}: ${nf.format(c)} standards">${nf.format(c)}</a></td>`;
     }).join("");
-    return `<tr><th scope="row"><a href="${qs({v: "browse", s: s.slug})}"><span class="swatch" style="background:${COLORS[i % COLORS.length]}"></span>${esc(s.name)}</a></th>${tds}<td class="tot">${nf.format(s.standards)}</td></tr>`;
+    return `<tr><th scope="row"><a href="${qs({v: "browse", s: s.slug})}"><span class="swatch" style="background:${scol(i)}"></span>${esc(s.name)}</a></th>${tds}<td class="tot">${nf.format(s.standards)}</td></tr>`;
   }).join("");
   const typeMax = Math.max(...META.facets.node_types.map(x => x.records));
   const types = META.facets.node_types.map(x => `<div class="bar"><a href="${qs({v: "browse", t: x.value})}&st=">${esc(x.label)}</a><i style="width:${Math.max(1, 100 * x.records / typeMax)}%"></i><b>${nf.format(x.records)}</b></div>`).join("");
@@ -324,12 +326,14 @@ async function viewOverview() {
   const edChart = `<div class="cols">${yearEd.map(x => `<a class="col" href="${qs({v: "browse", e: x.value})}&st=" title="${esc(x.value)}: ${nf.format(x.records)} records"><b>${nf.format(x.records)}</b><i style="height:${Math.max(3, Math.round(150 * x.records / edMax))}px"></i><span>${esc(x.value)}</span></a>`).join("")}</div>${edNote}`;
   const gradesOf = s => Array.from({length: 13}, (_, g) => s.grades[g] || 0);
   const gl = g => g === 0 ? "K" : String(g);
-  const SHORT = {"career-technical-education": "Career Tech Ed", "computer-science": "Computer Science", "english-language-arts": "English Arts", "english-language-development": "English Lang. Dev.", "technology": "Technology", "physical-education": "Physical Ed", "personal-finance": "Personal Finance", "world-languages": "World Languages"};
-  const mosaic = `<div class="mosaic" role="img" aria-label="Standards per grade for each subject; darker squares mean more standards"><div class="mrow mh"><span class="ml"></span>${Array.from({length: 13}, (_, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<span class="mg">${gl(g)}</span>`).join("")}</div>${subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), col = COLORS[i % COLORS.length]; return `<div class="mrow"><span class="ml" style="--sc:${col}">${sico(s.slug)}${esc(SHORT[s.slug] || s.name)}</span>${v.map((c, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="background:${col};opacity:${c ? (0.3 + 0.7 * Math.sqrt(c / mx)).toFixed(2) : 0.07}"></i>`).join("")}</div>`; }).join("")}</div>`;
-  const tiles = subj.map((s, i) => { const v = gradesOf(s), mx = Math.max(...v, 1), gs = v.map((c, g) => c ? g : -1).filter(g => g >= 0); return `<a class="stile" style="--sc:${COLORS[i % COLORS.length]}" href="${qs({v: "browse", s: s.slug})}"><span class="spark" aria-hidden="true">${v.map((c, g) => `<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="height:${c ? Math.max(12, Math.round(100 * Math.sqrt(c / mx))) : 0}%"></i>`).join("")}</span><span class="sname">${sico(s.slug)}${esc(s.name)}</span><span class="smeta">${esc(gradeLabel(gs))}</span><span class="smeta">${nf.format(s.standards)} standards</span></a>`; }).join("");
+  const SHORT = {"career-technical-education": "Career Tech Ed", "computer-science": "Computer Science", "english-language-arts": "English Arts", "english-language-development": "English Lang. Dev.", "technology": "Technology", "physical-education": "Physical Ed", "personal-finance": "Personal Finance", "world-languages": "World Languages", "advanced-placement": "Advanced Placement"};
+  const mosaic = `<div class="mosaic" role="img" aria-label="Standards per grade for each subject; darker squares mean more standards"><div class="mrow mh"><span class="ml"></span>${Array.from({length: 13}, (_, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<span class="mg">${gl(g)}</span>`).join("")}</div>${subj.map((s, i) => { if (s.slug === "advanced-placement") return ""; const v = gradesOf(s), mx = Math.max(...v, 1), col = scol(i); return `<div class="mrow"><span class="ml" style="--sc:${col}">${sico(s.slug)}${esc(SHORT[s.slug] || s.name)}</span>${v.map((c, g) => `${g === 9 ? '<b class="msp"></b>' : ""}<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="background:${col};opacity:${c ? (0.3 + 0.7 * Math.sqrt(c / mx)).toFixed(2) : 0.07}"></i>`).join("")}</div>`; }).join("")}</div>`;
+  const tiles = subj.map((s, i) => { if (s.slug === "advanced-placement") return ""; const v = gradesOf(s), mx = Math.max(...v, 1), gs = v.map((c, g) => c ? g : -1).filter(g => g >= 0); return `<a class="stile" style="--sc:${scol(i)}" href="${qs({v: "browse", s: s.slug})}"><span class="spark" aria-hidden="true">${v.map((c, g) => `<i title="${esc(s.name)}, ${g === 0 ? "kindergarten" : "grade " + g}: ${nf.format(c)} standards" style="height:${c ? Math.max(12, Math.round(100 * Math.sqrt(c / mx))) : 0}%"></i>`).join("")}</span><span class="sname">${sico(s.slug)}${esc(s.name)}</span><span class="smeta">${esc(gradeLabel(gs))}</span><span class="smeta">${nf.format(s.standards)} standards</span></a>`; }).join("");
+  const apS = subj.find(s => s.slug === "advanced-placement");
+  const apBlock = apS ? `<section class="block"><div class="card block-in apblock"><div class="block-head"><h2>Advanced Placement</h2><p>College Board course frameworks for high school, not Michigan standards. Select a course to read its units, topics, learning objectives and key concepts.</p></div><div class="apcourses">${apS.areas.map(a => `<a class="apcourse" href="${qs({v: "browse", s: apS.slug, a: a.title})}"><span class="apn">${sico(apS.slug)}${esc(a.title)}</span><span class="apm">${nf.format(a.records)} records</span></a>`).join("")}</div></div></section>` : "";
   app.innerHTML = `<section class="band"><div class="wrap hero">
       <div class="hero-main">
-        <h1>Every Michigan Academic Standard, Searchable</h1>
+        <h1>Michigan Standards and AP Frameworks, Searchable</h1>
         <p class="lead">${nf.format(t.standards)} standards across ${t.subjects} subject areas, linked to their parents, children and official sources. Free to browse, filter and build on.</p>
         <form class="searchbox" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="hq">Search standards</label><input id="hq" name="q" type="search" placeholder="Search by code or words" autocomplete="off"><button type="submit">${ico("magnifying-glass")}<span>Search</span></button></form>
         <p class="hint">Try: <a href="${qs({v: "browse", q: "primary sources", s: "social-studies"})}">primary sources</a><a href="${qs({v: "browse", q: "photosynthesis"})}">photosynthesis</a><a href="${qs({v: "browse", s: "mathematics", g: 6})}">Grade 6 mathematics</a><a href="${qs({v: "browse", q: "C1.0.1"})}">C1.0.1</a></p>
@@ -339,7 +343,8 @@ async function viewOverview() {
       <div class="hero-art">${mosaic}<p class="mcap">Every subject and grade. Each row is a subject, each square a grade from kindergarten to 12; darker means more standards. Hover a square for the count.</p></div>
     </div></section>
     <div class="wrap">
-    <section class="block"><div class="block-head"><h2>Browse by Subject</h2><p>Fourteen subject areas. The small chart shows how many standards each has in every grade, kindergarten on the left.</p></div><div class="stiles">${tiles}</div></section>
+    <section class="block"><div class="block-head"><h2>Browse by Subject</h2><p>${META.subjects.length - 1} Michigan subject areas. The small chart shows how many standards each has in every grade, kindergarten on the left.</p></div><div class="stiles">${tiles}</div></section>
+    ${apBlock}
     <section class="block two">
       <div class="card block-in"><div class="block-head"><h2>Record Types</h2></div><div class="bars">${types}</div></div>
       <div class="card block-in"><div class="block-head"><h2>Editions</h2><p>Records by the edition of the published document. Select a bar to see them.</p></div>${edChart}</div>
@@ -494,10 +499,10 @@ function renderBrowse(st) {
     const subj = META.subjects[r.si];
     const trail = [r.cluster, r.area, r.course].filter(Boolean).join(", ");
     const txt = r.lab.length > 520 ? r.lab.slice(0, 520) + "…" : r.lab;
-    return `<tr style="--rc:${COLORS[r.si % COLORS.length]}">
+    return `<tr style="--rc:${scol(r.si)}">
       <td class="code"><a href="${qs({id: r.i})}">${highlight(r.c || "No Code", terms)}</a></td>
       <td class="stmt"><a href="${qs({id: r.i})}"><span class="clamp${r.hd ? " hd" : ""}">${highlight(txt, terms)}</span></a>${r.desc ? `<div class="desc">${highlight(clip(r.desc, 260), terms)}</div>` : ""}${trail ? `<div class="trail">${esc(trail)}</div>` : ""}</td>
-      ${oneS ? "" : `<td class="nowrap"><span class="sbadge" style="--sc:${COLORS[r.si % COLORS.length]}">${sico(subj.slug)}${esc(subj.name)}</span></td>`}
+      ${oneS ? "" : `<td class="nowrap"><span class="sbadge" style="--sc:${scol(r.si)}">${sico(subj.slug)}${esc(subj.name)}</span></td>`}
       <td class="nowrap">${esc(fmtGrades(r.g))}</td>
       <td class="muted nowrap">${esc(TYPE_LABEL[r.k])}</td>
       <td class="muted nowrap">${esc(r.e || "Not Stated")}</td></tr>`;
@@ -624,7 +629,7 @@ async function viewRecord() {
   }
   const nav = (prev || next) ? `<nav class="rec-nav" aria-label="Previous and next standard">${prev ? `<a href="${qs({id: prev.i})}" rel="prev" title="${esc(clip(prev.lab, 140))}">${ico("arrow-left")}${esc(prev.c || clip(prev.lab, 24))}</a>` : "<span></span>"}${next ? `<a href="${qs({id: next.i})}" rel="next" title="${esc(clip(next.lab, 140))}">${esc(next.c || clip(next.lab, 24))}${ico("arrow-right")}</a>` : ""}</nav>` : "";
 
-  app.innerHTML = `<div class="wrap rec" style="--scope:${COLORS[r.si % COLORS.length]}">
+  app.innerHTML = `<div class="wrap rec" style="--scope:${scol(r.si)}">
     <nav class="crumbs" aria-label="Breadcrumb"><div class="crumbs-full">${crumbs.join('<span class="sep">/</span>')}</div>${back}</nav>
     <div class="rec-grid">
       <article>
@@ -638,13 +643,13 @@ async function viewRecord() {
         <div id="extra"></div>
         ${kids.length ? `<section class="section"><h2>Contains ${nf.format(kids.length)} ${kids.length === 1 ? "Record" : "Records"}</h2><div class="kids">${kidsHtml}</div>${kids.length > 250 ? `<p class="hint">Showing the first 250. <a href="${qs({v: "tree", s: r.sub, focus: r.i})}">Open the hierarchy</a> for all of them.</p>` : ""}</section>` : ""}
         ${sibHtml}
-        <section class="section"><h2>Source</h2><ul class="srclist card" id="srcs"><li>Loading source.</li></ul></section>
+        <section class="section"><h2>Source</h2><ul class="srclist card" id="srcs"><li>Loading source.</li></ul>${r.sub === "advanced-placement" ? `<p class="hint">Text from the College Board AP Course and Exam Description. © College Board. AP is a registered trademark of the College Board, which does not endorse this site. Open the source link for the official document.</p>` : ""}</section>
       </article>
       <aside class="card sidecard">
         <h2>About This Standard</h2>
         <dl class="facts">
-          <div><dt>Subject</dt><dd><a class="sbadge" style="--sc:${COLORS[r.si % COLORS.length]}" href="${qs({v: "browse", s: r.sub})}">${sico(r.sub)}${esc(subj.name)}</a></dd></div>
-          <div><dt>Framework</dt><dd>${esc(subj.framework || "")}</dd></div>
+          <div><dt>Subject</dt><dd><a class="sbadge" style="--sc:${scol(r.si)}" href="${qs({v: "browse", s: r.sub})}">${sico(r.sub)}${esc(subj.name)}</a></dd></div>
+          <div${(subj.framework || "").length > 30 ? ' class="stack"' : ""}><dt>Framework</dt><dd>${esc(subj.framework || "")}</dd></div>
           <div><dt>Type</dt><dd>${esc(TYPE_LABEL[r.k])}</dd></div>
           <div><dt>Grades</dt><dd>${esc(gradeLabel(r.g))}</dd></div>
           ${r.e ? `<div><dt>Edition</dt><dd>${esc(r.e)}</dd></div>` : ""}
@@ -658,7 +663,7 @@ async function viewRecord() {
           ${r.cluster ? `<div><dt>Cluster</dt><dd>${esc(r.cluster)}</dd></div>` : ""}
           ${r.r ? `<div><dt>Role</dt><dd>${esc(title(r.r))}</dd></div>` : ""}
           ${r.f ? `<div><dt>Proficiency</dt><dd>${esc(r.f)}</dd></div>` : ""}
-          <div><dt>Id</dt><dd><code class="idc">${esc(r.i)}</code></dd></div>
+          <div class="idrow"><dt>Id</dt><dd><code class="idc">${esc(r.i).replace(/([.\-])/g, "$1<wbr>")}</code></dd></div>
         </dl>
         <div class="actions">
           <button class="btn" type="button" data-copy="${esc(permalink)}" title="Copy the address of this page">${ico("link-simple")}Copy Link</button>

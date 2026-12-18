@@ -640,5 +640,25 @@
     "title": "48.0508 - Welding, Brazing and Soldering Overview",
     "authority": "Michigan Department of Education",
     "sha256": "d17a30abb133778eb4f812a2d61446638a190424929e681487b3ce775ba99602"
+  },
+  {
+    "id": "cb:ap-whm-2026",
+    "file": null,
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap-world-history-modern-course-and-exam-description.pdf",
+    "retrieved": "2026-12-18",
+    "sha256": "6839f4f8e60356956beac3da1e3055c65066427c4e09dc2d6b20c264b9aba03b",
+    "title": "AP World History: Modern Course and Exam Description (College Board, effective Fall 2026)",
+    "edition": "2026",
+    "authority": "College Board"
+  },
+  {
+    "id": "cb:ap-ush-2026",
+    "file": null,
+    "url": "https://apcentral.collegeboard.org/media/pdf/ap-us-history-course-and-exam-description.pdf",
+    "retrieved": "2026-12-18",
+    "sha256": "dacfd3daaefe3e6831322a0751fb4ec55d682793472a1a8d7bc0192a53130a42",
+    "title": "AP U.S. History Course and Exam Description (College Board, effective Fall 2026)",
+    "edition": "2026",
+    "authority": "College Board"
   }
 ]

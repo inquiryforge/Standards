@@ -56,7 +56,7 @@
       ]
     },
     "jurisdiction": {
-      "const": "US-MI"
+      "enum": ["US-MI", "US"]
     },
     "subject": {
       "type": [
