@@ -211,9 +211,7 @@
       ],
       "children": [],
       "path": "standards/us/mi/arts/2011/dance/grade-01/I/ART.D.I.1.7/README.md",
-      "notes": [
-        "The publication prints RT.D.I.1.7 (the leading A is missing) as its own line between ART.D.I.1.6 and ART.D.I.1.8 in the Grade 1 Dance section. The repository code follows that sequence; source_code retains the original reference."
-      ],
+      "notes": [],
       "source_code": "RT .D .I .1 .7",
       "code_origin": "context-corrected-source-typo",
       "title_origin": "statement-excerpt",
