@@ -549,10 +549,12 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 .facts div.stack{grid-template-columns:1fr;gap:4px}
 .sname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .smeta{white-space:nowrap}
-.aphead{display:flex;align-items:center;gap:var(--ds-space-4)}
-.aphead h2{margin:0}
-.aplogo{flex:none;display:block}
 .apico{width:1.5em;height:1.2em;margin-right:8px;vertical-align:-.2em}
-.apcourses{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 @media (max-width:759px){.sname{font-size:.78rem}.sname .i,.apico{margin-right:5px}.stile{padding-right:var(--ds-space-2)}}
-@media (max-width:479px){.stiles{grid-template-columns:minmax(0,1fr)}.stile .spark{height:30px}.sname{font-size:.9375rem}}
+.stiles{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.stiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.stiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.apico{display:inline-block;width:1.5em;height:1.2em}
+@media (min-width:1100px) and (max-width:1299px){.sname{font-size:.8125rem}.sname .i,.apico{margin-right:5px}}
+@media (min-width:1100px) and (max-width:1199px){.sname{font-size:.75rem}.stile{padding-right:var(--ds-space-2)}}
+@media (min-width:640px) and (max-width:1099px){.sname{font-size:clamp(.8125rem,1.45vw,1rem)}.sname .i,.apico{margin-right:6px}}
