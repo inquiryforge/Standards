@@ -102,9 +102,12 @@ function parseExamples(p) {
   const sentences = m[2] ? m[2].split(SENTENCE).map(x => x.trim()).filter(Boolean) : [];
   return {title: (/^examples?$/i.test(head) ? "" : tcase(head)) + (head && !/^examples?$/i.test(head) ? star : ""), items: sentences.length ? splitItems(sentences[0]) : [], notes: sentences.slice(1), open: !sentences.length};
 }
+/* Printed bullet glyphs inside a statement become list items, never bullets in running text. */
+const BUL = /\s*[\u2022\u25CF\u25AA\u25E6\u2023]\s*|\s+\u00B7\s+/;
+const bulParts = t => t.split(BUL).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
 function parseText(text) {
   const ps = String(text || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
-  const lead = ps.shift() || "";
+  const firstP = bulParts(ps.shift() || ""), lead = firstP[0] || "", inlReq = firstP.slice(1).map(x => x.replace(/[;,]+$/, ""));
   const isBullet = q => /^[-\u2022*]\s+/.test(q), isLabel = q => /^[A-Z][^:.]{1,45}:\s/.test(q);
   const strip = q => q.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ").trim();
   let req = [], other = [], cur = null;
@@ -117,7 +120,7 @@ function parseText(text) {
     else { other.push(q); cur = null; }
   }
   if (other.length >= 3 && other.every(isLabel)) { req = req.concat(other.map(o => o.replace(/\s+/g, " "))); other = []; }
-  return {lead, req, ex: ex.filter(g => g.items.length), notes, other};
+  return {lead, req: inlReq.concat(req), ex: ex.filter(g => g.items.length), notes, other};
 }
 const rowInner = (x, n) => (x.c ? `<span class="c">${esc(x.c)}</span>` : "") + `<span class="t">${esc(clip(x.lab, n))}${x.desc ? `<small>${esc(clip(x.desc, 180))}</small>` : ""}</span>`;
 const gradeLabel = g => !g || !g.length ? "No grade" : g.length === 1 ? (g[0] === 0 ? "Kindergarten" : "Grade " + g[0]) : "Grades " + fmtGrades(g);
@@ -153,6 +156,8 @@ function loadRows(onProgress) {
           r.lab = nice(ps[0]);
           r.desc = ps.slice(1).map(p => p.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ")).join(" ");
         }
+        if (BUL.test(r.lab)) { const bp = bulParts(r.lab); r.lab = bp[0]; r.desc = [bp.slice(1).map(x => x.replace(/[.;,]+$/, "")).join("; "), r.desc].filter(Boolean).join(" "); }
+        if (BUL.test(r.desc)) r.desc = bulParts(r.desc).map(x => x.replace(/[.;,]+$/, "")).join("; ");
         r.area = r.a !== undefined ? d.areas[r.a] : "";
         r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
         r.course = r.o !== undefined && d.courses ? tcase(d.courses[r.o]) : "";
@@ -311,7 +316,7 @@ async function viewOverview() {
   const types = META.facets.node_types.map(x => `<div class="bar"><a href="${qs({v: "browse", t: x.value})}&st=">${esc(x.label)}</a><i style="width:${Math.max(1, 100 * x.records / typeMax)}%"></i><b>${nf.format(x.records)}</b></div>`).join("");
   const edMax = Math.max(...META.facets.editions.map(x => x.records));
   const yearEd = META.facets.editions.filter(x => /^\d{4}(-\d{4})?$/.test(x.value)), otherEd = META.facets.editions.filter(x => !/^\d{4}(-\d{4})?$/.test(x.value));
-  const edNote = otherEd.length ? `<p class="hint">Also: ${otherEd.map(x => `<a href="${qs({v: "browse", e: x.value})}&st=">${nf.format(x.records)} ${x.value === "undated" ? "undated records" : "records from " + esc(x.value.replace(/-/g, " "))}</a>`).join(", ")}.</p>` : "";
+  const edNote = otherEd.length ? `<p class="hint edn">Also: ${otherEd.map(x => `<a href="${qs({v: "browse", e: x.value})}&st=">${nf.format(x.records)} ${x.value === "undated" ? "undated records" : "records from " + esc(x.value.replace(/-/g, " "))}</a>`).join(", ")}.</p>` : "";
   const edChart = `<div class="cols">${yearEd.map(x => `<a class="col" href="${qs({v: "browse", e: x.value})}&st=" title="${esc(x.value)}: ${nf.format(x.records)} records"><b>${nf.format(x.records)}</b><i style="height:${Math.max(3, Math.round(150 * x.records / edMax))}px"></i><span>${esc(x.value)}</span></a>`).join("")}</div>${edNote}`;
   const gradesOf = s => Array.from({length: 13}, (_, g) => s.grades[g] || 0);
   const gl = g => g === 0 ? "K" : String(g);
@@ -324,6 +329,7 @@ async function viewOverview() {
         <p class="lead">${nf.format(t.standards)} standards across ${t.subjects} subject areas, linked to their parents, children and official sources. Free to browse, filter and build on.</p>
         <form class="searchbox" action="/" method="get" role="search"><input type="hidden" name="v" value="browse"><label class="skip" for="hq">Search standards</label><input id="hq" name="q" type="search" placeholder="Search by code or words" autocomplete="off"><button type="submit">${ico("magnifying-glass")}<span>Search</span></button></form>
         <p class="hint">Try: <a href="${qs({v: "browse", q: "primary sources", s: "social-studies"})}">primary sources</a><a href="${qs({v: "browse", q: "photosynthesis"})}">photosynthesis</a><a href="${qs({v: "browse", s: "mathematics", g: 6})}">Grade 6 mathematics</a><a href="${qs({v: "browse", q: "C1.0.1"})}">C1.0.1</a></p>
+        <nav class="gradebar" aria-label="Browse by grade"><span>Browse by Grade</span>${Array.from({length: 13}, (_, g) => `<a href="${qs({v: "browse", g})}" title="${g === 0 ? "Kindergarten" : "Grade " + g}">${glab(g)}</a>`).join("")}</nav>
         <dl class="stats"><div><dd>${nf.format(t.standards)}</dd><dt>Standards</dt></div><div><dd>${t.subjects}</dd><dt>Subjects</dt></div><div><dd>${nf.format(t.records)}</dd><dt>Records With Structure</dt></div></dl>
       </div>
       <div class="hero-art">${mosaic}<p class="mcap">Every subject and grade. Each row is a subject, each square a grade from kindergarten to 12; darker means more standards. Hover a square for the count.</p></div>
@@ -334,9 +340,12 @@ async function viewOverview() {
       <div class="card block-in"><div class="block-head"><h2>Record Types</h2></div><div class="bars">${types}</div></div>
       <div class="card block-in"><div class="block-head"><h2>Editions</h2><p>Records by the edition of the published document. Select a bar to see them.</p></div>${edChart}</div>
     </section>
-    <section class="block"><div class="card block-in">
+    <section class="block"><div class="card block-in usedata">
       <div class="block-head"><h2>Use the Data</h2><p>Every record is also a plain JSON file. No key, no sign-up, open CORS.</p></div>
-      <p><a href="api/">Read the API guide</a>, <a href="${REPO}/raw/main/catalog.json">download the full catalog</a> or <a href="${REPO}">view the repository</a>. Last built ${esc(META.generated)} from the catalog dated ${esc(META.catalog_reference_date)}.</p>
+      <div class="snippet"><code id="ud1">curl -s ${SITE}/api/v1/subjects.json</code><button class="btn sm" type="button" data-copy="curl -s ${SITE}/api/v1/subjects.json" title="Copy this command">${ico("copy")}Copy</button></div>
+      <div class="snippet"><code id="ud2">curl -s ${SITE}/api/v1/standards/${esc(ROWS.find(r => r.sub === "mathematics" && r.k === "standard")?.i || "MI.MATH.2010.6.RP.A.3")}.json</code><button class="btn sm" type="button" data-copy="curl -s ${SITE}/api/v1/standards/${esc(ROWS.find(r => r.sub === "mathematics" && r.k === "standard")?.i || "MI.MATH.2010.6.RP.A.3")}.json" title="Copy this command">${ico("copy")}Copy</button></div>
+      <div class="udact"><a class="btn" href="api/">${ico("brackets-curly")}Read the API Guide</a><a class="btn" href="${REPO}/raw/main/catalog.json">${ico("download-simple")}Download the Full Catalog</a><a class="btn" href="${REPO}">${ico("github-logo")}View the Repository</a></div>
+      <p class="hint">Last built ${esc(META.generated)} from the catalog dated ${esc(META.catalog_reference_date)}.</p>
     </div></section>
   </div>`;
 }
@@ -484,7 +493,7 @@ function renderBrowse(st) {
         <button type="button" class="btn" id="csv">${ico("download-simple")}Export CSV</button>
       </div>
     </div>
-    ${chips.length ? `<div class="active" aria-label="Active filters">${chips.map(c => `<button type="button" data-rm="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])}${ico("x")}</button>`).join("")}</div>` : ""}
+    ${chips.length ? `<div class="active" aria-label="Active filters">${chips.map(c => `<button type="button" data-rm="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])}${ico("x")}</button>`).join("")}<button type="button" class="linkbtn" id="clear2">Clear All</button></div>` : ""}
     ${out.length ? `<div class="tablewrap"><table class="table"><thead><tr>${th("code", "Code")}${th("title", "Standard")}${oneS ? "" : th("subject", "Subject")}${th("grade", "Grades")}${th("type", "Type")}${th("edition", "Edition")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${pager(pg, pages)}` : `<div class="empty-state card">${ico("folder-dashed")}<div><h2>No Matching Standards</h2><p>Nothing matches these filters and words. Remove a filter or try fewer words.</p><button type="button" class="btn" id="clear2">Clear All Filters</button></div></div>`}`;
   const total = out.length;
   res._export = out;
@@ -597,7 +606,7 @@ async function viewRecord() {
       <article>
         <header class="rec-head">
           ${r.c ? `<span class="code">${esc(r.c)}</span>` : ""}
-          <h1 class="${size}">${esc(lead)}</h1>${reqList.length ? `<ul class="req">${reqList.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${more.length ? `<div class="rec-more">${more.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+          <h1 class="${size}">${esc(lead)}</h1>${reqList.length === 1 ? `<p class="req1">${esc(reqList[0])}</p>` : reqList.length ? `<ul class="req">${reqList.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${more.length ? `<div class="rec-more">${more.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
           ${noteList.length ? `<div class="rec-notes">${noteList.map(n => `<p>${esc(n)}</p>`).join("")}</div>` : ""}
           <div class="meta"><span class="badge ${stClass}">${esc(STATUS_LABEL[r.s] || r.s)}</span><span class="badge">${esc(gradeLabel(r.g))}</span>${r.e ? `<span class="badge">${esc(r.e)} Edition</span>` : ""}${nav}</div>
         </header>
@@ -633,6 +642,7 @@ async function viewRecord() {
           <a class="btn" href="${qs({v: "tree", s: r.sub, focus: r.i})}" title="Show this standard in the hierarchy">${ico("tree-structure")}Hierarchy</a>
           <a class="btn" href="${apiUrl}" title="Open this record as JSON">${ico("brackets-curly")}Open JSON</a>
           <a class="btn wide" id="ghlink" href="${REPO}">${ico("github-logo")}View on GitHub</a>
+          <a class="btn wide" href="${REPO}/issues/new?title=${encodeURIComponent("Data issue: " + (r.c || r.i))}&body=${encodeURIComponent(`Record: ${permalink}\nId: ${r.i}\n\nWhat looks wrong, and what does the source say?\n`)}" title="Report a problem with this record on GitHub">${ico("flag")}Report a Problem</a>
         </div>
       </aside>
     </div></div>`;
@@ -683,7 +693,7 @@ async function viewTree() {
       <select id="tg" aria-label="Grade">${opt("", "Any Grade", f0.g)}${gradesHave.map(g => opt(g, g === 0 ? "Kindergarten" : "Grade " + g, f0.g)).join("")}</select>
       <select id="tt" aria-label="Record Type">${opt("", "Any Record Type", f0.t)}${typesHave.map(t => opt(t, TYPE_LABEL[t], f0.t)).join("")}</select>
       ${areas.length > 1 ? `<select id="ta" aria-label="Area">${opt("", "Any Area", f0.a)}${areas.map(x => opt(x, clip(x, 60), f0.a)).join("")}</select>` : ""}
-      ${courses.length ? `<select id="tc" aria-label="${subj.slug === "social-studies" ? "High School Course" : "High School Topic"}">${opt("", subj.slug === "social-studies" ? "Any High School Course" : "Any High School Topic", f0.co)}${courses.map(x => opt(x, clip(x, 60), f0.co)).join("")}</select>` : ""}
+      ${courses.length ? `<select id="tc" aria-label="${subj.slug === "social-studies" ? "High School Course" : "High School Topic"}">${opt("", subj.slug === "social-studies" ? "Any Course" : "Any Topic", f0.co)}${courses.map(x => opt(x, clip(x, 60), f0.co)).join("")}</select>` : ""}
       <label class="chk"><input type="checkbox" id="tonly" ${f0.only ? "checked" : ""}><span>Active Standards Only</span></label>
       <button type="button" class="linkbtn" id="tclear">Clear Filters</button>
     </div>

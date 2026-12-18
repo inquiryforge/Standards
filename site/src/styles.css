@@ -512,4 +512,25 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 /* nav labels reserve their bold width so links never change size when they become current */
 .top nav a .lbl{display:inline-flex;flex-direction:column;align-items:center}
 .top nav a .lbl::after{content:attr(data-t);font-weight:700;height:0;overflow:hidden;visibility:hidden;white-space:nowrap}
+.edn a{margin-right:0}
+.usedata .snippet{display:flex;gap:var(--ds-space-2);align-items:center;margin:var(--ds-space-2) 0}
+.usedata .snippet code{flex:1;min-width:0;overflow:auto;white-space:nowrap;padding:10px 14px;background:var(--ds-surface-muted);border:1px solid var(--ds-border);border-radius:var(--ds-radius);font:.8125rem var(--ds-mono);scrollbar-width:none}
+.udact{display:flex;flex-wrap:wrap;gap:var(--ds-space-3);margin:var(--ds-space-4) 0 var(--ds-space-2)}
+.udact .btn .i{width:1.1em;height:1.1em;margin-right:8px}
+.active .linkbtn{margin-left:var(--ds-space-2);align-self:center}
+.facts div:has(.idc){grid-template-columns:1fr;gap:4px}
+.facts .idc{display:block;overflow-wrap:anywhere}
+.slugs code{display:inline-block;margin:0 4px 6px 0}
+.codewrap{position:relative}
+.codewrap .copyb{position:absolute;top:10px;right:10px;min-height:2rem;padding:0 var(--ds-space-3);background:#2b3138;color:#f3f4f6;border-color:#4a525c}
+.codewrap .copyb:hover{background:#38414a}
+.codewrap pre{padding-right:5.5rem}
+@media (max-width:720px){.try code{white-space:nowrap;overflow:auto;overflow-wrap:normal}.usedata .snippet{flex-direction:column;align-items:stretch}.udact .btn{flex:1 1 100%}}
+.gradebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--ds-space-4)}
+.gradebar span{margin-right:var(--ds-space-2);color:var(--ds-text-muted);font-size:.875rem}
+.gradebar a{min-width:2.25rem;height:2.25rem;padding:0 6px;display:inline-grid;place-items:center;border:1px solid var(--ds-border-strong);border-radius:var(--ds-radius);background:var(--ds-white);color:var(--ds-text-strong);text-decoration:none;font-weight:700}
+.gradebar a:hover{border-color:var(--ds-atlas-blue);color:var(--ds-atlas-blue);background:var(--ds-accent-soft)}
+@media (max-width:720px){.gradebar a{min-width:2.75rem;height:2.75rem}}
+.facts a.sbadge{border-radius:20px;text-align:left;line-height:1.3;padding:6px 14px 6px 10px}
+.rec-head .req1{margin:var(--ds-space-3) 0 0;line-height:1.55;color:var(--ds-text)}
 

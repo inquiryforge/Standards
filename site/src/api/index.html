@@ -37,7 +37,7 @@
       <tr><td><code>/api/v1/sources.json</code></td><td>The published documents behind the records.</td></tr>
     </tbody>
   </table>
-  <p>Subject slugs: <code>social-studies</code>, <code>mathematics</code>, <code>english-language-arts</code>, <code>science</code>, <code>arts</code>, <code>computer-science</code>, <code>health</code>, <code>physical-education</code>, <code>technology</code>, <code>personal-finance</code>, <code>world-languages</code>, <code>english-language-development</code>, <code>career-technical-education</code>, <code>career-readiness</code>.</p>
+  <p class="slugs">Subject slugs: <code>social-studies</code> <code>mathematics</code> <code>english-language-arts</code> <code>science</code> <code>arts</code> <code>computer-science</code> <code>health</code> <code>physical-education</code> <code>technology</code> <code>personal-finance</code> <code>world-languages</code> <code>english-language-development</code> <code>career-technical-education</code> <code>career-readiness</code></p>
 
   <h2>Try It</h2>
   <div class="try"><code id="u1">/api/v1/standards/MI.ARTS.2011.ART.D.I.1.1.json</code><button class="btn solid" data-try="u1"><svg class="i" aria-hidden="true" focusable="false"><use href="icons.svg#play"></use></svg>Fetch</button></div>
@@ -94,6 +94,11 @@ document.addEventListener("click", async e => {
     const r = await fetch(url), j = await r.json(), s = JSON.stringify(j, null, 2);
     out.textContent = "GET " + url + "\n" + r.status + "\n\n" + (s.length > 3500 ? s.slice(0, 3500) + "\n... (truncated)" : s);
   } catch (err) { out.textContent = "Request failed: " + err.message; }
+});
+document.querySelectorAll(".doc pre:not(#out)").forEach(pre => {
+  const w = document.createElement("div"); w.className = "codewrap"; pre.parentNode.insertBefore(w, pre); w.appendChild(pre);
+  const b = document.createElement("button"); b.type = "button"; b.className = "btn sm copyb"; b.textContent = "Copy"; w.appendChild(b);
+  b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(pre.innerText); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1600); } catch (e) { b.textContent = "Select and copy"; } });
 });
 </script>
 </body>
