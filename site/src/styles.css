@@ -558,3 +558,4 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 @media (min-width:1100px) and (max-width:1299px){.sname{font-size:.8125rem}.sname .i,.apico{margin-right:5px}}
 @media (min-width:1100px) and (max-width:1199px){.sname{font-size:.75rem}.stile{padding-right:var(--ds-space-2)}}
 @media (min-width:640px) and (max-width:1099px){.sname{font-size:clamp(.8125rem,1.45vw,1rem)}.sname .i,.apico{margin-right:6px}}
+.reg{font-size:.6em;line-height:0;vertical-align:super;margin-left:1px}

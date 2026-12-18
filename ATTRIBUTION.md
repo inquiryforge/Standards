@@ -24,4 +24,4 @@ Attribution to InquiryForge does not replace attribution to a standards publishe
 
 The Advanced Placement course frameworks are published by the College Board and reproduced here with the repository owner's authorization. © College Board. AP is a registered trademark of the College Board, which does not endorse this repository. Each record links to the official Course and Exam Description.
 
-The Advanced Placement logo is the 2017 AP logo from Wikimedia Commons (File:AP_logo_(2017).svg), marked public domain there. AP is a registered trademark of the College Board.
+The Advanced Placement icon is a simplified outline of the 2017 AP logo (Wikimedia Commons, File:AP_logo_(2017).svg, marked public domain there). AP is a registered trademark of the College Board.

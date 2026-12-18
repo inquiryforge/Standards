@@ -137,7 +137,7 @@ def main():
     # ----- Per-subject files -----
     subject_meta = []
     matrix = {}
-    for slug in sorted(subjects, key=lambda x: SUBJECT_NAMES.get(x, x)):
+    for slug in sorted(subjects, key=lambda x: (x == "advanced-placement", SUBJECT_NAMES.get(x, x))):  # Advanced Placement is always last
         recs = subjects[slug]
         active = [r for r in recs if r["status"] == "active"]
         grades = Counter(g for r in active for g in r["grade_band"])
