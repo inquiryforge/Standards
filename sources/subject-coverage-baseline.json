@@ -1,7 +1,7 @@
 {
   "description": "Expected record counts by subject, grade band, and record type.",
   "standard_records_by_subject": {
-    "arts": 960,
+    "arts": 961,
     "career-readiness": 12,
     "career-technical-education": 17335,
     "computer-science": 150,
@@ -18,7 +18,7 @@
   },
   "records_by_subject_grade_and_kind": {
     "arts|0|standard": 91,
-    "arts|1|standard": 88,
+    "arts|1|standard": 89,
     "arts|2|standard": 93,
     "arts|3|standard": 95,
     "arts|4|standard": 95,

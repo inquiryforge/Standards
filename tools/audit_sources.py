@@ -21,7 +21,7 @@ text=' '.join(pages('science'))
 codes={re.sub(r'\s+','',m[0]) for m in re.finditer(r'(?:K-2|3-5|K|[1-5]|MS|HS)-(?:PS|LS|ESS|ETS)\d-\d+(?:\s*MI)?',text)}
 check('science performance expectation codes',codes,{n['code'] for n in subset('science')})
 text=' '.join(pages('arts'))
-codes=[re.sub(r'\s+','',c) for c in re.findall(r'ART\s*\.\s*(?:D|M|T|VA)\s*\.\s*[IVX]+\s*\.\s*(?:K|[1-8]|HS)\s*\.\s*\d+',text)]
+codes=[re.sub(r'\s+','',c) for c in re.findall(r'A?RT\s*\.\s*(?:D|M|T|VA)\s*\.\s*[IVX]+\s*\.\s*(?:K|[1-8]|HS)\s*\.\s*\d+',text)]
 check('arts printed-code occurrences',codes,[re.sub(r'\s+','',n['source_code']) for n in subset('arts')])
 codes={c for t in pages('physical-education')[13:45] for c in re.findall(r'S[1-5]\.\d+\.(?:K|[1-8]|L[12])[a-z]?',t)}
 check('PE unique printed codes',codes,{n['code'] for n in subset('physical-education')})

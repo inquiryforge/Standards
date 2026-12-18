@@ -184,8 +184,41 @@
       "source_code": "ART .D .I .1 .6",
       "code_origin": "whitespace-normalized",
       "title_origin": "statement-excerpt",
-      "text_sha256": "43d069299508183b038ed7bdb60d9de9249436ea482bf98a196a109b1d46379e",
-      "text": "Identify and name parts of the body, as they are touched: head, neck, shoulders, hips, arms, legs, and knees. RT.D.I.1.7 Demonstrate movement by the ability to walk with a partner."
+      "text_sha256": "8f61f4df58630eeb8a1a064d8be45810be745eddc94bcea8ce21ae28d3b2ae91",
+      "text": "Identify and name parts of the body, as they are touched: head, neck, shoulders, hips, arms, legs, and knees."
+    },
+    {
+      "id": "MI.ARTS.2011.ART.D.I.1.7",
+      "parent_id": "MI.ARTS.2011.D.G01.I",
+      "node_type": "standard",
+      "code": "ART.D.I.1.7",
+      "title": "Demonstrate movement by the ability to walk with a partner .",
+      "jurisdiction": "US-MI",
+      "subject": "arts",
+      "framework": "Michigan Arts",
+      "edition": "2011",
+      "grade_band": [
+        1
+      ],
+      "status": "active",
+      "source": [
+        {
+          "source_id": "mde:arts2011",
+          "pages": [
+            4
+          ]
+        }
+      ],
+      "children": [],
+      "path": "standards/us/mi/arts/2011/dance/grade-01/I/ART.D.I.1.7/README.md",
+      "notes": [
+        "The publication prints RT.D.I.1.7 (the leading A is missing) as its own line between ART.D.I.1.6 and ART.D.I.1.8 in the Grade 1 Dance section. The repository code follows that sequence; source_code retains the original reference."
+      ],
+      "source_code": "RT .D .I .1 .7",
+      "code_origin": "context-corrected-source-typo",
+      "title_origin": "statement-excerpt",
+      "text_sha256": "ed34f91f5a05b8c66b065d8b44592f5835c9ef248c59f27c0a9423bb658bf016",
+      "text": "Demonstrate movement by the ability to walk with a partner."
     },
     {
       "id": "MI.ARTS.2011.ART.D.I.1.8",
@@ -247,6 +280,7 @@
         "MI.ARTS.2011.ART.D.I.1.4",
         "MI.ARTS.2011.ART.D.I.1.5",
         "MI.ARTS.2011.ART.D.I.1.6",
+        "MI.ARTS.2011.ART.D.I.1.7",
         "MI.ARTS.2011.ART.D.I.1.8"
       ],
       "path": "standards/us/mi/arts/2011/dance/grade-01/I/README.md",

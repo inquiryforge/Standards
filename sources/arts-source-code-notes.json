@@ -1,5 +1,11 @@
 [
   {
+    "page": 4,
+    "printed": "RT.D.I.1.7",
+    "repository_code": "ART.D.I.1.7",
+    "reason": "printed code is missing its leading A"
+  },
+  {
     "page": 7,
     "printed": "ART.VA.III.3.3",
     "repository_code": "ART.D.III.3.3",

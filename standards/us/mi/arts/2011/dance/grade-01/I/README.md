@@ -11,7 +11,7 @@ edition: "2011"
 grade_band: [1]
 status: "structural"
 source: [{"source_id": "mde:arts2011", "pages": [4]}]
-children: ["MI.ARTS.2011.ART.D.I.1.1", "MI.ARTS.2011.ART.D.I.1.2", "MI.ARTS.2011.ART.D.I.1.3", "MI.ARTS.2011.ART.D.I.1.4", "MI.ARTS.2011.ART.D.I.1.5", "MI.ARTS.2011.ART.D.I.1.6", "MI.ARTS.2011.ART.D.I.1.8"]
+children: ["MI.ARTS.2011.ART.D.I.1.1", "MI.ARTS.2011.ART.D.I.1.2", "MI.ARTS.2011.ART.D.I.1.3", "MI.ARTS.2011.ART.D.I.1.4", "MI.ARTS.2011.ART.D.I.1.5", "MI.ARTS.2011.ART.D.I.1.6", "MI.ARTS.2011.ART.D.I.1.7", "MI.ARTS.2011.ART.D.I.1.8"]
 path: "standards/us/mi/arts/2011/dance/grade-01/I/README.md"
 notes: []
 title_origin: "source-heading"
@@ -40,4 +40,5 @@ Apply skills and knowledge to perform in the arts .
 - [ART.D.I.1.4 - Explore personal space while standing, sitting .](ART.D.I.1.4/README.md)
 - [ART.D.I.1.5 - Reproduce two simple movements at moderate tempo such as clapping and stepping at a...](ART.D.I.1.5/README.md)
 - [ART.D.I.1.6 - Identify and name parts of the body, as they are touched: head, neck, shoulders,...](ART.D.I.1.6/README.md)
+- [ART.D.I.1.7 - Demonstrate movement by the ability to walk with a partner .](ART.D.I.1.7/README.md)
 - [ART.D.I.1.8 - Follow the lead of the teacher’s movements .](ART.D.I.1.8/README.md)

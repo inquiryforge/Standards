@@ -17,7 +17,7 @@ notes: []
 source_code: "ART .D .I .1 .6"
 code_origin: "whitespace-normalized"
 title_origin: "statement-excerpt"
-text_sha256: "43d069299508183b038ed7bdb60d9de9249436ea482bf98a196a109b1d46379e"
+text_sha256: "8f61f4df58630eeb8a1a064d8be45810be745eddc94bcea8ce21ae28d3b2ae91"
 ---
 
 # ART.D.I.1.6 - Identify and name parts of the body, as they are touched: head, neck, shoulders,...
@@ -27,7 +27,7 @@ text_sha256: "43d069299508183b038ed7bdb60d9de9249436ea482bf98a196a109b1d46379e"
 ## Standard
 
 <!-- standard-text:start -->
-Identify and name parts of the body, as they are touched: head, neck, shoulders, hips, arms, legs, and knees. RT.D.I.1.7 Demonstrate movement by the ability to walk with a partner.
+Identify and name parts of the body, as they are touched: head, neck, shoulders, hips, arms, legs, and knees.
 <!-- standard-text:end -->
 
 ## Source

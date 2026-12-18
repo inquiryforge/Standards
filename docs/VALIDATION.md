@@ -1,6 +1,6 @@
 # Validation
 
-The repository contains 24,111 hierarchy records, including 22,193 standards, substandards, indicators, and state extensions, plus 23 explicit not-applicable ELA records. Browsing these files or importing the catalog requires no validation tools or Python packages.
+The repository contains 24,112 hierarchy records, including 22,194 standards, substandards, indicators, and state extensions, plus 23 explicit not-applicable ELA records. Browsing these files or importing the catalog requires no validation tools or Python packages.
 
 Run the standard-library checks with:
 
