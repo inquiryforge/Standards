@@ -203,7 +203,7 @@ mark{background:#fff3c2;color:inherit;padding:0 1px;border-radius:2px}
 .crumbs a{color:var(--ds-text-muted);text-decoration:none}
 .crumbs a:hover{color:var(--ds-accent);text-decoration:underline}
 .crumbs span.sep{color:var(--ds-border-strong)}
-.rec-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--ds-space-6);align-items:start}
+.rec-grid{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:var(--ds-space-6);align-items:start}
 .rec-grid > aside{position:sticky;top:72px}
 .rec-head{background:color-mix(in srgb,var(--scope,#07549a) 5%,#fff);border:1px solid var(--ds-border);border-left:4px solid var(--scope,var(--ds-atlas-blue));border-radius:var(--ds-radius);padding:var(--ds-space-6) var(--ds-space-6) var(--ds-space-5);box-shadow:var(--ds-shadow-card)}
 .rec-head .code{font-family:var(--ds-mono);font-weight:700;font-size:.9375rem;letter-spacing:.01em;background:var(--scope,var(--ds-atlas-blue));color:#fff;display:inline-block;padding:3px 12px;border-radius:var(--ds-radius-sm);margin-bottom:var(--ds-space-3)}
@@ -533,4 +533,14 @@ a code.cd,.facts a code.cd{font:inherit;font-weight:inherit;color:inherit;margin
 @media (max-width:720px){.gradebar a{min-width:2.75rem;height:2.75rem}}
 .facts a.sbadge{border-radius:20px;text-align:left;line-height:1.3;padding:6px 14px 6px 10px}
 .rec-head .req1{margin:var(--ds-space-3) 0 0;line-height:1.55;color:var(--ds-text)}
+.fsearch{width:100%;margin:0 0 var(--ds-space-2);border:1px solid var(--ds-border-strong);background:var(--ds-white);border-radius:var(--ds-radius);min-height:2.25rem;padding:0 var(--ds-space-3)}
+.opt[hidden]{display:none}
+.table.compact .desc,.table.compact .trail{display:none}
+.table.compact td{padding:6px var(--ds-space-3)}
+.table.compact .stmt .clamp{-webkit-line-clamp:1}
 
+.facts div:has(.sbadge){grid-template-columns:1fr;gap:6px}
+.facts a.sbadge{white-space:nowrap;font-size:.875rem;justify-self:start;max-width:100%}
+.stiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.stiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1240px){.stiles{grid-template-columns:repeat(6,minmax(0,1fr))}}

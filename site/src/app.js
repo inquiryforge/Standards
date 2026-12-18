@@ -103,7 +103,7 @@ function parseExamples(p) {
   return {title: (/^examples?$/i.test(head) ? "" : tcase(head)) + (head && !/^examples?$/i.test(head) ? star : ""), items: sentences.length ? splitItems(sentences[0]) : [], notes: sentences.slice(1), open: !sentences.length};
 }
 /* Printed bullet glyphs inside a statement become list items, never bullets in running text. */
-const BUL = /\s*[\u2022\u25CF\u25AA\u25E6\u2023]\s*|\s+\u00B7\s+/;
+const BUL = /\s*[\u2022\u25CF\u25AA\u25E6\u2023]\s*|(?:^|\s+)\u00B7\s+/;
 const bulParts = t => t.split(BUL).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean);
 function parseText(text) {
   const ps = String(text || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
@@ -154,10 +154,12 @@ function loadRows(onProgress) {
         if (!r.hd && /\n\s*\n/.test(r.text)) {
           const ps = r.text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
           r.lab = nice(ps[0]);
-          r.desc = ps.slice(1).map(p => p.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ")).join(" ");
+          r.desc = ps.slice(1).map(p => p.replace(/^[-\u2022*]\s+/, "").replace(/\s+/g, " ").replace(/[.;]+$/, "")).join("; ");
         }
         if (BUL.test(r.lab)) { const bp = bulParts(r.lab); r.lab = bp[0]; r.desc = [bp.slice(1).map(x => x.replace(/[.;,]+$/, "")).join("; "), r.desc].filter(Boolean).join(" "); }
         if (BUL.test(r.desc)) r.desc = bulParts(r.desc).map(x => x.replace(/[.;,]+$/, "")).join("; ");
+        r.ct = [];
+        if (!r.hd && (/\n\s*\n/.test(r.text) || BUL.test(r.text))) { const P = parseText(r.text); if (P.ex.length) r.ct.push("ex"); if (P.req.length) r.ct.push("req"); }
         r.area = r.a !== undefined ? d.areas[r.a] : "";
         r.cluster = r.l !== undefined ? d.clusters[r.l] : "";
         r.course = r.o !== undefined && d.courses ? tcase(d.courses[r.o]) : "";
@@ -178,7 +180,7 @@ function loadRows(onProgress) {
 function ancestors(r) { const out = []; let p = r.p && BY_ID.get(r.p); while (p) { out.unshift(p); p = p.p && BY_ID.get(p.p); } return out; }
 
 /* ---------- URL state ---------- */
-const SETS = ["s", "g", "t", "e", "st", "a", "co", "cl", "ro"];
+const SETS = ["s", "g", "t", "e", "st", "a", "co", "cl", "ro", "ct"];
 function readState() {
   const p = new URLSearchParams(location.search), st = {};
   st.v = p.get("v") || (p.get("id") ? "rec" : "overview");
@@ -223,7 +225,7 @@ function parseQuery(q) {
 function filterRows(st) {
   const terms = parseQuery(st.q);
   const multi = st.s.size === 1;
-  const counts = {s: new Map(), g: new Map(), t: new Map(), e: new Map(), st: new Map(), a: new Map(), co: new Map(), cl: new Map(), ro: new Map(), leaf: 0};
+  const counts = {s: new Map(), g: new Map(), t: new Map(), e: new Map(), st: new Map(), a: new Map(), co: new Map(), ct: new Map(), cl: new Map(), ro: new Map(), leaf: 0};
   const out = [];
   const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
   for (const r of ROWS) {
@@ -236,6 +238,7 @@ function filterRows(st) {
       st: !st.st.size || st.st.has(r.s),
       a: !st.a.size || st.a.has(r.area),
       co: !st.co.size || st.co.has(r.course),
+      ct: !st.ct.size || r.ct.some(x => st.ct.has(x)),
       cl: !st.cl.size || st.cl.has(r.cluster),
       ro: !st.ro.size || st.ro.has(r.r || ""),
       leaf: !st.leaf || r.n === 0,
@@ -251,6 +254,7 @@ function filterRows(st) {
     if (need("st")) bump(counts.st, r.s);
     if (need("a") && r.area) bump(counts.a, r.area);
     if (need("co") && r.course) bump(counts.co, r.course);
+    if (need("ct")) for (const x of r.ct) bump(counts.ct, x);
     if (need("cl") && r.cluster) bump(counts.cl, r.cluster);
     if (need("ro") && r.r) bump(counts.ro, r.r);
     if (need("leaf") && r.n === 0) counts.leaf++;
@@ -419,6 +423,12 @@ function optList(key, items, st, counts, labelFn) {
 function group(key, label, inner) {
   return `<details class="fgroup" data-g="${key}" ${openGroups.has(key) ? "open" : ""}><summary>${label}${ico("caret-down", "chev")}</summary>${inner}</details>`;
 }
+const fsText = {};
+function applyFs(g) {
+  const q = (fsText[g.dataset.g] || "").toLowerCase().trim();
+  g.querySelectorAll(".opt").forEach(o => { o.hidden = !!q && !o.textContent.toLowerCase().includes(q) && !o.querySelector("input:checked"); });
+}
+const dense = () => { try { return localStorage.getItem("std-density") === "compact"; } catch (e) { return false; } };
 function renderBrowse(st) {
   const {out, counts, terms} = filterRows(st);
   const side = document.getElementById("side");
@@ -443,6 +453,7 @@ function renderBrowse(st) {
     ${group("s", "Subject", `<div class="opts tall">${optList("s", subjItems, st, counts.s)}</div>`)}
     ${group("g", "Grade", `<div class="grades">${grades}</div>`)}
     ${group("t", "Record Type", `<div class="opts">${optList("t", typeItems, st, counts.t)}</div>`)}
+    ${counts.ct.size || st.ct.size ? group("ct", "Contains", `<div class="opts">${optList("ct", [["ex", "Examples"], ["req", "A Required List"]], st, counts.ct)}</div>`) : ""}
     ${group("e", "Edition", `<div class="opts">${optList("e", edItems, st, counts.e)}</div>`)}
     ${group("st", "Status", `<div class="opts">${optList("st", stItems, st, counts.st)}</div>`)}
     ${areaItems.length ? group("a", "Area", `<div class="opts">${optList("a", areaItems, st, counts.a)}</div>`) : ""}
@@ -451,6 +462,16 @@ function renderBrowse(st) {
     ${roleItems.length ? group("ro", "Record Role", `<div class="opts">${optList("ro", roleItems, st, counts.ro)}</div>`) : ""}
     ${group("leaf", "Hierarchy", `<label class="opt"><input type="checkbox" data-leaf="1" data-fk="leaf" ${st.leaf ? "checked" : ""}><span>Only Records Without Children</span><span class="n">${nf.format(counts.leaf)}</span></label>`)}
     <p><button class="linkbtn" type="button" id="clear">Clear All Filters</button></p>`;
+  side.querySelectorAll("details.fgroup").forEach(g => {
+    const key = g.dataset.g, opts = g.querySelector(".opts");
+    if (!opts || opts.querySelectorAll(".opt").length <= 10 || key === "s") return;
+    const inp = document.createElement("input");
+    inp.type = "search"; inp.className = "fsearch"; inp.dataset.fs = key; inp.autocomplete = "off";
+    inp.placeholder = "Filter This List"; inp.setAttribute("aria-label", "Filter the " + g.querySelector("summary").textContent.trim() + " list");
+    inp.value = fsText[key] || "";
+    opts.parentNode.insertBefore(inp, opts);
+    applyFs(g);
+  });
   side.scrollTop = sideScroll;
   if (focusKey) { const el = side.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`); if (el && !el.disabled) el.focus({preventScroll: true}); }
 
@@ -461,8 +482,8 @@ function renderBrowse(st) {
   const th = (key, label) => `<th scope="col" ${sortKey === key ? `aria-sort="${st.dir === "desc" ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${key}">${label}${sortKey === key ? ico(st.dir === "desc" ? "arrow-down" : "arrow-up") : ""}</button></th>`;
   const chips = [];
   if (st.q) chips.push(["q", "", `Search: ${st.q}`]);
-  for (const k of ["s", "g", "t", "e", "a", "co", "cl", "ro"]) for (const v of st[k]) {
-    const lab = k === "s" ? SUBJ.get(v)?.name : k === "g" ? "Grade " + glab(+v) : k === "t" ? TYPE_LABEL[v] : k === "ro" ? title(v) : v === "none" ? "Edition not stated" : k === "e" ? "Edition " + v : v;
+  for (const k of ["s", "g", "t", "e", "a", "co", "cl", "ro", "ct"]) for (const v of st[k]) {
+    const lab = k === "s" ? SUBJ.get(v)?.name : k === "g" ? "Grade " + glab(+v) : k === "t" ? TYPE_LABEL[v] : k === "ro" ? title(v) : k === "ct" ? (v === "ex" ? "Has Examples" : "Has a Required List") : v === "none" ? "Edition not stated" : k === "e" ? "Edition " + v : v;
     chips.push([k, v, lab]);
   }
   if (!(st.st.size === 1 && st.st.has("active"))) for (const v of st.st) chips.push(["st", v, STATUS_LABEL[v]]);
@@ -490,11 +511,12 @@ function renderBrowse(st) {
         <button type="button" class="btn filter-toggle" id="ftoggle">${ico("funnel")}Filters</button>
         <label>Sort <select id="sortsel">${[["rel", "Relevance"], ["order", "Catalog Order"], ["code", "Code"], ["title", "Statement"], ["subject", "Subject"], ["grade", "Grade"], ["type", "Record Type"], ["edition", "Edition"]].filter(o => o[0] !== "rel" || terms.length).map(o => `<option value="${o[0]}" ${o[0] === sortKey ? "selected" : ""}>${o[1]}</option>`).join("")}</select></label>
         <label>Show <select id="nsel">${[25, 50, 100, 200].map(n => `<option ${n === st.n ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+        <button type="button" class="btn" id="dens" aria-pressed="${dense()}" title="Show one line per record">${ico("rows")}${dense() ? "Comfortable" : "Compact"}</button>
         <button type="button" class="btn" id="csv">${ico("download-simple")}Export CSV</button>
       </div>
     </div>
     ${chips.length ? `<div class="active" aria-label="Active filters">${chips.map(c => `<button type="button" data-rm="${c[0]}" data-v="${esc(c[1])}">${esc(c[2])}${ico("x")}</button>`).join("")}<button type="button" class="linkbtn" id="clear2">Clear All</button></div>` : ""}
-    ${out.length ? `<div class="tablewrap"><table class="table"><thead><tr>${th("code", "Code")}${th("title", "Standard")}${oneS ? "" : th("subject", "Subject")}${th("grade", "Grades")}${th("type", "Type")}${th("edition", "Edition")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${pager(pg, pages)}` : `<div class="empty-state card">${ico("folder-dashed")}<div><h2>No Matching Standards</h2><p>Nothing matches these filters and words. Remove a filter or try fewer words.</p><button type="button" class="btn" id="clear2">Clear All Filters</button></div></div>`}`;
+    ${out.length ? `<div class="tablewrap"><table class="table${dense() ? " compact" : ""}"><thead><tr>${th("code", "Code")}${th("title", "Standard")}${oneS ? "" : th("subject", "Subject")}${th("grade", "Grades")}${th("type", "Type")}${th("edition", "Edition")}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${pager(pg, pages)}` : `<div class="empty-state card">${ico("folder-dashed")}<div><h2>No Matching Standards</h2><p>Nothing matches these filters and words. Remove a filter or try fewer words.</p><button type="button" class="btn" id="clear2">Clear All Filters</button></div></div>`}`;
   const total = out.length;
   res._export = out;
   setTitle(`Browse, ${nf.format(total)} results`);
@@ -524,6 +546,7 @@ function browseEvents() {
   });
   let timer;
   app.addEventListener("input", e => {
+    if (e.target.classList && e.target.classList.contains("fsearch")) { fsText[e.target.dataset.fs] = e.target.value; applyFs(e.target.closest("details.fgroup")); return; }
     if (e.target.id !== "sq") return;
     clearTimeout(timer);
     const v = e.target.value;
@@ -541,6 +564,7 @@ function browseEvents() {
     if (b.id === "clear" || b.id === "clear2") return go("?v=browse");
     if (b.id === "ftoggle") return document.getElementById("side").classList.toggle("open");
     if (b.id === "csv") exportCSV();
+    if (b.id === "dens") { try { localStorage.setItem("std-density", dense() ? "comfortable" : "compact"); } catch (err) {} renderBrowse(readState()); }
   });
   app.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.g) d.open ? openGroups.add(d.dataset.g) : openGroups.delete(d.dataset.g); }, true);
 }
