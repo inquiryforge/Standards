@@ -6,8 +6,8 @@ const SITE = location.origin;
 const REPO = "https://github.com/inquiryforge/Standards";
 const app = document.getElementById("app");
 /* Library section and course colours first, then matching extras. */
-const AP_COLOR = "#8a1c3a";
-const COLORS = ["#24549a","#63429c","#17665b","#805615","#356842","#934661","#00727a","#7a3a7e","#07549a","#8a3b1f","#4a5a8c","#5c6b1e","#2f6f8f","#6b5b3e"];
+const AP_COLOR = "#24549a";
+const COLORS = ["#8a1c3a","#63429c","#17665b","#805615","#356842","#934661","#00727a","#5c6b1e","#07549a","#8a3b1f","#4a5a8c","#7a3a7e","#2f6f8f","#6b5b3e"];
 const scol = i => { const sj = META.subjects[i]; if (sj && sj.slug === "advanced-placement") return AP_COLOR; const off = META.subjects[0] && META.subjects[0].slug === "advanced-placement" ? 1 : 0; return COLORS[(i - off) % COLORS.length]; };
 const TYPE_ORDER = ["group","collection","domain","cluster","strand","topic","standard","substandard","state-extension","not-applicable"];
 const TYPE_LABEL = {group:"Group",collection:"Collection",domain:"Domain",cluster:"Cluster",strand:"Strand",topic:"Topic",standard:"Standard",substandard:"Substandard","state-extension":"State Extension","not-applicable":"Not Applicable"};
@@ -343,7 +343,7 @@ async function viewOverview() {
       <div class="hero-art">${mosaic}<p class="mcap">Every subject and grade. Each row is a subject, each square a grade from kindergarten to 12; darker means more standards. Hover a square for the count.</p></div>
     </div></section>
     <div class="wrap">
-    <section class="block"><div class="block-head"><h2>Browse by Subject</h2><p>${META.subjects.length - 1} Michigan subject areas and Advanced Placement<sup class=" reg\>®</sup>. The small chart shows how many standards each has in every grade, kindergarten on the left.</p></div><div class="stiles">${tiles}</div></section>
+    <section class="block"><div class="block-head"><h2>Browse by Subject</h2><p>${META.subjects.length - 1} Michigan subject areas and Advanced Placement<sup class="reg">®</sup>. The small chart shows how many standards each has in every grade, kindergarten on the left.</p></div><div class="stiles">${tiles}</div></section>
     <section class="block two">
       <div class="card block-in"><div class="block-head"><h2>Record Types</h2></div><div class="bars">${types}</div></div>
       <div class="card block-in"><div class="block-head"><h2>Editions</h2><p>Records by the edition of the published document. Select a bar to see them.</p></div>${edChart}</div>
